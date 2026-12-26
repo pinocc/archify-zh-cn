@@ -1,0 +1,151 @@
+name: Check Upstream
+
+on:
+  schedule:
+    - cron: "0 2 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check-upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check tt-a1i/archify skill updates
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("fs");
+            const lock = JSON.parse(fs.readFileSync("upstream-lock.json", "utf8"));
+            const [owner, repo] = lock.upstreamRepo.split("/");
+            const subdirs = lock.upstreamPaths || ["archify", "archify-pr"];
+            const oldSha = lock.upstreamCommit;
+
+            let latestCommit = null;
+            for (const dir of subdirs) {
+              const res = await github.rest.repos.listCommits({
+                owner,
+                repo,
+                path: dir,
+                per_page: 1,
+              });
+              const c = res.data[0];
+              if (c && (!latestCommit || c.commit.committer.date > latestCommit.commit.committer.date)) {
+                latestCommit = c;
+              }
+            }
+
+            if (!latestCommit) {
+              core.setFailed("无法获取上游提交记录");
+              return;
+            }
+            const newSha = latestCommit.sha;
+            if (newSha === oldSha) {
+              core.info(`已是最新上游提交: ${oldSha}`);
+              return;
+            }
+
+            const compareRes = await github.rest.repos.compareCommits({
+              owner,
+              repo,
+              base: oldSha,
+              head: newSha,
+            });
+            const relevantFiles = (compareRes.data.files || []).filter((f) =>
+              subdirs.some((dir) => f.filename.startsWith(`${dir}/`)),
+            );
+            if (relevantFiles.length === 0) {
+              core.info("上游有新提交，但未影响 archify/ 或 archify-pr/ 目录。");
+              return;
+            }
+
+            const shortNew = newSha.slice(0, 7);
+            const shortOld = oldSha.slice(0, 7);
+            const title = `[上游同步] tt-a1i/archify 技能有新提交 (${shortNew})`;
+            const commitLines = (compareRes.data.commits || [])
+              .slice(-20)
+              .map((c) => `- \`${c.sha.slice(0, 7)}\` ${c.commit.message.split("\n")[0]}`)
+              .join("\n");
+            const fileLines = relevantFiles
+              .slice(0, 80)
+              .map((f) => `- [${f.status}] \`${f.filename}\``)
+              .join("\n");
+            const truncatedNote =
+              relevantFiles.length > 80
+                ? `\n> 其余 ${relevantFiles.length - 80} 个文件已省略，请查看 compare 页面。`
+                : "";
+
+            const body = [
+              `检测到上游 \`${lock.upstreamRepo}\` 的 \`${subdirs.join(" / ")}\` 目录有新提交：`,
+              "",
+              `- 当前锁版本：\`${shortOld}\` (v${lock.upstreamVersion})`,
+              `- 最新上游：\`${shortNew}\` ([查看对比](https://github.com/${owner}/${repo}/compare/${oldSha}...${newSha}))`,
+              `- 涉及文件数：${relevantFiles.length}`,
+              "",
+              "## 相关提交",
+              commitLines || "-（请查看对比链接）",
+              "",
+              "## 改动文件清单",
+              fileLines,
+              truncatedNote,
+              "",
+              "## 本地同步步骤",
+              "```bash",
+              "node scripts/sync-upstream.mjs status --export-pending",
+              "node scripts/sync-upstream.mjs --apply-static",
+              "# 按 .skills/translate-archify/SKILL.md 与 TRANSLATION-GLOSSARY.md 增量翻译",
+              "node scripts/sync-upstream.mjs --update-lock",
+              "node scripts/check-translation.mjs --strict",
+              "```",
+            ].join("\n");
+
+            const labelName = "upstream-sync";
+            try {
+              await github.rest.issues.getLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: labelName,
+              });
+            } catch {
+              await github.rest.issues.createLabel({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                name: labelName,
+                color: "0e8a16",
+                description: "上游 tt-a1i/archify 技能更新提醒",
+              });
+            }
+
+            const existingIssues = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: labelName,
+              per_page: 5,
+            });
+
+            if (existingIssues.data.length > 0) {
+              const target = existingIssues.data[0];
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: target.number,
+                title,
+                body,
+              });
+              core.info(`已更新 Issue #${target.number}`);
+            } else {
+              const created = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: [labelName],
+              });
+              core.info(`已创建 Issue #${created.data.number}`);
+            }

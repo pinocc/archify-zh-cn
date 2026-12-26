@@ -1,0 +1,4 @@
+.sync-work/
+.DS_Store
+node_modules/
+.archify/
