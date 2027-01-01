@@ -1,6 +1,14 @@
+<a id="code-analysis-quick-start"></a>
 # 代码分析（Code Analysis）快速上手
 
-显式指定的 GitHub PR 使用同一个工作台：
+[Start locally](#start-locally) · [Prepare a report](#agent-entry-and-investigation) · [Review a PR](#review-a-github-pr) · [Compare commits](#offline-review-of-two-local-commits) · [Check in CI](#terminal-and-ci-code-analysis-check) · [Ask about source](#investigate-a-source-question) · [Language matrix](LANGUAGE-REFERENCE.md#capability-matrix)
+
+从 `archify/` 包目录运行命令。
+
+<a id="review-a-github-pr"></a>
+## 查看 GitHub PR
+
+对于明确请求的 PR，请使用相同的工作台：
 
 ```sh
 node bin/archify.mjs code-analysis prepare /path/to/repo --pr https://github.com/OWNER/REPO/pull/42 --out out/pr-42 --locale zh-CN
@@ -21,6 +29,7 @@ PR 优先级使用覆盖已保存事实与依赖图的有界影响层，而非�
 
 在 PR 模式下，原模块标签后会附带简短的文件/函数增删计数，悬停可查看详细计数。变更角标（`+`/`−`/`◇`）可打开已捕获源码；灰色虚线尖峰会在当前尖峰旁展示 merge-base 复杂度。被移除的函数可标记在仍然存在的文件上；已删除的文件/模块会保留在变更列表中。这些标注不会出现在普通仓库分析中。指标未变的源码编辑也可能带有变更角标，但这并不意味着复杂度增加或行为已改变。
 
+<a id="offline-review-of-two-local-commits"></a>
 ## 离线评审两个本地提交
 
 使用精确的 Git commit ID 生成自包含的评审报告，无需连接 GitHub：
@@ -37,17 +46,20 @@ node bin/archify.mjs code-analysis prepare /path/to/repo \
 
 **下载评审 .md（Download review .md）**会导出两个提交、变更路径、记录到的依赖变更、源码坐标和覆盖范围，不包含源码正文。HTML 中包含已捕获的源码片段与任务，请仅分享给获准阅读该源码的人员。你也可以将相同的固定提交选项用于 `archify start` 或 `code-analysis serve`。
 
-在 Archify 仓库的 `archify/` 包目录下运行：
+<a id="start-locally"></a>
+## 本地启动
 
 ```sh
-npm start -- "/path/to/project" --locale zh-CN
+node bin/archify.mjs start "/path/to/project" --locale zh-CN
 ```
+
+（在源仓库签出中，`npm start -- "/path/to/project" --locale zh-CN`运行相同的命令。）
 
 打开终端打印的 URL。未指定 `--ir` 时，页面加载即启动分析：左侧工作台呈现优先级与任务复制控件，右侧为交互式全仓库 Atlas。选中一条发现会在 Atlas 中高亮其证据；**打开源码证据（Open source evidence）**可从 Atlas 返回左侧阅读器。窄屏下工作台会堆叠在 Atlas 上方。
 
 若要对齐既有的手写架构图，可加上 `--ir architecture.json`。该模式仍会先交付原图，仅在点击**代码分析（Code Analysis）**后才执行分析。使用 **Atlas** / **经典视图（Classic view）**切换视图；源码映射与 IR 校验会保留。`--map` 必须与 `--ir` 配合使用。
 
-在任一模式下，都可选择优先级项或浏览全部发现、复制 AI 任务并检查已捕获的源码片段。**显示完整文件（Show full file）**可展开片段。任务会标明其证据状态；编辑前请核对源码。`--locale en|zh-CN` 会覆盖图表语言环境；未指定时沿用 IR 的 locale，再回退到英文。无法识别的 IR locale 会回退到英文。
+在任一模式下，选择优先级或浏览所有结果、复制 AI 任务并检查捕获的源摘录。 **显示完整文件**展开片段。该任务标记其证据状态；编辑前验证来源。 `--locale en|zh-CN|zh-TW` 覆盖图表语言环境；如果没有覆盖，将使用 IR 区域设置，然后是英语。无法识别的 IR 区域设置会回退为英语。
 
 保持终端运行。修改源码或 `--config` 文件后，点击概览上的**重新分析（Re-analyze）**：无需重启即可重新读取仓库和配置，页面会随新结果刷新，概览也会展示相对上次分析的变化（新增、不再检测到、以及源码已变更的发现）。不再检测到的发现不一定已修复：如果两次运行之间配置、实际执行的规则或成功解析的文件发生了变化，对比会被标记为不可直接对比并说明原因（见[对比运行结果](#comparing-runs)）。若重新分析失败，会保留上一次成功的结果并在按钮旁显示原因。仅当架构 JSON 变更时才需要重启。
 
@@ -59,18 +71,7 @@ npm start -- "/path/to/project" --locale zh-CN
 
 若启动后架构 JSON 发生变更或不可用，分析请求会被拒绝，页面会提示重新生成图表。请用更新后的 JSON 重启并打开新 URL。服务器绝不会改写你的输入 JSON，也不会静默地把新架构与旧图表拼在一起。
 
-支持选择 JavaScript、TypeScript、Python、Java、Go、Rust、C 与 C++。通过 `--language ts|py|java|go|rust|c|cpp` 指定；`ts` 同时覆盖 JavaScript 与 TypeScript。每次运行使用一个适配器；示例命令与限制见[语言参考](LANGUAGE-REFERENCE.md)。同时包含 `.java` 文件的 JS/TS 或 Python 目录树会保留原语言，除非其根目录存在 Maven/Gradle 构建文件（见[升级说明](JAVA.md)）。混语言根目录请显式指定语言。若需要显式映射图表组件与代码模块，请加上 `--map overlay-map.json`。
-
-各语言提取有各自的前置条件：
-
-| 适配器 | 所需工具与源码范围 |
-| --- | --- |
-| `ts` | Node.js；模块内置的 TypeScript 解析器。 |
-| `py` | 仅需 Node；移植的 Pyright 解析器，默认支持 Python 3.14 语法。可通过 `python.targetVersion` 设为 3.8–3.15。 |
-| `java` | Node.js；模块内置的 `java-parser` 依赖；无需 JDK 或构建项目。 |
-| `go` | Go 1.18+ 与根目录 `go.mod`；见 [Go 范围与工具链](GO.md)。 |
-| `rust` | Cargo/rustc 1.71+、根目录 `Cargo.toml` 与锁定的辅助程序依赖；见 [Rust 范围与工具链](RUST.md)。 |
-| `c`, `cpp` | 既有的 `compile_commands.json`、Python clang 绑定与 libclang；见 [C/C++ 范围与工具链](C_CPP.md)。 |
+每次运行都会选择一个适配器。对于混合根，请使用 `--language ts|py|java|kotlin|go|rust|c|cpp` 明确选择。 [language matrix](LANGUAGE-REFERENCE.md#capability-matrix)涵盖了提取工具、复杂性、调用模型、源问题和C6。 JS/TS、Python、Java 和 Kotlin 默认在 Node 中运行。 Python 提取不需要解释器。 Java 可以选择[JDK binding](JAVA.md#optional-jdk-method-binding)。当非 JVM 适配器匹配时，Java 和 Kotlin 仍然有资格仅通过根 Maven/Gradle 构建或 Gradle 设置文件进行自动选择。使用 `--map overlay-map.json` 和 `--ir` 进行显式组件映射。
 
 Go 与 Rust 适配器编译的是 Archify 自带的源码辅助程序，而非目标项目。Rust 首次使用时可能会拉取辅助程序的锁定依赖；启用 `rust.offline` 时需要本地已有缓存依赖。启用可选的重复代码检测时，上述工具仍然必需。
 
@@ -89,7 +90,7 @@ Go 与 Rust 适配器编译的是 Archify 自带的源码辅助程序，而非�
 node bin/archify.mjs code-analysis prepare /path/to/repo --out out/project-analysis --language ts --locale zh-CN
 ```
 
-仅在已有相关图表或明确要求对齐手写架构边界时才使用 `--ir architecture.json`。不要仅仅为了解锁分析而去手写 JSON。每次运行处理一个适配器并披露其他语言；请根据源码文件数量选择适配器。工具前置条件与首次安装会影响准备耗时，因此应报告实测耗时，而非给出固定的速度承诺。
+仅将 `--ir architecture.json` 用于现有相关图表或对齐创作架构边界的明确请求。不要仅仅为了解锁分析而创作JSON。每次运行处理一个适配器并公开其他语言；从源计数中选择适配器。工具先决条件和首次运行的帮助程序构建会影响准备时间，因此请报告测量的延迟而不是固定的速度承诺。
 
 `prepare` 与 `serve` 共享提取、规则、任务和结果发布流程，然后退出。JSON 回执会给出范围统计、覆盖情况、优先级线索与 `html`（`out/project-analysis/analysis/repo.analysis.html`）；未传入 IR 时 `diagram` 为 null，否则指向未修改的已交付图表。直接打开 HTML 即可：工作台和 Atlas 可离线使用，包含已捕获的任务、源码片段、架构简报和手动复制兜底方案。
 
@@ -101,12 +102,13 @@ node bin/archify.mjs code-analysis prepare /path/to/repo --out out/project-analy
 
 交付分析 HTML 时附带一到两条限定范围的结论；任务可以交给编码 AI，也可以在当前会话中继续调查。用户无需了解命令行参数或提供维护目标。若分析失败，应保留单独交付的图表，并如实披露覆盖范围或工具缺口。
 
-阅读器优先遵循显式 `--locale`，其次是 `meta.locale`：`zh-CN` 使用中文，`en` 及无法识别的 locale 使用英文。源码文本、符号名、规则标识、导入的诊断信息以及导出的任务证据均保留原始语言。首屏汇总错误级诊断、文件环、模块依赖环与已配置的分层规则。零值仅针对实际运行的检查有效；未运行的规则会标记为未检查。信息级信号仍可通过发现筛选器查看。点击优先级卡片标题可直接在发现中查看其度量数据与源码位置。卡片上的复制图标无需打开该发现即可复制 AI 任务；成功后会短暂显示对勾以确认，不会额外弹出状态消息。**复制架构简报（Copy architecture brief）**图标分享的是与无头回执一致的有界热点和结构导览；其排序并非推断出的业务重要性。
+读者遵循明确的`--locale`，然后`meta.locale`：`zh-CN`使用简体中文，`zh-TW`（`zh-Hant`，`zh-HK`，`zh-MO`）使用繁体中文，`en`和无法识别的语言环境（包括裸露的`zh`）使用英语。源文本、符号名称、规则标识符、导入的诊断和导出的任务证据保留其原始语言。第一个屏幕总结了错误级别诊断、文件周期、模块依赖循环和配置的层规则。零的范围是运行的检查；未运行的规则被标记为未选中。通过查找过滤器，信息级信号仍然可用。选择优先卡标题可直接在结果中查看其测量值和源位置。卡上的复制图标复制AI任务，无需打开发现；复选标记会短暂确认成功，而不添加状态消息。 **复制架构简介**图标与无头回执共享有界热点和结构方向；其顺序不能推断业务重要性。
 
 Atlas 在右侧边栏展示关系图和四个带标签的仓库总数。**地图（Map）**与**文件（Files）**是两个简短标签页，默认选中地图。文件标签页会用可搜索的已捕获文件列表替换地图，而不会增加第三列或下方滚动区。悬停标签页可查看说明；标签页获得焦点时可用左右方向键和 Home/End 切换。选中文件会替换当前发现，并在切回地图时高亮其所属模块；选择模块/发现或清空选择则会替换该文件。右侧面板会预览并将该文件路径、所属模块及已捕获的函数名/行号下载为 Markdown。这是来自已保存分析的导航上下文，不含源码正文，也不含完整的诊断/任务证据；这些内容请使用发现的源码证据与任务操作。这并不代表已执行新的源码或外部工具核验。复杂度分布、可滚动的模块列表、依赖记录和图例无需展开即可直接看到。选中模块时会平滑展开其外弧并淡化无关模块；查看函数时仍保留当前所选模块。在独立报告中退出某条发现时，Atlas 会恢复此前的选中项、缩放状态、标签页与搜索词。使用**隐藏分析（Hide analysis）**可为星图腾出空间，通过左边缘把手可将阅读器恢复回来。
 
 修改后，醒目的对比区会报告**不再检测到（no longer detected）**、**新增（new）**以及证据已变更的项。不再出现的发现不能证明问题已修复。配置、分组、模型或覆盖范围发生变化会使结果不可直接对比并显示原因。在宣称改进前，请先核验源码修改与项目测试。
 
+<a id="verify-a-previous-task-after-edits"></a>
 ## 修改后验证先前任务
 
 1. 编辑前，打开某条发现的**任务预览与下载（Task preview and download）**，点击**下载任务 JSON（Download task JSON）**。使用 Markdown 或复制操作将任务交给开发者或编码 Agent。
@@ -127,7 +129,6 @@ node bin/archify.mjs code-analysis verify-change out/project-analysis/analysis -
 
 若要在不自动信任的情况下检查已保存但无归属的工作区基线，可向 `verify-change` 传入 `--unverified-baseline /path/to/old/findings.json` 以及原始任务。请先保存旧文件，再执行后续运行以免轮转覆盖相邻输出。该文件必须是有效且不超过 64 MiB 的 findings 文档，且任务必须匹配其捕获的发现。回执始终会将 `analysis.comparable` 设为 `false`，记录 `legacy-owner-unverified`，将每个选定结果标记为不确定（inconclusive），且不统计新增发现。该基线不会被加入受信任历史。路径、任务或保存命令匹配并不能证明仓库连续性；请单独调查源码。此选项不适用于固定提交的 PR 对比或浏览器报告。
 
-
 <a id="review-architecture-drift-between-two-commits"></a>
 ## 评审两个提交之间的架构漂移
 
@@ -139,7 +140,7 @@ node bin/archify.mjs code-analysis drift /path/to/local/repo \
   --map overlay-map.json --out /path/to/new-review-directory --json
 ```
 
-请传入两个完整的本地 Git commit SHA 以及一个位于源码仓库外部的全新输出目录（其父目录必须已存在）。`--map` 为可选项，复用与 `check --ir` 相同的组件到模块映射规则。`--config` 为两个固定提交提供同一份 Code Analysis 配置。使用 `--locale en` 或 `--locale zh-CN` 选择评审语言。带有仓库证据的手写 IR 必须固定在两个待对比提交中的某一个上，并通过常规的 Architecture 交付校验。
+使用两个完整的本地 Git 提交 SHA 和源仓库外部的新输出目录（具有现有的父目录）。 `--map` 是可选的，并使用与 `check --ir` 相同的组件到模块映射。 `--config` 为两个引脚提供一种 Code Analysis 配置。使用`--locale en`、`--locale zh-CN`或`--locale zh-TW`选择评论语言。具有仓库证据的编写 IR 必须固定比较提交并通过普通架构交付检查。
 
 离线打开 `architecture-drift.html` 并选择**架构漂移（Architecture drift）**。选中某条关系可在图上查看其方向，并在侧边面板中查看证据。源码按钮会打开已捕获的导入行并标明精确的提交；该面板绝不会读取当前工作区。**下载 .md（Download .md）**会保存所选关系、两个固定提交、源码路径与行号以及覆盖范围限制，不复制源码正文。`architecture-drift.json` 包含页面所使用的同一份对比结果。加上 `--json` 还会将其打印到 stdout。退出码 `0` 表示对比已生成（即使报告了未声明关系或不确定证据）。出错时返回退出码 `2` 并附带结构化诊断信息。现有的 `check` 门禁和普通渲染输出不受影响。
 
@@ -180,6 +181,7 @@ node bin/archify.mjs code-analysis check /path/to/repo --language ts --out out/f
 
 对你保留的每一条线索，请运行其 `task` 命令（或 `archify code-analysis task out/first-look --finding <id> --root /path/to/repo --format json`），获取源码片段、事实、建议、验收条件与证据摘要。然后在修改代码前先阅读引用的源码。发现属于静态证据而非已证实的缺陷：复杂度告警说明函数更难阅读和测试，并不意味着必须拆分；耦合信号也可能是有意为之的设计。如果分支或依赖本身就是固有的，请记录原因并保持代码原样。
 
+<a id="architecture-boundaries"></a>
 ## 架构边界
 
 若要检查分层是否只依赖允许的层，请通过 `--config analysis.config.json` 传入配置文件：
@@ -204,6 +206,7 @@ node bin/archify.mjs code-analysis check /path/to/repo --language ts --out out/f
 
 边界仅来自该配置文件。架构图不会被用作规则：图上缺少某个箭头并不表示禁止该依赖。未配置 `boundaries` 时，概览会将架构边界列为未检查。覆盖信息会显示每个分层匹配到的文件数；若某分层匹配到 0 个文件，通常说明 glob 写错了。无效的 `boundaries` 配置块会以 `config/boundaries-invalid` 终止分析。
 
+<a id="entry-points"></a>
 ## 入口点
 
 `coupling/internal-leak` 报告其他模块绕过单一入口点、直接导入模块内部文件的情况。每个此类模块对应一条发现，列出所有深入其内部的导入、被触及的文件以及导入方模块。
@@ -226,21 +229,22 @@ node bin/archify.mjs code-analysis check /path/to/repo --language ts --out out/f
 
 在 Atlas 中，聚焦任意模块都会标记出被其他模块导入的文件，无论该规则是否触发；见 [Atlas 视图](#atlas-view)。
 
+<a id="function-complexity"></a>
 ## 函数复杂度
 
-所有 Python 与 JS/TS 函数均采用相同的度量方式。**圈复杂度（Cyclomatic complexity）**为 1 加上每个判定点的数量：
+所有适配器都会报告测量功能的复杂性。对于 Python 和 JS/TS，**圈复杂度**从1开始，并且对于下面的每个决策点增加 1。
 
 Java 方法与构造函数使用相同的阈值，其 Java 特有的判定点与命名方式见 [Java 复杂度](JAVA.md#complexity)。
 
-| | Python | JS/TS |
+| | 蟒蛇 | JS/TS |
 | --- | --- | --- |
 | 条件 | `if`/`elif` | `if`/`else if` |
 | 循环 | `for`/`while` | `for`/`for…in`/`for…of`/`while`/`do` |
 | 错误处理 | `except` | `catch` |
 | 条件表达式 | `x if c else y` | `c ? x : y` |
-| 分支 case | 非默认 `case` | 非默认 `case` |
-| 布尔运算符 | 每个额外的 `and`/`or` 操作数 | 每个 `&&`、`||`、`??`（以及 `&&=`、`||=`、`??=`） |
-| 推导式 | 每个 `for`/`if` 子句 | — |
+| 案例 | 非默认`case` | 非默认`case` |
+| 布尔运算符 | 每个额外的 `and`/`or` 操作数 | 每个`&&`、`\|\|`、`??`（以及`&&=`、`\|\|=`、`??=`） |
+| 推导式 | 每个`for`/`if`子句 | — |
 
 可选链（`?.`）不计入复杂度。**嵌套深度**是指最深的代码块嵌套层数；`elif`/`else if` 与其对应的 `if` 保持同一深度。
 
@@ -293,6 +297,7 @@ node bin/archify.mjs code-analysis check "/path/to/project" --baseline analysis-
 
 在 `coupling/import-cycle` 的规则版本 3 中，Java 类环从 `error` 调回了 `warning`。在默认的 `--fail-on warning` 下它们仍会导致 `check` 失败，但一旦被基线接受后不再保持红色；Java 包环（`coupling/cycle`）仍为 `error`。
 
+<a id="concentration"></a>
 ## 集中度
 
 `coupling/concentration` 报告项目中过多内容集中在或依赖于单一位置的情况。它提供的是量化指标，而非必须拆分的判定。
@@ -342,7 +347,7 @@ node bin/archify.mjs code-analysis check /path/to/project --language ts --config
 
 C6 对比的是这些选定文件的原始文本。在 Rust 中，位于未激活 `cfg` 区域或不透明宏内的文本仍可能匹配。重复检测覆盖率描述的是已扫描文件，不能证明运行时可达性或对所有构建配置档的覆盖。
 
-以上为 `enabled` 为 `true` 时的默认值。`executable` 默认查找 PATH 中的 `jscpd`；包含目录分隔符的相对路径按调用方的工作目录解析。在 Windows 上请选择原生 `.exe`，而非 npm 的 `.cmd` 启动器。分析运行期间不会下载或安装任何检测器。当配置块缺失、`enabled` 为 `false`，或 `ignore` 包含 `redundancy/duplicate-block` 时，不会探测或运行该可选可执行文件。前述各语言的提取前置条件仍然适用。C6 只是在此基础上增加了 jscpd 可执行文件，并不会替代语言适配器。
+这些是 `enabled` 为 true 时的默认值。 PATH 上的 `executable` 默认为 `jscpd`；包含目录分隔符的相对路径是从调用者的工作目录解析的。在 Windows 上，选择本机 `.exe`，而不是 npm `.cmd` 启动器。分析运行不会下载或安装任何检测器。当该块不存在、`enabled`为假或`ignore`包含`redundancy/duplicate-block`时，不会探测或运行可选可执行文件。 [extraction prerequisites](LANGUAGE-REFERENCE.md#capability-matrix) 仍然适用。 C6 将 jscpd 可执行文件添加到该设置中；它不会取代语言适配器。
 
 模式为 `weak`：忽略空白字符和注释，但标识符和字面量仍具区分性。将 `identifiers` 设为 `consistent` 还可考虑一致重命名；这是不同的匹配策略，并非更准确的默认选项。Python 文档字符串和 TypeScript 声明仍可能被视为重复 token。决定修改代码前请先评审其用途。这些阈值是在真实源码上采样得到的，但并不是普适的维护阈值。
 
@@ -354,6 +359,7 @@ C6 对比的是这些选定文件的原始文本。在 Rust 中，位于未激�
 
 现有 `task` 命令会导出两侧位置及其允许修改的文件。证据摘要覆盖完整的引用行，包括局部行匹配旁边的上下文。两侧会独立校验；唯一且未变更的范围可以移动，而有歧义的移动或相同副本数发生变化会使旧证据失效。原有的行级证据格式仍受支持。在页面中，**重复代码（Duplicate code）**会显示两侧文件路径及完整的短匹配范围。主题色高亮与下划线会遵循记录的列号；局部行匹配旁边的文本保持未标记。该标记表示检测器的 token 范围，在 `weak` 模式下其空白或注释可能有所不同。较长范围会显示有界的开头/结尾片段及显式省略计数。打开任一文件即可检查完整源码；在展开完整文件并返回该发现后，精确标记仍会保留。缺少列信息的旧结果会显示提示且不标记源码。两个位置在现有阅读器中上下堆叠展示。
 
+<a id="accepting-known-findings-baseline"></a>
 ## 接受已知发现（基线）
 
 真实项目中往往存在团队已知并决定暂时保留的发现。基线文件会记录这些发现，使概览和 CI 能够聚焦于新增问题：
@@ -362,13 +368,14 @@ C6 对比的是这些选定文件的原始文本。在 Rust 中，位于未激�
 node bin/archify.mjs code-analysis check "/path/to/project" --baseline analysis-baseline.json --update-baseline --reason "existing debt when analysis was adopted"
 ```
 
-该命令会按所给理由将当前的每一条发现写入 `analysis-baseline.json`。你可以按需逐条修改理由并提交该文件。向页面传入 `--baseline analysis-baseline.json`（`npm start -- … --baseline …`）或传给 `check` 即可生效。
+出于这个原因，这会将当前的每个发现写入`analysis-baseline.json`。如果你愿意，可以编辑每个条目的原因，然后提交文件。将其传递到具有 `--baseline analysis-baseline.json`（`node bin/archify.mjs start … --baseline …`，或源结帐中的`npm start -- … --baseline …`）的页面或`check`。
 
 - 已接受的发现仍会列在结果中，并标记为 **accepted** 及其理由，但不再计入结论、优先级、图表颜色或 CI 失败。
 - 已接受的 **error** 在颜色上是例外：它不再导致 CI 失败或计入优先级，但其组件仍保持红色，并标记为 **accepted · still to fix**。基线记录的是暂缓处理的决定，而非已完成修复。
 - 每条记录都会保存其对应代码的指纹。若该代码发生变化，该发现会以 **accepted · evidence changed** 重新显现，提示相关人员再次审视。
 - 不再出现的发现对应的基线条目会被列为不再找到（no longer found）：问题已修复或移动，可以移除该条目。再次运行 `--update-baseline` 会保留既有理由、添加新发现并删除已失效的条目。
 
+<a id="terminal-and-ci-code-analysis-check"></a>
 ## 终端与 CI：`code-analysis check`
 
 `check` 会执行同样的分析（不带图表），并返回可供流水线使用的退出码：
@@ -389,6 +396,7 @@ node bin/archify.mjs code-analysis check "/path/to/project" --baseline analysis-
 
 退出码：`0` 通过，`1` 门禁失败，`2` 无法完成分析（诊断信息会说明原因）。未指定 `--baseline` 的失败运行会提示一条用于将当前发现记录到 `analysis-baseline.json` 的命令，适用于首次接入或规则变严后的过渡。若基线命令或下钻命令包含控制字符，文本摘要会指引你前往 `--json` 回执中的 `gate.adopt` 或 `investigation.drillDown` 查看精确命令。打印的摘要会以 `path:line` 及其 ID 列出失败发现，同时显示对比计数和过期的基线条目。
 
+<a id="keep-the-pr-comparison-fixed-across-retries"></a>
 ### 在重试间保持 PR 对比基准固定
 
 退出码为 `1` 的分析仍可能发布其报告。若在同一输出目录中再次运行，后续运行会自动使用这些报告作为对比基准。重试 PR 门禁时，请显式传入原始的对比文件。
@@ -415,6 +423,7 @@ node "$ARCHIFY_CLI" code-analysis check "$HEAD_TREE" \
 
 步骤结束时请保留 CLI 的退出状态。对于退出码 `0` 和 `1`（包括发现阻塞门禁的情况），请保存本次重试的报告和回执。退出码为 `2` 时，请保存错误回执。传给 `--compare` 的文件缺失或无效时返回退出码 `2`。
 
+<a id="config-files"></a>
 ## 配置文件
 
 `--config file.json` 会合并进默认配置（`config/defaults.json`）：
@@ -453,6 +462,7 @@ Atlas 不新增任何分析：它直接绘制同一次运行的原始事实、�
 
 只有当运行可对比、该发现不再被检测到且项目检查均通过时，才能认为问题已修复。为兼容既有读取方，`review.json` 仍保留 `fixed` 作为 `notDetected` 的别名。
 
+<a id="ai-optimization-tasks-code-analysis-task"></a>
 ## AI 优化任务：`code-analysis task`
 
 任务是面向编码 Agent 的简报，由某次已完成运行中的一条发现（或少数相关发现）构建而成。内容包括：该发现的事实、带有已捕获片段的引用代码位置、潜在影响、建议方向（与事实分开列出）、待修改与待阅读的文件、必须保持不变的内容、完成标准、验证方式以及仍待确认的事项。业务约束和测试命令绝不会凭空猜测：除非你显式传入，否则它们会列为待确认。
@@ -473,30 +483,35 @@ node bin/archify.mjs code-analysis task --verify task.json --root "/path/to/proj
 
 契约定义位于 `schemas/ai-task.schema.json`；各类发现与证据状态的示例位于 `test/fixtures/tasks/`。
 
+<a id="investigate-a-source-question"></a>
 ### 调查源码问题
 
-在没有现成发现的情况下调查 JS/TS 函数或功能：
+从[language matrix](LANGUAGE-REFERENCE.md#capability-matrix)开始。在 JS/TS 之外，传递支持条目的已保存分析目录。 C/C++ 头文件也需要 `--context <translation-unit>`。对于 Kotlin，使用 [current call facts](KOTLIN.md#calls) 来导航重载。
+
+例如，调查 JS/TS 函数但没有发现：
 
 ```sh
 node bin/archify.mjs code-analysis task .analysis --question "How does this function validate its input?" --entry src/validate.mjs --function validate --root "/path/to/project" --format json --out question.json --json
 ```
 
-入口文件支持 `.js`、`.mjs`、`.cjs`、`.jsx`、`.ts`、`.mts`、`.cts` 或 `.tsx`；`.d.ts`、`.d.mts` 和 `.d.cts` 声明文件会被拒绝，因为不会捕获其调用体。有现有分析目录时请传入；省略时缺失的事实会保持显式状态。`--function` 为可选项，接受已捕获的名称或限定名。输出会记录入口/源码标识、直接导入的新鲜度、已捕获与已索引范围，以及所选源码范围内最多 40 个调用。请查看 `calls.coverage`、`total` 与 `omitted`：覆盖不可用时 `total` 为 null；已捕获的 0 仅表示该范围内未收集到 `CallExpression`。JSON 回执会重复 `calls` 覆盖信息，使其在 `--json` 输出下依然可见。
+JS/TS 条目可能是`.js`、`.mjs`、`.cjs`、`.jsx`、`.ts`、`.mts`、`.cts` 或 `.tsx`； `.d.ts`、`.d.mts` 和 `.d.cts` 声明文件被拒绝，因为它们的调用体未被捕获。使用现有的分析目录（如果可用）；省略它会使遗漏的事实变得明确。 `--function` 是可选的，接受捕获的名称或限定名称。输出记录条目/source身份、直接导入新鲜度、捕获和索引范围以及所选源范围内最多40调用。检查`calls.coverage`、`total`和`omitted`：不可用的覆盖范围总计为空；捕获的零仅意味着在该范围内没有收集到的 CallExpression。 JSON 回执会重复呼叫覆盖，因此它在`--json` 下仍然可见。
 
 入口事实发生变更、不可用或入口存在解析错误时返回退出码 `1`。可用的入口即使调用覆盖不可用也会返回退出码 `0`；输出仍保持 `orientation-only`。这两个退出码都不代表语义问题已被解答。调用目标描述的是受支持的词法绑定及其独立的源码新鲜度检查，而非运行时执行或完整影响范围。宿主 Agent 需按照[函数分析工作流](FUNCTION-ANALYSIS.md)完成分析：阅读当前源码，并在给出答复前核验关键论断。发现导出和验证选项与问题模式相互独立。
 
+<a id="investigate-a-changed-source-file"></a>
 ### 调查已变更的源码文件
 
-使用当前提取器和同一份分析配置捕获两个 JS/TS 根目录：
+使用 [paired column](LANGUAGE-REFERENCE.md#capability-matrix) 中的条目后缀为两个根选择一个提取器。例如，比较 JS/TS 文件：
 
 ```sh
 node bin/archify.mjs code-analysis task --question "Which source paths changed?" --base-root "/path/to/base" --root "/path/to/head" --entry src/validate.mjs --format json --out "/path/to/review/change.json" --json
 ```
 
-`--entry` 为必填项。输出路径必须位于两个根目录之外。该模式接受未提交的源码；它仅读取文件，不会执行目标应用。它会对比文本/函数位置，记录词法调用引用，并将模块导入引用分开保留。它不使用既有分析目录，也不接受 `--function`。可选的 `--config` 会将同一份分析配置同时应用于两侧；观测到的编译器/包差异会限制绑定归属。
+`--entry` 为必填项。输出必须在两个根之外。该模式接受未提交的来源；它读取文件而不执行目标应用程序。它比较文本/function位置，记录词法调用引用并将模块导入引用分开。它不使用现有的分析目录或接受`--function`或`--context`。可选`--config`对两侧应用一种分析配置；观察到的编译器/package差异限制了绑定属性。
 
 回执会报告每侧的 `definitionCoverage` 以及任何覆盖不完整的原因。解析/新鲜度失败、不受支持的声明文件入口或不同的解析设置会产生 `partial` / 退出码 `1`。各列表会披露各自的省略情况；`ready` / 退出码 `0` 表示导览可用，而非完整影响或零省略。该模式不会生成保存 `raw-facts` 的目录。请遵循[变更问题工作流](FUNCTION-ANALYSIS.md#change-questions)，结合源码与项目检查解释行为变化。此模式不提供自动入口选择、JSON 清单或语义 diff。
 
+<a id="from-the-analysis-page"></a>
 ### 从分析页面发起
 
 打开优先级发现或某个组件的发现，阅读已捕获的代码片段，然后点击**复制 AI 任务（Copy task for AI）**。单击一次即可生成并复制完整简报，无需先打开预览。将其粘贴到处理该项目的编码 AI 中即可。**任务预览与下载（Task preview and download）**提供完整预览、**复制 AI 任务（Copy AI task）**、**下载 .md（Download .md）**和**重新检查（Check again）**。当本地服务可用时，复制与下载会先刷新任务。若剪贴板不可用，预览会自动打开并选中文本以便手动复制。
@@ -507,14 +522,17 @@ node bin/archify.mjs code-analysis task --question "Which source paths changed?"
 
 关系与指标折叠在代码证据下方。源码链接会打开 9 行上下文；**显示完整文件（Show full file）**可展开整个文件并保留函数范围高亮。**隐藏分析（Hide analysis）**可为画布腾出空间；使用恢复控件可重新打开阅读器。未检查的类别在概览中仍保持可见；“无发现”的结果仅覆盖实际运行的规则。
 
+<a id="go-source-investigation"></a>
 ### Go 源码调查
 
 在包含 `go.mod` 的根目录使用 `--language go`。需要已安装 Go 1.18+ 编译器。已保存问题与配对问题可追踪已捕获的直接函数声明及已知调用方；构建范围、测试包含情况、排除文件以及不完整的类型信息会保持显式状态。命令、工具链开销与限制见 [Go 支持](GO.md)。
 
+<a id="rust-source-investigation"></a>
 ### Rust 源码调查
 
 在 Cargo workspace/package 根目录使用 `--language rust`。需要 Cargo/rustc 1.71+ 及锁定的辅助程序依赖。已保存问题与配对问题会保留已捕获的源码配置档、cfg/features、省略区域以及有界调用模型；源码绑定不能证明已参与编译或运行时派发。安装、配置档设置与限制见 [Rust 支持](RUST.md)。
 
+<a id="c-and-c-source-investigation"></a>
 ### C 与 C++ 源码调查
 
 使用 `--language c` 或 `--language cpp`，并将 `config.cpp.compileCommands` 设为既有的编译数据库路径。选择 C++ 时也会覆盖 C 编译单元。活跃的 include、源码函数范围以及保守的同单元直接调用均带有编译单元上下文。已保存的头文件问题需要传入 `--context <translation-unit>`；配对问题则接受编译单元源码作为入口。安装与限制见 [C/C++ 支持](C_CPP.md)。

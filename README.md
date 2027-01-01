@@ -1,6 +1,6 @@
 # archify-zh-cn
 
-> **第三方简体中文版声明**：本仓库是上游 [`tt-a1i/archify`](https://github.com/tt-a1i/archify)（`v3.4.0`，Apache-2.0）中 `archify` 与 `archify-pr` 技能的**非官方第三方简体中文本地化版本**，仅供中文开发者更顺畅地阅读与订阅使用。
+> **第三方简体中文版声明**：本仓库是上游 [`tt-a1i/archify`](https://github.com/tt-a1i/archify)（`v3.5.0`，Apache-2.0）中 `archify` 与 `archify-pr` 技能的**非官方第三方简体中文本地化版本**，仅供中文开发者更顺畅地阅读与订阅使用。
 >
 > - **官方项目**：[`tt-a1i/archify`](https://github.com/tt-a1i/archify) · [archify.si/zh](https://archify.si/zh) · [版本历史（CHANGELOG）](https://github.com/tt-a1i/archify/blob/main/CHANGELOG.md)
 > - **许可与声明**：保留上游原版 [`LICENSE`](./LICENSE)、[`LICENSE-MIT`](./LICENSE-MIT)、[`NOTICE`](./NOTICE) 与 [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md)，并附非官方中文参考说明 [`LICENSE.zh-CN.md`](./LICENSE.zh-CN.md)。
@@ -18,14 +18,16 @@
 
 > **未收录内容**：未收录上游标注 `internal: true` 的 `archify-review` 技能，也未收录上游 `website/`、`test/`、`benchmarks/`、`experiments/`、`docs/`、`integrations/` 等非技能分发目录。如需查看上游示例、文档、社区案例或官方安装器，请访问 [`tt-a1i/archify`](https://github.com/tt-a1i/archify) 或 [交互演示画廊](https://archify.si/zh/gallery)。
 
-## 核心能力速览（上游 `v3.4.0`）
+## 核心能力速览（上游 `v3.5.0`）
 
 - **10 种原生图型**：架构图、工作流、时序图、数据流、生命周期/状态机、ERD、类图、树图、时间轴、瀑布图，基于 Typed JSON IR 生成并通过校验与浏览器自检后原子交付。
-- **离线 `Shift+E` Direct Edit**：7 种图型支持拖拽微调（`sequence`、`timeline`、`waterfall` 保持 `labels` 模式），支持恢复 `localStorage` 草稿与导出 `.patch.json`。
+- **MCP 服务**：提供 `skills/archify/mcp/server.mjs` 入口，支持宿主通过工具协议调用制图功能。
+- **离线 `Shift+E` Direct Edit**：7 种图型支持拖拽微调（`sequence`、`timeline`、`waterfall` 保持 `labels` 模式），支持恢复 `localStorage` 草稿、保存编辑结果与导出 `.patch.json`。
 - **8 套预设与 10 套 Viewer 语言**：4 套工程风（`classic`、`signal-flow`、`blueprint`、`editorial`）与 4 套手绘风（`sketch`、`pastel`、`playbook`、`notebook`）；内置 `zh-CN`、`zh-TW`、`en`、`ja`、`ko` 等 10 套交互查看器（Viewer）界面语言。
 - **多格式导出**：支持 SVG、PNG、WebP、JPEG、`.excalidraw`、路径/可达分享卡片、1080p 引导式演示视频（WebM/MP4），以及 CLI `archify story pptx` 导出可编辑 `.pptx`。
 - **一页式图文详解页（Explainer）**：结论先行，按问题拆分为面板，图与步骤联动并标注编号来源与固定 commit 源码引用；默认 `offer` 模式，支持 `[archify explainer: on-demand]`、`[archify explainer: proactive]` 与 `[archify explainer: always-on]` 规则开关。
 - **代码分析（Code Analysis）与架构诊断**：自带 JS/TS、Python、Java、Kotlin、Go、Rust、C/C++ 静态依赖分析，输出环形星图、3D 依赖模型、循环依赖与复杂度热点。
+- **PR 评审指南**：执行 `node skills/archify-pr/bin/archify-pr.mjs --review-guide` 定位实际使用的核心技能指南，确保封装器与评审步骤使用同一版本。
 - **PR 变更可视化（`archify-pr`）**：围绕 `git merge-base` 三点 diff 生成合并超集视图、变更标记、引导式演示与兼容 GitHub Camo 代理的 PR/MR 附图；默认 `ask` 模式，支持 `[archify pr: on-demand]`、`[archify pr: proactive]` 等规则开关。
 
 > **关于更新检查**：上游 `archify` 运行时自带低频、失败静默的版本检查，仅请求 `https://archify.si/skill-updates/archify/stable.json`，不会自动下载或安装更新。若希望彻底关闭，可在 Agent 环境中设置 `ARCHIFY_UPDATE_CHECK_DISABLED=1`；如需隐藏页面更新提醒，可传 `--no-update-notice` 或设置 `ARCHIFY_UPDATE_NOTICE_DISABLED=1`。

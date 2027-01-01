@@ -1,5 +1,14 @@
 # 架构布局修复
 
+## 贴近边框的连线与远离连线的标签
+
+请按读者实际看到的尺寸，从连线起点追踪到箭头尖端。如果能够跟随连线并判断标签归属，就保留当前图面。这些告警不会改变质量档位，也不会要求重试或授权编辑冻结输入。
+
+请查看 `validate --json`、`deliver --json` 或 `finalize --json` 中的 `diagnostics[]`。如果紧凑摘要省略了告警，请打开 `evidence.receipt` 中的完整回执。
+
+- `architecture/outline-run` 表示连线在超过 12 px 的长度上，沿卡片或边框 24 px 以内经过。消息会说明最近的边，`evidence.runs` 会按最近优先列出边、间隙与长度。圆角及从卡片自身进出的直线段不计入。直接落在边框上的连线仍会经过原有边框检查。
+- `architecture/label-drift` 表示手动放置的标签边缘距连线最近点（含折点）超过 24 px。在可编辑草稿中，检查将标签移近是否会压住卡片或其他连线。
+
 <a id="passing-architecture-with-crossovers"></a>
 ## 含交叉连线的通过态架构图
 

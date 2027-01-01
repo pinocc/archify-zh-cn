@@ -1,9 +1,27 @@
+<a id="explainer-authoring"></a>
 # 图文详解页（Explainer）编写指南
 
-图文详解页（Explainer）将带有明确结论与结构的回答（如原理解释、方案对比、技术决策、问题诊断、代码评审或执行计划）整理成单页 HTML。页面首屏先给出结论，再用带有图表、表格、步骤和简短正文的面板展开推理过程。适用条件与模式规则请参阅[选择产物](../SKILL.md#choose-the-artifact)。用户明确要求图文详解页时直接生成；默认的 `offer` 模式会在每次对话中对符合条件的回答最多主动提议一次，并等待用户确认；`on-demand` 会关闭提议；`proactive` 与 `always-on` 则启用自动生成。若用户要求绘制系统图，请使用原生图表类型。
+<a id="offers-and-automatic-pages"></a>
+## 提议和自动页面
+
+在每种模式下应用[eligibility exclusions](../SKILL.md#explainer-pages)。用户明确要求时直接生成页面。否则，请遵循对话说明，然后是活动规则行，然后是默认规则行。
+
+- `offer`（默认）。对于复杂的流程、诊断、比较、决策、测试或审查报告，或受益于表格、步骤或多个部分的计划，请首先以文本形式回答。每次对话最多以一个简短的提议结束。等待请求。
+- `on-demand`。仅在被要求时才创建页面，并且从不提供页面。
+- `proactive`（选择加入）。还要使一个页面无需询问即可获得符合 `offer` 的复杂答案。
+- `always-on`（仅限选择加入）。给每个符合条件的答复提供一个最多包含四个面板的紧凑页面。
+
+对于 `offer` 模式的回复，结尾用用户语言附上一句话，例如：“如需生成结论先行、内含交互图与结构化面板的离线可分享页面，请说‘做成一页’；也可配置 `[archify explainer: proactive]` 让复杂问答自动生成，或配置 `[archify explainer: on-demand]` 关闭此类提议。”
+
+仅当要求切换模式时，写入或替换当前代理的全局规则文件中的一行（例如`~/.codex/AGENTS.md`、`~/.claude/CLAUDE.md`或`~/.config/devin/AGENTS.md`）并命名该文件。删除该行将恢复 `offer`。切勿在未经询问的情况下切换到自动页面。
+
+- `[archify explainer: on-demand]` 表示“关闭解释器提示”或“仅在我询问时才创建页面”。
+- `[archify explainer: proactive]` 用于“以后复杂问答默认自动生成”或复杂答案的自动页面。
+- `[archify explainer: always-on]` 表示“始终制作一页”。
 
 本指南包含完整的草稿语法。请直接据此编写草稿。
 
+<a id="draft"></a>
 ## 草稿结构
 
 编写单个 Markdown 文件 `candidate.archify.md`。标题后的第一段是直接结论；紧随其后的单层列表最多给出四条支撑理由。每个 `##` 标题开启一个面板。
@@ -47,6 +65,7 @@ The browser and server must agree on keys before any request is sent: **one extr
 
 使用[交付](#delivery)章节中的命令完成交付。
 
+<a id="rules-that-keep-a-draft-valid"></a>
 ### 保持草稿有效的规则
 
 - ID 在整篇文档内必须唯一：面板、内容块、图表和步骤共用同一命名空间。仅在步骤、链接或补丁需要引用某个块时才为其指定 `id`；`callout`、`facts` 和 `list` 可省略 `id`。图表应按内容命名（如 `handshake-flow`），不要与所在面板同名（如 `handshake`）。
@@ -56,6 +75,7 @@ The browser and server must agree on keys before any request is sent: **one extr
 - 原生图表请使用下方的紧凑行语法绘制。内联 JSON 规范仅用于特殊例外场景。
 - 嵌套列表、原始 HTML 及其他 Markdown 扩展语法会失败，并返回定位到具体行号、组件及修复示例的诊断信息。
 
+<a id="choose-the-form-by-the-shape-of-the-information"></a>
 ## 按信息形态选择呈现方式
 
 图表用来取代本该描述它的长段落。只要回答涉及关系、流程、时序交互、层级、历史时间线或数据模型，就应该画图。典型页面包含结论、一张图，以及一到两张表格或步骤列表。
@@ -90,22 +110,23 @@ The browser and server must agree on keys before any request is sent: **one extr
 
 面向会依据页面采取行动并可能核验内容的读者，使用用户的语言撰写。
 
-- 结论放在最前面；其后的每个面板都用于支撑、限定或应用该结论。没有需要继续支撑的内容就立刻收尾。
-- 写全读者行动所需的信息：结论背后的机制、如何核验以及不成立的边界条件。谨慎的读者接下来会追问的问题，应当用面板、表格行或 `scope` 中的一句话回答；漏掉就会导致读者理解出错的事实绝非可选项。
-- 先用读者易懂的平实语言讲清具体机制，再点出内部函数、标志位或 sidecar 名称：先说发生了什么及为何重要，再把精确标识符放进反引号（例如：“在切换为暂存构建前先备份现有 HTML（`commitDeliveryPair`）”）。区分不同维度（例如输入与输出、默认与可选启用），不要揉成一条模糊规则。
-- 引用面板、图表或示例时使用标题或可见标签，不要使用版面位置词（如 `left`、`right`、`above`、`below`），因为面板会随屏幕宽度堆叠和重排。
-- 每层只做一件事：图表展示结构或顺序，`@steps` 说明每个阶段发生什么或核查什么，表格对比并行情况，正文解释原因或界定边界。不要在正文、节点标签和步骤说明之间重复同一句话。
-- 标题、面板、图表标签和表头对同一概念保持统一术语，优先沿用读者自己的叫法。正文保持单一主语言，不要夹杂半翻译碎词，同时将精确代码、CLI 标志位、路径和协议名放进反引号。页面会把正文中的名称链接到同名节点，方便读者在图中定位。
-- 给出结果时附带证据：带单位的数字、文件位置、信息来源。页面级条件写进 `scope`；局部假设、例外或不确定性就近放在所限定的断言、图表或示例旁，不要为了缩短正文而挪走。对示意性或未经实测的数值，在读者看到它的位置直接标明。
-- 凡是读者无法自行核验的断言（协议细节、阈值、基准数据、API 行为），都用 `@source` 引用来源。没有来源的经验法则要么明确标注为经验法则，要么删掉。
-- 交付前重新核对每一个派生数值，并展示一次计算过程，例如：“1000 次请求中 990 次耗时 80 ms → P99 = 80 ms；11 次变慢 → P99 = 600 ms。”表格中的总计项必须加得上。
-- 行动指令使用祈使句并把触发条件前置：“如果迁移报告 Schema 不匹配，先回滚再重试。”
-- 当读者需要行动或核验时，用清单面板收尾：`- [ ] item`，每条对应一个具体检查项。读者可以直接在页面上勾选。
+- 先读结论；每个小组在支持、合格或应用它之后。一旦没有任何支撑物就停止。
+- 涵盖读者需要根据答案采取什么行动：结论背后的机制、如何检查它以及它不成立的情况。细心的读者会问的下一个问题是获取一个面板、一个表格行或范围内的一行；如果没有它，读者可能会出错，这一事实不是可选的。
+- 在命名内部函数、标志或 sidecar 之前，用简单的读者术语引导具体机制：首先说明发生了什么以及为什么它很重要，然后将确切的标识符锚定在反引号中 (`Back up the existing HTML before swapping in the staged build (\`commitDeliveryPair\`)`)。将不同的维度（例如输入与输出或默认与选择加入）分开，而不是将它们折叠成一个模糊的规则。
+- 通过标题或可见标签而不是通过布局位置（`left`、`right`、`above`、`below`）引用面板、图表和示例，因为面板会跨屏幕宽度堆叠和重排。
+- 为每一层分配一项工作：图表显示结构或顺序，`@steps`解释每个阶段发生的情况或要检查的内容，表格比较并行案例，散文解释原因或说明边界。不要在散文、节点标签和步骤细节中重复相同的句子。
+- 在标题、面板、图表标签和表格标题中为每件事保留一个术语，并且更喜欢读者自己的术语。将散文保留为一种主要语言，而不是混合半翻译的片段，同时在反引号中保留精确的代码、CLI标志、路径和协议名称。该页面将文本中的名称链接到带有该标签的节点，以便读者可以在图中指向它。
+- 给出带有证据的结果：一个数字及其单位、一个文件位置、一个来源。将页面范围的条件保持在范围内。将局部假设、例外或不确定性放在其合格的声明、图表或示例旁边；不要仅仅为了缩短散文而将其移开。在读者遇到的地方标记说明性或未测量的值。
+- 为读者无法单独检查的每项声明引用 `@source`：协议详细信息、阈值、基准数据、API 行为。没有来源的经验法则被标记为一个，或者被忽略。
+- 在交付前重新计算每个导出的数字并显示一次算术：“80 毫秒时1000 请求的990 → P99 = 80 毫秒；11 慢 → P99 = 600 毫秒。”表中的总数相加。
+- 将一个操作表述为命令式，并在前面加上触发器：“如果迁移报告架构不匹配，请在重试之前将其回滚。”
+- 当读者必须采取行动或验证时，以清单面板结束：`- [ ] item`，每项一项具体检查。读者在页面上勾选项目。
 
 英文：使用短句（不超过约 25 个词）、常用词（`use`、`before`、`to`、`because`），采用主动语态并指明动作主体。
 
 中文：短句，每句不超过约 50 字；优先写“谁做什么、结果是什么”，少用“通过……实现/进行检查/做出决定”这类空转结构；修饰语过长或双动词纠缠时果断拆句；不在中文句子里夹杂可自然表达的英文碎词（真实命令、函数名、协议名放进反引号）；数字后写清边界（超过 3 次、不超过 1 秒）；用可验证的结果代替套话。
 
+<a id="compact-native-diagrams"></a>
 ## 紧凑原生图表语法
 
 写作 `@<type> id=<diagram-id> title="..."`，后接竖线分隔的行（在 `@architecture`/`@workflow`/`@sequence` 中可用 `role <type> | <label>` 重命名领域概念）。每种语法都会编译为完整的原生 Archify 图表，经过原生校验和布局，并支持从页面在完整 Viewer 中打开。单个文档最多包含 4 张原生图表。
@@ -171,7 +192,7 @@ Architecture 最多支持 12 列。组件间相互通信的场景用 `@architect
 | explainer | explainer | root |
 ```
 
-**`@timeline`**：可选的泳道行，后接事件行 `id | ISO time with offset | title | lane? | kind?`。事件类型（`kind`）：`default`、`change`、`alert`、`action`、`recovery`。
+**`@timeline`**：可选车道行，然后是事件，`id | ISO time with offset | title | lane? | kind?`。对于没有一天中的时间的里程碑，请将每个事件的时间写为日历日期 (`YYYY-MM-DD`)。种类：`default`、`change`、`alert`、`action`、`recovery`。
 
 ```md
 @timeline id=incident title="Checkout incident"
@@ -200,9 +221,10 @@ Architecture 最多支持 12 列。组件间相互通信的场景用 `@architect
 
 对于内联图表，请编辑报错所指的规范文件路径；对于可编辑源文件，请编辑该文件。简写语法错误直接在指定行修正；若为冻结面板，请替换整个面板，不要编辑其保留的源文件。原生详情卡片仅在 Explore 中可用，不会出现在静态页面及其打印/图片导出中。
 
+<a id="charts"></a>
 ## 统计图表
 
-```` ```mermaid ```` 围栏可根据数字绘制图表：`pie`、`xychart-beta`（柱状图与折线图）、`quadrantChart`、`sankey-beta`、`radar-beta` 或 `venn-beta`。页面会按当前主题将其渲染为 SVG。在饼图、XY 图或雷达图上，悬停或聚焦某个图例项会高亮该系列并淡化其余系列；悬停系列本身效果相同。若指针与键盘焦点位于不同系列，则保持键盘焦点所在系列高亮。饼图的占比标签不拦截指针事件。没有图例的系列保持不变。打印以及 PNG、WebP、JPEG 导出时全部系列均保持完全高亮。可选的 `title="..."` 会作为图注显示。
+使用 ```` ```mermaid ```` 代码围栏将数值绘制为统计图表：`pie`、`xychart-beta`（条形图和折线）、`quadrantChart`、`sankey-beta`、`radar-beta`或`venn-beta`。页面将其渲染为页面主题中的SVG。在饼图、xy 或雷达图上，悬停或聚焦图例项目可以使该系列保持明亮并柔化其他系列；悬停该系列也会执行相同的操作。当指针与键盘处于不同系列时，键盘系列常亮。饼图共享标签不接受指针。一个没有传奇的系列就被搁置了。打印和 PNG、WebP 和 JPEG 导出保持完全点亮。可选的 `title="..."` 成为标题。
 
 ````md
 ```mermaid title="Latency before and after the release (ms)"
@@ -222,33 +244,37 @@ xychart-beta
 
 与正文一样，图表也须在图注或 `scope` 中写明数据来源：实测、引自来源、估算或示意。所有含空格或非 ASCII 字符的标签都要加引号。流程图、时序图、类图、ER 图、状态图、时间线与思维导图类的 Mermaid 请改用上文的原生简写语法，以便 Archify 执行校验并支持读者交互探索。
 
+<a id="directive-reference"></a>
 ## 指令参考
 
-未单独设置时，内联图表继承页面语言（`locale`）。Explainer 阅读器控件在中文 locale 下显示中文，其余 locale 显示英文。
+内联图继承页面区域设置，除非它们设置自己的区域设置。 Explainer 阅读器控件对 `zh-TW`、`zh-Hant`、`zh-HK`、`zh-MO` 和 `zh-Hant-*` 使用繁体中文，对其他中文区域设置使用简体中文，对其他区域设置使用英语。
 
-| 指令 | 头部参数 | 行格式 |
+| 指令 | 标头参数 | 行数 |
 | --- | --- | --- |
-| `@answer` | `scope="..."`，可选 `span=1..12`（精确桌面列宽，同面板 `span`） | 无 |
-| `@meta` | `locale`（内置图表 Viewer 语言包涵盖 `en`、`zh-CN`、`zh-TW`、`es`、`ko`、`ar`、`ru`、`th`、`ja`、`pt-BR`）、`quality_profile`、`style`（`clean`、`editorial`、`product`、`swiss`；读者可切换）、`repo_url`、`repo_revision` | 无 |
-| `@source <id>` | `title`、`url`，或 `path` 配合 `lines=start:end` | 无 |
-| `@steps` | `id` | `id | title | detail? | diagram-id? | node? | from~to? | edge-ids?`（node 与 route 互斥） |
-| `@callout` | `id`、`level=note|warning|open-question`、`title` | 每行一个单元格；各行拼接为段落 |
-| `@facts` | `id` | `label | value` |
-| `@metric` | `id`、`label`、`value`、`limit`、`unit`、`note`、`typical=true` | 无；`value` 或 `limit` 必填 |
-| `@comparison` | `id`、`columns="A,B"`、`label` | `criterion | cell per option` |
-| `@prose` | `id`、`text` | 每行一个单元格 |
-| `@list` | `id`、`ordered=true` | 每行一个单元格 |
-| `@code` | `id`、`source=<source-id>`、`language` | 无 |
-| `@diff` | `id`、`caption` | 紧随其后的 ```` ```diff ```` 围栏 |
-| `@image` | `id`、`path`、`alt`、`caption` | 无 |
-| `@chart` | `type`（`bar`、`line`、`pie`）、`data`（`.csv` 或 `.json`）、`x`、`y`、`orientation=horizontal`、`series`（为每个 `y` 列指定 `bar` 或 `line`）、`unit`、`title`、`id` | 无 |
-| `@<diagram type>` | `id`、`title`、`changes` | 上述紧凑行语法 |
-| `@diagram <type>` | `id`、`source`、`title` | 无 |
+| `@answer` | `scope="..."`，可选 `span=1..12`（精确的桌面列，如面板跨度） | 无 |
+| `@meta` | `locale`（捆绑的图表查看器目录包括`en`、`zh-CN`、`zh-TW`、`es`、`ko`、`ar`、`ru`、`th`、`ja`、`pt-BR`）， `quality_profile`、`style`（`clean`、`editorial`、`product`、`swiss`；读者可以切换）、`feedback_links`（布尔值）、`repo_url`、`repo_revision`、`repo_provider`、`repo_link_mode` | 无 |
+| `@source <id>` | `title`、`url` 或 `path` 以及 `lines=start:end` 和可选的 `revision` | 无 |
+| `@steps` | `id` | `id \| title \| detail? \| diagram-id? \| node? \| from~to? \| edge-ids?`（节点和路由互斥） |
+| `@callout` | `id`, `level=note\|warning\|open-question`, `title` | 每行一个单元格；行连接成段落 |
+| `@facts` | `id` | `label \| value` |
+| `@metric` | `id`, `label`, `value`, `limit`, `unit`, `note`, `typical=true` | 没有；需要`value`或`limit` |
+| `@comparison` | `id`, `columns="A,B"`, `label` | `criterion \| cell per option` |
+| `@prose` | `id`, `text` | 每行一个单元格 |
+| `@list` | `id`, `ordered=true` | 每行一个单元格 |
+| `@code` | `id`, `source=<source-id>`, `language` | 无 |
+| `@diff` | `id`, `caption` | 接下来的```` ```diff ````栅栏 |
+| `@image` | `id`, `path`, `alt`, `caption` | 无 |
+| `@chart` | `type`（`bar`、`line`、`pie`）、`data`（`.csv`或`.json`）、`x`、`y`、`orientation=horizontal`、`series`（一个`bar`或每`y`列`line`）、`unit`、`title`、`id` | 无 |
+| `@<diagram type>` | `id`, `title`, `changes` | 上面的紧凑行 |
+| `@diagram <type>` | `id`, `source`, `title` | 无 |
+
+`@meta feedback_links=false` 隐藏页脚中的反馈和 GitHub 星形链接。默认情况下它们是可见的。固定仓库时，在同一 `@meta` 指令中将 `repo_url` 与 `repo_revision` 配对，并在同一指令中包含可选的 `repo_provider`（`github`、`gitee` 或 `gitlab`）和 `repo_link_mode`（`web` 或 `local-only`）；没有 `repo_url` 或 `repo_revision` 的单独 `@meta` 指令将被忽略，链接模式默认为 `web`。
 
 普通段落、单层列表和 Markdown 表格无需指令。表格首个表头单元格用于标注行标题列；对比单元格末尾可加 `{good:Label}`、`{caution:Label}` 或 `{bad:Label}`，行标签末尾可加 `{#row-id}`。仅标记真正决定对比结论的单元格（通常每行一两个）；每个单元格都贴徽标反而会沦为噪声。
 
-普通代码围栏（```` ```bash title="Run the tests" ````）是带复制按钮的字面量代码片段。`@code` 会从来源的 Git 提交与行范围内提取真实代码摘录，不接受手写代码文本。`@image` 用于嵌入受控本地路径下的 PNG、JPEG、GIF 或 WebP 图片。
+普通栅栏 (```` ```bash title="Run the tests" ````) 是带有复制按钮的文字片段。 `@code` 从源的 Git 提交和行范围中获取真实的摘录；它不接受任何编写的代码文本。 `@image` 嵌入包含的本地 PNG、JPEG、GIF 或 WebP。
 
+<a id="inline-links-and-sources"></a>
 ## 行内链接与来源
 
 支持 `**bold**`、行内代码以及安全的 HTTP(S) 链接。`[Redis](node:cache-read.redis)` 和 `[path](route:cache-read.api~redis)` 会在原生 Viewer 中打开既有目标。`[details](block:next)` 用于页内跳转。
@@ -260,10 +286,11 @@ xychart-beta
 @code source=router language=js
 ```
 
-传入 `--repo-root /path/to/repository` 以启用代码摘录。传入后，每个带行范围且被引用的仓库来源在读者悬停引用时还会显示固定行内容；无法核验的来源则退化为普通引用。工具会自动解析 origin 与 HEAD，也接受 `@meta repo_url=... repo_revision=<full-commit>`。提交、路径与行范围必须真实存在，工作区未提交的改动不能替代已提交的字节内容。
+通过 `--repo-root /path/to/repository` 获取代码摘录。有了它，当读者将鼠标悬停在引文上时，每个具有行范围的引用仓库源也会显示其固定行；无法验证的来源仍然是简单的参考。该工具解析原点和 HEAD，或接受 `@meta repo_url=... repo_revision=<full-commit>`。仓库`@source`可以指定`revision=<40-hex-commit>`。省略每个源 `revision` 或匹配文档 pin：显式 `@code` 拒绝两种质量配置文件下的不匹配；对于普通引用，`showcase` 保留没有摘录的普通引用，而 `--quality standard` 仍然可以加载文档图钉的摘录，因此标准质量的摘录不会验证不同的引用版本。提交、路径和行范围必须存在。工作树编辑不能替换提交的字节。
 
 `[5 ms](typical:Description of the value)` 会生成静态脚注，打印时同样保留。
 
+<a id="panels-and-layout"></a>
 ## 面板与布局
 
 每个面板标题尽量写成具体问题。`{#id}` 提供用于链接与面板替换的稳定 ID；`{#id span=7}` 固定为 1–12 列宽。建议省略 `span`：页面会测量各面板并规划排版，保持源顺序且将结论放在左上角，同时为每张图留出足以看清标签的宽度，并避免表格与代码被裁切。在无 JavaScript 环境下会应用静态宽度；窄屏和打印模式下所有面板纵向堆叠。
@@ -276,21 +303,24 @@ xychart-beta
 使用生成的轻 DOM（light DOM）承载页面内容。单文件页面内置冻结资产与原生图表载荷，且不得自动请求外部资源。静态检查会拒绝手写的带 `shadowrootmode="open"` 或 `shadowrootmode="closed"` 的 `<template>` 元素。
 
 ```sh
-node archify/bin/archify.mjs finalize explainer candidate.archify.md answer.html --json
+node bin/archify.mjs finalize explainer candidate.archify.md answer.html --json
 ```
 
-通过后，请确保文本回复本身即可独立阅读：用 1–3 行给出结论，然后在最后一行附上指向该页面的 Markdown 链接，并使用读者所用语言的描述性标题，例如 `[查看测试报告](/abs/path/test-report.html)`。不要罗列门禁项，也不要用目录、日志或 `--open` 替代该链接。无论页面是用户主动要求生成，还是由本技能“选择产物”章节中的 `proactive` 或 `always-on` 模式自动生成，都遵循同样的回复格式。若 `finalize` 未通过且已停止修复，请用纯文本回答，说明页面未生成，并且不要提供页面链接。
+通过后，用一到三行给出结论，包括关键原因、数字或建议。将任何更新通知放在链接之前。在自动模式下使用相同的格式。在最后一行，添加指向页面的 Markdown 链接，并使用用户语言的描述性标题，例如 `[查看测试报告](/abs/path/test-report.html)`。不要用目录、日志或 `--open` 替换链接。
+
+仅在失败或剩余写入警告时提及门。不要粘贴草稿。当最终确定未通过并且修复停止时，以文本形式回答，说该页面未生成，并且不给出页面链接。
 
 链接形式：使用本地绝对路径作为 Markdown 链接目标（含空格时用 `<...>` 包裹），不要使用 `file://`。不同宿主的渲染行为不同：支持渲染本地 Markdown 链接的桌面端或 IDE 聊天界面可点击打开该页面；终端界面则可能仅将其显示为带样式的纯文本而无法点击（例如 Codex CLI 会给 Web URL 加超链接，但不会给本地文件加超链接：openai/codex#25934、openai/codex#22585）。请保留绝对路径以便用户手动打开，并且不要在未实际确认的宿主环境里宣称链接可点击或已被打开。
 
-当草稿使用 `@code` 时，请加上 `--repo-root <path>`。`finalize` 会完成校验、原子交付并检查 HTML；它不会启动浏览器，其回执会将浏览器门禁记为未运行。失败时会输出行号、组件、原因与修复示例；请修正草稿后重跑并输出到同一路径。
+当草稿使用`@code`时，添加`--repo-root <path>`。默认情况下，`finalize explainer`按顺序运行三个静态门。 `validate` 检查草稿，`deliver` 编写HTML 和送达回执，然后`check` 验证所送达的文件是否符合要求的出处。浏览器门记为`not-run`。添加`--browser-check`以在静态门之后运行它。写入 HTML 后，后续检查可能会失败。使用回执修复草稿并重新运行定稿，然后再共享结果。
 
 写作告警遵循[写作规范](#writing)规则：超过 50 个中文单位或 28 个英文词的句子、超过 4 句或 120 个单位的段落、轻动词（light verb）、套话短语、开场白与收尾客套话、无边界数量词、数字后紧跟“以上/以下/以内”、可用常用词替代的长英文词、大段加粗的结论以及超过 50 个单位的 `scope`。每条告警都会点出匹配文本及修复建议；只要修复不改变原意就请修正。`--writing warn|strict|off` 用于设定严重级别。
 
+<a id="panel-replacement"></a>
 ## 面板替换
 
 ```sh
-node archify/bin/archify.mjs patch explainer answer.html next replacement.md revised.html --json
+node bin/archify.mjs patch explainer answer.html next replacement.md revised.html --json
 ```
 
 替换文件包含一个使用相同稳定 ID 的 `##` 面板；未改动的内容与冻结资产均会保留。若要修改共享来源、结论或整篇文档级结构，请对完整草稿重跑 `finalize`。

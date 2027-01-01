@@ -1,6 +1,12 @@
+<a id="authoring-contract"></a>
 # 编写契约
 
-仅当原生图表编写需要更多细节时阅读本参考文档。Schema 与示例仍具有权威性。
+对于初稿使用 `node bin/archify.mjs guide --draft <type>`。当你需要更多详细信息时，请跳至相关部分。
+
+- **田野与证据**·[Schema lookup](#schema-lookup)·[Repository evidence](#repository-evidence)·[Engineering profile](#engineering-profile-default)
+- **演示**·[Language](#language-consistency)·[Title](#title-hierarchy)·[Legend](#legend-contract)·[Icons](#node-icons)·[Visual preset](#visual-preset-default)
+- **布局**·[Mode placement](#mode-placement)·[Workflow layout](#workflow-layout-contracts)·[Geometry rules](#executable-geometry-rules)·[Hand-placed fallback](#hand-placed-fallback)
+- **修理**·[Composition](#composition-repair)·[Labels](#label-repair)·[Workflow viewport](#workflow-viewport-repair)·[Repair order](#repair-order)
 
 <a id="composition-repair"></a>
 ## 组合结构修复
@@ -17,15 +23,11 @@
 <a id="schema-lookup"></a>
 ## Schema 查阅
 
-请同时阅读对应模式的 Schema 与 `schemas/common.schema.json`。各模式 Schema 使用了 `$ref`，共享枚举值定义在公共文件中。
+使用`guide --draft <type> --json`中的模式架构和引用的定义。在 JSON 输出中，`schema.$defs` 保存本地定义，`definitions` 保存`schemas/common.schema.json` 中引用的条目。 `#/$defs/…` 引用保留在包含它的文档中，包括公共定义中。
 
-- `componentType`：`frontend`、`backend`、`database`、`cloud`、`security`、`messagebus`、`external`
-- 实体关系图（ERD）文档使用 `entities` 与 `relationships`；`key` 接受 `pk`、`fk` 或 `uk`，`fromCardinality`/`toCardinality` 接受 `one` 或 `many`。
-- `variant`：`default`、`emphasis`、`security`、`dashed`
-- 关系 ID 遵循共享标识符模式，且在其所属集合内必须唯一。
+对于原始查找，请遵循 [fallback rules](../SKILL.md#native-diagram-authoring)。使用 [schema index](../schemas/README.md#files) 定位集合。检查 `componentType`、`variant`、基数、键、边界类型以及针对其定义的证据。关系 ID 在其集合中必须是唯一的。使用结构示例并编写新的 ID、措辞、事实和布局。
 
-严禁捏造字段。编写任何新字段、枚举值或受约束文本前，请先查阅其 Schema 定义，包括公共 `$ref` 引用目标。请重点核对边界类型、仓库标识以及源码引用的数据结构。示例仅用于演示结构，并不穷举所有合法值。请自行编写全新的 ID、文案、事实与布局。
-
+<a id="workflow-layout-contracts"></a>
 ## Workflow 布局契约
 
 新建工作流使用 schema v2；当既有源文件必须保留固定几何位置时，继续使用 schema v1。在这两个版本中，`col` 均须保持在 `0..5` 范围内，且严禁以删除语义边标签作为间距修复手段。存在绝对坐标时，不得仅修改 `schema_version`：请遵循规范的[迁移与布局回执契约](../renderers/workflow/README.md#migration-and-layout-receipt)。完整的规范性不变量位于 workflow 渲染器的[布局契约](../renderers/workflow/README.md#layout-contracts)。
@@ -42,13 +44,11 @@
 <a id="language-consistency"></a>
 ## 语言一致性
 
-请选择一种主要编写语言。用户显式指定时以用户选择为准；否则使用请求本身的语言，若请求本身不带语言倾向，则使用对话的主导语言。交互查看器（Viewer）区域设置需单独选定：务必将匹配的 `meta.locale` 写为格式规范的语言标签，如英文用 `"en"`，简体中文用 `"zh-CN"`，西班牙语用 `"es"`，其他语言使用对应标签。渲染器直接消费所编写的区域设置，不会从图表文本中推断语言。省略该字段的文档仍然有效，且默认使用英文。
+遵循 [first-draft language guidance](authoring-defaults.md#presentation-and-modes) 和 [schema rules for locale and translations](../schemas/README.md#files)。对于双语图表，通过明确请求选择一种主要查看器语言，然后提示顺序或对话主导。
 
-`meta.locale` 仅控制渲染器自有的读者界面：`<html lang>`、文档标题后缀、默认 SVG 描述与聚焦标签、默认图例标签，以及固定的交互查看器（Viewer）控件、状态、无障碍名称和错误提示。它绝不会翻译用户编写的内容。请另行将主要语言应用于标题、副标题、节点与关系文案、边界、泳道、分组、图例标签覆盖项及卡片。双语图表同样需要为交互查看器（Viewer）选定一种主区域设置；优先遵循用户明确指定的主语言，其次按提示词顺序或对话主导语言决定。
+`meta.locale` 仅控制渲染器拥有的阅读器表面：`<html lang>`、文档标题后缀、默认 SVG 描述和焦点标签、默认图例标签以及固定的查看器控件、状态、辅助功能名称和错误。它从不翻译创作的内容。将主要语言分别应用于标题、副标题、节点和关系副本、边界、车道、组、图例标签覆盖和卡片。
 
-内置交互查看器（Viewer）语言包登记在 `locales/manifest.json` 中：当前包含 `en`、`zh-CN`、`zh-TW`、`es`、`ko`、`ar`、`ru`、`th`、`ja` 和 `pt-BR`。对于这些语言，仅凭 `meta.locale` 即可选中完整语言包。标签匹配不区分大小写（`zh-cn` 会选中 `zh-CN`），但地区与文字变体彼此独立：`zh-Hant`、`es-MX` 或 `ko-KR` 不会匹配到任何内置语言包。
-
-`meta.translations` 是可选的按键覆盖对象：它将渲染器的规范消息键（见 `locales/en.json` 或 `renderers/shared/i18n.mjs` 中的 `catalogKeys()`）映射为译文字符串，且译文中的 `{placeholder}` 占位符必须与英文原文完全一致。每条消息的解析优先级为：有效的 `meta.translations` 值 → 所选内置语言包 → 英文。对于内置语言，只需提供该图表需要调整措辞的键，其余文案仍保留原语言。省略该字段或传入 `{}` 表示不做覆盖。对于没有内置语言包的语言，请在此处提供完整译文。可复用 `examples/locales/` 或此前已审阅语言包中的适用译文，补译缺失的键，并用英文原文核对键名与占位符。
+检查 `locales/manifest.json` 是否有捆绑标签。区域和脚本变体是不同的，因此 `zh-Hant`、`es-MX` 和 `ko-KR` 需要翻译。将键和占位符与 `locales/en.json` 匹配。每条消息解析为：有效 `meta.translations` 值 → 所选捆绑目录 → 英语。对于捆绑的语言环境，仅提供图表需要更改其措辞的键；语言的其余部分被保留。省略该字段或提供 `{}` 意味着不覆盖。对于没有捆绑目录的语言，请在此处提供目录。重复使用 `examples/locales/` 或之前审阅的目录中的合适翻译，翻译缺失的键，并使用英文源检查键和占位符。
 
 未知键名或占位符不匹配的值将被拒绝，并回退保留较低优先级的消息；此类问题会在 stderr 中报为 `i18n/invalid-translation`，并在 `validate --json`、`deliver` 与 `finalize` 回执的 `diagnostics[]` 中作为警告出现。非英文区域设置下仍解析为英文的键会报为 `i18n/translation-coverage`，同时列出缺失键及其英文原文；只需补齐这些键即可修复缺口。覆盖率衡量的是最终解析后的语言包，而非覆盖对象本身的大小。
 
@@ -56,6 +56,7 @@
 
 请原样保留精确的产品名、代码标识符、命令、协议、API 路径与环境名。这些术语可在本地化文案中保留英文，但周围的解释性正文仍须使用所选语言。渲染器自有的默认图例标签跟随 `meta.locale`；仅当图表需要不同的领域措辞时才编写 `meta.legend.entries.*.label` 覆盖项，并保持该覆盖文案使用主要语言。
 
+<a id="visual-preset-default"></a>
 ## 视觉预设默认值
 
 默认省略 `meta.visual_preset`。此时渲染器会在浅色与深色模式下均以 `classic` 打开图表。配色模式与视觉预设是相互独立的查看器状态：切换 Light / Dark 时必须保留当前预设。仅当用户明确要求对应视觉风格时，才编写 `signal-flow`、`blueprint`、`editorial`、`sketch`、`pastel`、`playbook` 或 `notebook`。
@@ -65,6 +66,7 @@
 
 普通系统架构图应省略 `meta.engineering_profile`。仅凭出现区域、集群或安全边界等措辞，并不足以启用工程档位。仅当用户明确要求生产部署拓扑、职责交接或 fail-closed 部署审查，且源事实已知时，才启用 `deployment-ownership`。一旦启用，严禁仅仅为了通过校验而移除工程档位；请修复所编写的事实或如实报告诊断结果。
 
+<a id="title-hierarchy"></a>
 ## 标题层级
 
 只使用一个简洁标题，让图表本身承载解释信息。默认省略 `meta.subtitle`，且绝不要用它复述标题、节点、连线或卡片内容。仅当用户明确要求副标题时才添加一行简短辅助说明；省略或留空副标题不得在生成的查看器中留下空白视觉行。
@@ -84,6 +86,7 @@
 - 穿过容器边界是有意为之的几何行为，但长距离贴合结构边界走线则不允许。
 - 连线穿过无关的不透明节点始终属于硬性失败，不受质量档位（`qualityProfile`）影响。
 
+<a id="explicit-via-coordinates"></a>
 ### 显式 `via` 坐标
 
 使用解析后的出发锚点 `S = [sx, sy]` 与到达锚点 `T = [tx, ty]`。锚点起始于各边中点，但自动路由与自动端口分散会按上文所述移动它们；切勿假定从自动路由复制出的锚点等同于新编写显式路由的锚点。显式 `via` 路由不参与自动端口分散。
@@ -111,6 +114,7 @@
 
 完整路径为 `[180, 160] → [180, 200] → [300, 200] → [300, 260] → [360, 260]`。若仅将首个路径点改为 `[200, 200]`，出发线段会变成斜线；若改为 `[180, 120]`，虽然 x 坐标对齐，但线段会向上穿过源节点内部而非从底部向外引出。两种改动均违反 `fromSide: "bottom"`，并触发 `clean-flow/endpoint-side-direction`。此示例仅说明端点方向约束：完整路由仍须避开无关节点，并满足上文其余几何规则。
 
+<a id="spacing-and-labels"></a>
 ### 间距与标签
 
 在 showcase 级别的 Architecture 中，未固定位置的连接标签在无碰撞时保持默认位置。若发生碰撞，渲染器会沿现有路由尝试一组有限的邻近位置，在解析后的画布内避开节点、边界标题、其他标签与其他路由。显式设置 `labelAt`、`labelDx`、`labelDy` 或 `labelSegment`（包括设为零）会禁用这一回退机制。路由与拓扑保持不变；若附近无净空位置，校验将报告原始碰撞。在添加手动控制项前，请先通过 `--layout-json` 查看解析后的标签位置。Standard 档位保留既有行为。
@@ -127,6 +131,7 @@ CJK characters count as two units
 
 关系标签属于语义数据。若间距不足，请依次移动标签、调整路由或间距，再在保留语义的前提下精简措辞。仅当两端节点已完全隐含该含义，且标签不承载协议、动作、方向、同步/异步行为或跨边界机制时，才可省略文案。请保留所有有意义的标签，严禁把删除标签当作间距修复手段。如果某条关系因两端已完全隐含其含义而在起草时就未加标签，请说明文案冗余的原因；这是语义编写选择，而非间距修复。在 workflow v2 中，请先让编译器按实测遮罩分配空间，再根据诊断施加 `labelAt`、`labelDx`/`labelDy` 或 `labelSegment`。每次仅调整一个诊断指向的几何控制项，除非多条边共享受限走廊；在那种情况下，请依据实测几何规划最小的联动修改并一并验证。Architecture、workflow、sequence、dataflow 与 lifecycle 均可通过 `validate <type> <candidate.json> --layout-json` 输出布局证据（sequence/dataflow/lifecycle 会报告节点框与边路由点）；其余类型请使用校验诊断与渲染后的 SVG 几何进行判断。添加手动路由前，请先确认是否存在不必要的代理添加控制项导致自动端口分散被禁用；请保留用户要求的路由意图。务必依据上述实测净空规则计算，而非猜测坐标。
 
+<a id="repair-evidence"></a>
 ### 修复证据
 
 对于 architecture，`validate architecture <input.json> --layout-json` 会输出解析后的组件框、边界框、连接点与标签位置。可测量的被拒布局同样会返回这些字段，并包含 `ok: false`、`contract: "archify-architecture-layout-v1"`、诊断信息及退出码 1。这仅作为修复证据，不代表产物被接受，且不会写入 HTML。格式错误输入或实现异常仍返回不含布局信息的普通失败回执。所有原生图表类型均支持 `validate <type> <input.json> --layout-json`；每份报告包含 `ok`、`diagram_type`、`viewBox` 及该类型的实测元素几何信息（workflow、sequence、dataflow 与 lifecycle 为节点与边路由；其余类型为实体、类型、阶段段或条形）。若工具需要同时获取两种结果，可执行 `validate <type> <input.json> --json --with-layout`：通过时的回执会在一次渲染中同时给出 `--json` 判定结果，并在 `layout` 字段下附带同一份报告。失败的候选草稿仅返回不含 `layout` 的普通失败回执；若需被拒布局证据，请单独使用 `--layout-json`。图文详解页（Explainer）文档无布局报告，并会拒绝该选项。
@@ -137,6 +142,7 @@ CJK characters count as two units
 
 当多条交叉连线或走廊诊断涉及同一批节点时，请先整体审视这些节点的摆放位置，再决定是否添加路由控制项。每次执行一套连贯的修复并校验；零散微调标签无法消除共享的布局瓶颈。请按诊断码、作用对象（`subject`）与阶段（`stage`）对比诊断结果，而非仅看总数。
 
+<a id="repair-order"></a>
 ### 修复顺序
 
 1. 修复缺失或非法的 `meta.quality_profile` 以及 Schema 错误。
@@ -153,36 +159,34 @@ CJK characters count as two units
 <a id="mode-placement"></a>
 ## 模式摆放规则
 
-### Architecture
+<a id="architecture"></a>
+### 架构
 
 请参考[组合与语义](authoring-defaults.md#composition-and-meaning)选择概览层级或机制细节层级。建立一条清晰的主阅读路径；当所请求的拓扑需要更多空间时，可跨多行有意义地排布。在所选抽象层级下保持概览可读，并在能够解答读者疑问时展开实现细节。仅对真实的所有权、信任域、进程或部署边界进行分组；边界不能替代关系连线。
 
-新建 Architecture 时，在顶层设置 `"layout": {"mode": "auto"}`，并提供真实组件与有向连接。渲染器会自动为未指定 `pos` 的组件计算位置，并根据文本测量未指定 `size` 的卡片尺寸。省略 `meta.viewBox` 以交由渲染器自动适配画布。例如，以下顶层字段可摆放一段关系的两个端点：
+对于新的架构，在每个组件上将 `"layout": {"mode": "grid"}` 设置为顶层，并使用整数 0 索引 `row` 和 `col`。提供真实的组件和定向连接。当省略像素控件（`pos`、`size`、`origin`、`gapX`、`gapY`、`cellW`、`cellH`、`via`、`labelAt`、`meta.viewBox`）时，渲染器会自动计算精确的大小、间距和布线。例如：
 
 ```json
 {
-  "layout": {"mode": "auto"},
+  "layout": {"mode": "grid"},
   "components": [
-    {"id": "client", "type": "frontend", "label": "Client"},
-    {"id": "api", "type": "backend", "label": "API"}
+    {"id": "client", "type": "frontend", "label": "Client", "row": 0, "col": 0},
+    {"id": "api", "type": "backend", "label": "API", "row": 0, "col": 1}
   ],
   "connections": [{"from": "client", "to": "api", "label": "HTTP"}]
 }
 ```
 
-若已提供绝对坐标，请保留在组件的 `pos` 中。显式尺寸、连接边、路径点与标签位置仍会约束绘图结果。如需按行列分配位置，请使用 `mode: "grid"`。省略 layout mode 的文档将继续保留其原有坐标契约。当分支较难追踪时，可通过 `validate architecture <source.json> --layout-json` 检查解析后的组件框与连接路径。
+将提供的绝对位置保留在组件的 `pos` 中。明确的尺寸、连接边、路径点和标签位置继续限制绘图。没有网格的文档保持引擎内部自动放置（切勿将`row`/`col`与`mode: "auto"`混合）。省略布局模式的文档保留其现有的坐标契约。当难以追踪分支时，使用 `validate architecture <source.json> --layout-json` 检查已解析的组件盒和连接路径。
 
 若外部参与者事实上位于系统边界之外，请将其放在边界框外部。边界会绘制为包裹其全部成员的带内边距矩形框，因此请将成员摆放为一个紧凑的轴对齐簇（不要留出空凹槽让非成员落入内边距框内），并让所有非成员位于该框之外；在 showcase 质量下，若边界框吞入了非成员，会触发 `layout/boundary-encloses-non-member`。Standard 档位保留既有接受行为。
 
-### Workflow
+<a id="workflow"></a>
+### 工作流程
 
-新建工作流请使用 `readable-v2` 并设置 `layout.mode: "auto"`。若证据支持存在一条主路径，请在 `mainPath` 中按顺序列出其步骤。将每个独立异常连接到触发它的步骤。旧几何图形继续保留 `fixed-v1`。
+遵循车道、例外路径、自动间距的[Workflow defaults](authoring-defaults.md#workflow)和`evidence.verifiedRepair`。请参阅 [layout and migration](#workflow-layout-contracts) 了解 `readable-v2` 和旧版 `fixed-v1` 几何体。
 
-按职责或有意义的阶段对步骤分组，避免每个步骤独占一条泳道。在所有权允许的前提下，将同一阶段的步骤及其局部异常出口放在一起。对于列式布局，使用 `0..5` 表示逻辑推进顺序，并保持正常主路径单调向右递增。
-
-对于带终止分支的列式[纵向链式工作流](../renderers/workflow/README.md#vertical-workflows)，将主步骤按顺序连在同一泳道和同一列中；将终止结果节点放到其他泳道，每条泳道每列放置一个。省略所有 `yOffset` 值（包括结果节点上的），并保持路由为自动。链内存在分叉或环路，或结果节点拥有出边时，需要改为显式摆放。请保留彼此独立的拒绝、取消、回滚与恢复路径及其语义标签。重试与异常返回路由应绕行主泳道走廊外侧。
-
-若连线发生冲突，请先检查 `evidence.verifiedRepair`，再决定是否添加路由控制项。仅当受影响位置允许变动时，才一并应用这些编辑。若需在同一 `(lane, col)` 内手动摆放，请使用不同的 `yOffset` 值，为矩形框、标签与路由留出空间。
+保持列进展在快乐路径上单调。垂直链内的分叉或循环或具有传出边缘的结果需要显式放置。路线重试和异常返回在主车道走廊之外。对于在共享 `(lane, col)` 中手动放置，请使用不同的 `yOffset` 值，并为矩形、标签和路线留出空间。
 
 <a id="workflow-viewport-repair"></a>
 #### Workflow 视口修复
@@ -193,16 +197,17 @@ CJK characters count as two units
 
 在所有权与显式几何允许的前提下，将属于同一阶段的单步泳道合并。对于符合条件的纵向链，请一并移除所有可选偏移量。否则，请将步骤重新分配到各逻辑列与有意义的泳道中，同时保持主路径单调推进。必须保留所有必需节点、关系、标签与语义校验。若所有权或绝对固定位置阻止了重排，请如实报告该约束，切勿自动合并泳道或移动固定点。修改 JSON 并交付新 HTML 后，须重新运行浏览器检查并查看首屏；仅静态校验通过不足以确认视口适配。以上内容为修复方向，而非保证可用的固定坐标。
 
-### Sequence
+<a id="sequence"></a>
+### 序列
 
 对于较长的新建时序图，在标签能放下的前提下，消息间距可尝试 28–30 单位。为备注与阶段边界留出额外空间，并保留已提供的时间信息。
 
-参与者按对话角色排序，消息自身决定垂直顺序。仅按语义使用 return/async/security 变体，不要用作装饰；时序图不使用自动端口分散。阶段段（`segment`）的 `from`/`to` 边界必须与每条消息箭头（`message.y`）保持至少 4px 的距离：边界与箭头重合会让读者无法判断消息所属阶段，showcase 质量会报告 `sequence/segment-message-border-run`。Standard 档位保留既有接受行为。
+参与者按对话角色排序。消息有其垂直顺序。使用 return/async/security 变体表示含义，而不是装饰；序列不使用自动端口扩展。段的 `from`/`to` 边缘必须与每个水平消息箭头保持至少 4px 距离，包括自消息的返回腿。沿着箭头的边缘使读者无法辨别消息属于哪个阶段，并展示质量报告`sequence/segment-message-border-run`。标准保留其现有的相边界接受行为。
 
-首稿结构：每条消息必须包含 `from`、`to`、`label` 以及不小于 160 的数值 `y`。带 `payload` 的消息还必须提供 `id`。`from` 与 `to` 必须是不同的参与者——不支持自消息（`sequence/self-message-unsupported`）。可选阶段色带为 `segments[]`，必须包含 `from`、`to` 与 `label`（阶段段无 `id`）。在参与者上捏造 `pos`/`size` 会导致 Schema 校验失败——位置完全由排列顺序决定。省略 `meta.viewBox`，这样自动高度会恰好容纳时间线与图例（最小 327px 可读带），而不会死锁在 760px 下限；同时 2–3 个参与者的布局在标签放得下时会收紧至 920px 默认宽度以下（4 个及以上保持 920px；长标签仍会加宽）。
+初稿形状：每条消息都需要`from`、`to`、`label`，以及至少160的数字`y`。带有 `payload` 的消息也需要 `id`。 `from`和`to`可以为内部操作指定同一参与者。渲染器绘制一个循环并保留其完整高度、标签和注释空间。循环后为下一个消息标签和任何包装的注释留出空间。参见[Sequence layout budget](../renderers/sequence/README.md#layout-budget)。可选相位带为 `segments[]` 以及所需的 `from`、`to` 和 `label`（无段 `id`）。在参与者身上发明 `pos`/`size` 会导致模式验证失败——仅靠顺序来放置它们。省略 `meta.viewBox`，因此自动高度适合时间轴 + 图例（最小 327px 可读带），而不是固定的 760px 楼层，因此当标签适合时，2–3 参与者将包展开到低于 920px 默认值（4+ 保持在 920px；仍然存在长标签）加宽）。
 
 <a id="dataflow"></a>
-### Dataflow
+### 数据流
 
 阶段（stage）用于表达转换或托管职责。首稿可将可选的 `row` 留空。为汇合（join）节点的每个已核实输入来源提供独立输入连线，并检查穿过中间阶段的绕行交叉连线。为每条数据流提供简洁的标签，说明数据内容或操作动作。请参照[数据流编写默认值](authoring-defaults.md#dataflow)选择视觉约定。
 
@@ -210,6 +215,7 @@ CJK characters count as two units
 
 在任一质量档位下，省略 `meta.viewBox` 都会让画布宽度自动适配全部阶段与节点（包括显式节点宽度）。宽度按内容加 24px 右侧内边距计算，最小 480px（五个默认阶段仍需约 1068）；左侧溢出仍需通过修复节点解决。显式编写的 `viewBox` 保持固定。Showcase 节点自动增宽、可读字号、内容高度计算、端口桥接以及有界标签定位，仅在同时省略画布与所有节点宽度时才会生效。`--quality` 会覆盖 `meta.quality_profile`；未传时，优先使用环境变量 `ARCHIFY_QUALITY_PROFILE`，否则采用 JSON 中的档位设置。
 
+<a id="erd"></a>
 ### ERD
 
 将 Schema 对应的 ERD 既视为关系映射图，也视为数据表目录。若数据库模式包含超过 8 张表或 50 个字段，则属于高密度全表结构图：请先使用 `meta.quality_profile: "standard"`，避免为了反复修复 showcase 路由而牺牲完整字段的可见性。将每个物理列写入 `attributes`，保留源 SQL 类型，并以 `SQL_TYPE｜中文备注` 的格式在类型字符串中保留字段中文注释，因为 Schema 没有独立的注释属性。默认交互查看器（Viewer）在 `read` 层级即可展示这些字段行；切勿依赖悬停/聚焦或卡片来呈现物理字段。卡片可用于解释约束、推断关系或领域规则，但绝不能替代字段清单。
@@ -224,7 +230,8 @@ CJK characters count as two units
 
 自动画布会按默认图例始终包含在生成内容内的方式计算尺寸；通过 `meta.viewBox` 固定的画布则会报告图例容量，而不会丢弃图例说明。背景带、端口与读者交互契约详见 [`../renderers/erd/README.md`](../renderers/erd/README.md)。
 
-### Tree
+<a id="tree"></a>
+### 树
 
 依据分支广度与实测高度选择布局方向。对于较深且较窄的树，可尝试 `"right"`。如果较宽的大纲纵向拉长至多屏，请对比 `layout.direction: "down"`（默认），并检查标签是否保持清晰可读。请保留用户指定的方向。
 
@@ -235,7 +242,7 @@ CJK characters count as two units
 当用户要求绘制决策树时，如果每个结果恰好只有一个父节点且条件能放入子节点标签中，请使用 Tree；如果需要带标签的转换、汇合或循环，请使用 Workflow。详见 [`../renderers/tree/README.md`](../renderers/tree/README.md)。
 
 <a id="class"></a>
-### Class
+### 类图
 
 首稿中请省略所有类型上的 `row`、`col` 和 `pos`，并将画布、关系路由、连接边与标签保持未固定状态。包含已核实的方法参数与返回类型。
 
@@ -248,16 +255,16 @@ CJK characters count as two units
 字段放入 `attributes[]`，操作放入 `methods[]`。`parameters` 写成如 `"msg: Message"` 的单一字符串，返回类型写入 `returns`。枚举成员作为仅含 `name` 的属性记录。关系必须包含 `from`、`to` 与 `kind`，`id` 可选。
 
 <a id="timeline"></a>
-### Timeline
+### 时间轴
 
 仅在确有语义区分时保留单事件泳道。当不同时间戳很少时，若压缩坐标轴将一段短间隔拉长到整页，可尝试对比更窄的 `layout.width`。同时发生的事件保持在同一时刻。
 
-时间线图回答的是“什么事件在何时发生，彼此间隔多久？”。每个事件必须提供带显式 `Z` 或 `±HH:MM` 偏移量的 ISO 8601 `at` 时间戳；缺少偏移量的时间戳将被拒绝而不会被猜测。`meta.timezone`（IANA 时区，默认 `UTC`）决定刻度与标签的显示时钟，坐标轴标题会标出该时区。`meta.evidence` 为必填项：`observed` 用于有记录的事实事件（日志、git 历史、值班告警记录），`illustrative` 用于说明性输入。严禁将虚构或估算时间标为 `observed`，也不得用输入中不存在的事件填补空白。
+时间线回答“什么时候发生的事情，相隔多远？”。每个事件都需要一个 ISO 8601 `at` 以及明确的 `Z` 或 `±HH:MM` 偏移量；没有时间戳的时间戳会被拒绝而不是被猜测。 `meta.timezone`（IANA，默认`UTC`）是刻度和标签的显示时钟，轴标题说明了它。对于没有一天中的时间的里程碑，将每个 `at` 写为日历日期 (`YYYY-MM-DD`)：然后在没有时钟、偏移或区域的整天中绘制时间线，并且 `meta.timezone` 被拒绝 (`timeline/date-only-timezone`)。一条时间线使用一种形式；混合日期和时间戳失败`timeline/mixed-time-precision`。 `meta.evidence` 是必需的：`observed` 用于记录的事件（日志、git 历史记录、寻呼机记录），`illustrative` 用于解释性输入。切勿将发明的或近似的时间标记为观察到的时间，也切勿用输入不包含的事件来填补空白。
 
 使用 `lanes` 表示来源或类别（发布、监控、响应）；定义后每个事件都必须指定一条泳道。事件的可见文案字段为 `title`（而非 `label`）。`kind`（`default`、`change`、`alert`、`action`、`recovery`）仅控制卡片着色；捏造如 `milestone` 之类的值会导致 Schema 校验失败。无论编写顺序如何，事件都会按时间先后绘制，同时或相近事件会堆叠展示。默认情况下，超过中位间隔 8× 且占总跨度 10% 的静默期会被绘制为固定宽度断轴，并标出省略时长；设置 `layout.breaks: "none"` 可保持单一等比例时间轴。详见 [`../renderers/timeline/README.md`](../renderers/timeline/README.md)。
 
 <a id="waterfall"></a>
-### Waterfall
+### 瀑布
 
 选择能体现嵌套工作或性能瓶颈的端到端时间窗口。若直接子 span 之间存在显著空隙，请核实埋点完整性或解释未归因耗时。务必保留实测 span；仅凭空隙本身不能断言存在空闲时间或隐藏操作。
 
@@ -267,27 +274,25 @@ CJK characters count as two units
 
 成功执行 `finalize` 后，`timingReviewRecommendation` 会报告已完成直接子 span 之间、至少占父 span 总耗时 25% 的最长内部空隙。该提示不会改变追踪数据或门禁结果。
 
-### Lifecycle
+<a id="lifecycle"></a>
+### 生命周期
 
-选择具有已核实转换守卫（guard）与明确终止结果的有状态实体。核实恢复流程是延续同一实例（attempt），还是启动新实例。严禁捏造重试机制。
+按照守卫的[Lifecycle defaults](authoring-defaults.md#lifecycle)，尝试身份并重试交接。任何传出转换，甚至 `failed` → `queued`，都会删除状态的最终边界。
 
 Schema v3 是生命周期图（lifecycle）的唯一契约。`mainPath` 按顺序列出从初始状态出发的正常主路径；每一对相邻状态都必须存在转换。渲染器接管全部几何布局：主路径排成一行，指向更早阶段的回退转换（或跳向更远阶段的跨越转换）成为上方弧线，其余状态按距离主路径的步数逐层向下排列在各自源分支状态下方。仅当等效退出的标签、备注和变体完全一致，且至少有两个主路径阶段唯一构成一个符合该目标的组时，这些退出才共享同一条箭头：连续阶段会获得复合外框，非连续阶段会共享总线。其他退出保持分离，包括原始转换上带有不同备注的情况；切勿为了强制共享而删除或复制备注。生命周期图不存在泳道、列、尺寸或路由控制项。布局重试会保留转换文本的最小间距，并在主路径行最小宽度超出原始文本可读性预算时停止继续加宽；最终的宽度与标签净空校验仍照常生效。
 
 将主路径控制在读者易于跟踪的关键阶段内（约不超过六个状态），并保持转换标签简短。
 
-跟踪同一个实体 ID。如果恢复会延续同一次尝试，请画一条返回活跃状态的转换；仅附一张“重试”卡片会让失败状态看起来仍是终态。
-
-如果重试会创建新的尝试 ID，则须将旧尝试的 `failed` 状态保留为无出边的终态。任何出边（包括 `failed` → `queued`）都会移除其终态边框。如有需要，请在前面的决策节点处分叉至独立的终止交接结果。若要同时展示旧尝试的结束和新尝试的完整路径，请改用带独立尝试泳道的 Workflow。
-
 状态可通过 `group` 指明所属分组，顶层 `groups[]` 声明每个组的 `id` 与 `label`。分组标签会成为该状态的读者上下文行，因此无需额外几何框即可表达归属。引用了未在 `groups[]` 中声明的 `group` 会报结构错误。
 
 按希望读者关注的重点选择每个状态的 `type`，它会决定配色与默认图标：等待人工、时间或输入停顿用 `waiting`，评审或分支点用 `decision`，成功或失败结果用 `success` 或 `failure`，搁置状态及其他结果用 `neutral`，外部方持有工作时用 `external`，其余用 `active`。从 Mermaid `stateDiagram` 迁移时，`[*] -->` 对应 `mainPath` 的首个状态，带 `--> [*]` 的状态为结果状态（`success`、`failure` 或 `neutral`；若无其他出边则绘制为终态），`<<choice>>` 对应 `decision` 状态。复合状态 `state X { ... }` 需展平为内部子状态，并用同一标签为每个子状态重复其退出转换；共享该退出的连续主路径阶段会被自动加框。并发区域（`--`）没有对应的 lifecycle 形式：请为每个区域各画一张生命周期图。
 
+<a id="repository-evidence"></a>
 ## 仓库证据
 
 当图表需要反映真实代码时，编写前应先核查仓库入口点、运行时边界、存储、传输协议与部署配置，仅记录实际验证过的证据。每种图表类型的 `render`、`validate`、`deliver`、`preview`，以及 architecture 的 `compare` 和 workflow 的 `migrate` 均接受 `--repo-root <path>`；所有模式都以相同方式校验 `meta.repository`、节点 `sources` 与关系 `citations`。迁移带源码证据的工作流时必须传入相同的 `--repo-root`，以便在替换目标文件前先完成候选草稿校验。严禁仅凭文件位置相近或命名相似推断运行时因果关系。
 
-在 `meta.repository.url` 中声明仓库地址并提供一个完整的 40 位 `revision`，然后在对应模式的节点集合（Architecture 的 `components[]`、Workflow 与 Data Flow 的 `nodes[]`、Sequence 的 `participants[]`、Lifecycle 的 `states[]`）上附加 `sources`，包含仓库相对路径 `path`，可选 `line`、`end_line` 与 `label`。显式关系可在 `citations` 下附加相同结构的引用，详见[按图表类型区分的证据](repository-authoring.md#evidence-by-diagram-type)。校验会直接读取该提交对应的 git blob，不受工作区修改影响，且忽略本地 Git replacement refs（包括 `GIT_REPLACE_REF_BASE` 指定的引用），始终读取固定 SHA 下的原始对象。校验不会修改仓库配置或删除 replacement refs。在所有链接模式下，均要求本地 origin 匹配、提交可用、路径未越界、目标为 blob 且行号范围合法。校验完全在本地执行，不发起任何远程请求，因此既不证明仓库公开可访问，也不代表当前读者拥有访问权限。
+声明`meta.repository.url`和一个完整的40字符`revision`，然后将`sources`附加到模式的节点集合（架构`components[]`、工作流和数据流`nodes[]`、序列`participants[]`、生命周期`states[]`、ERD`entities[]`、类） `types[]`、树`nodes[]`、时间线`events[]`和瀑布`spans[]`），以及仓库相关`path`、可选`line`、`end_line`和`label`。显式关系接受`citations`下的相同引用。参见[Evidence by diagram type](repository-authoring.md#evidence-by-diagram-type)。验证会在该提交时读取 blob，独立于工作树编辑。验证会忽略本地 Git 替换引用，包括由 `GIT_REPLACE_REF_BASE` 选择的引用，并始终读取固定 SHA 处的原始对象。它不会更改仓库配置或删除替换引用。每个链接模式都需要匹配的本地源、可用提交、有界路径、blob 和有效行范围。验证是本地的，不会发出远程请求；它既不规定公共可用性，也不规定当前读者的访问权限。
 
 `link_mode` 默认为 `web`。GitHub、Gitee 与 GitLab 的 HTTPS 仓库地址会生成固定版本链接；公共托管域名 github.com、gitee.com 和 gitlab.com 会自动识别对应平台。在这三个域名上，标准 Git SSH 地址同样会生成 HTTPS 网页链接。可选字段 `provider: "github"`、`"gitee"` 或 `"gitlab"` 必须与公共域名一致。自建 GitLab 实例需显式声明 `provider: "gitlab"`；Archify 绝不会联网探测其托管平台。既有 GitHub 声明与默认交付回执字段均保持兼容。
 
@@ -321,6 +326,7 @@ GitLab URL 允许包含嵌套组（`group/subgroup/project`）。源码链接格
 
 `local-only` 接受 HTTP(S)、`git@host:path` 与 `ssh://git@host[:port]/path` 地址（包括嵌套命名空间）。请声明不含凭据的地址；本地检出 origin 上的 HTTP(S) 凭据在身份比对时会被忽略，并在诊断信息中脱敏。主机名比较不区分大小写；除 GitHub 与 GitLab 外，仓库路径保留大小写。末尾斜杠会被归一化移除。仅 GitHub、Gitee 与 GitLab（gitlab.com 或显式声明 `provider: "gitlab"` 的主机）会归一化末尾 `.git`，并将同一主机上的标准 HTTPS/443 与 Git SSH/22 视为匹配；不推断其他主机或端口上的 GitLab SSH 端点。对于其他主机，请填写实际克隆地址：传输协议、端口、`.git` 后缀以及远端相对路径与绝对路径均必须一致。例如，`git@host:Team/repo` 不同于 `ssh://git@host/Team/repo`，而 `git@host:/Team/repo` 与后者匹配。SCP 风格路径会保留字面量百分号转义，URI 路径则会将其解码。系统不会猜测 SSH 主机别名及平台特有的浏览/克隆前缀。当前版本尚未实现 Gitea/Forgejo/Bitbucket 网页链接；在有经过测试的链接提供器之前，请使用 `local-only`。未知 web provider 会报诊断错误，而不会输出猜测的链接。
 
+<a id="hand-placed-fallback"></a>
 ## 手工摆放兜底方案
 
 仅当没有任何渲染器可运行时使用。请从 `assets/template.html` 起步，保留语义 CSS 类名，维持内联 SVG/无障碍结构，并执行交付视觉检查清单。严禁引入破坏深浅色一致性（dark/light parity）的内联字面量颜色。

@@ -5,9 +5,9 @@
     "archify",
     "archify-pr"
   ],
-  "upstreamCommit": "ad52098b526890ccdf8e7a535795ebea145f419e",
-  "upstreamVersion": "3.4.0",
-  "syncedAt": "2026-12-26T06:40:06.187Z",
+  "upstreamCommit": "e57d2fe120a51f38377304f5c1dba404a04f63b4",
+  "upstreamVersion": "3.5.0",
+  "syncedAt": "2027-01-01T13:24:52.927Z",
   "translatableExact": [
     "skills/archify-pr/SKILL.md",
     "skills/archify/SKILL.md",
@@ -31,7 +31,7 @@
       "translatable": false
     },
     "THIRD_PARTY_NOTICES.md": {
-      "sha256": "2be344cb9f6bb0d406eab5b8a10776208261cd604871026be85ee86e8bd6980d",
+      "sha256": "ed7b9f300cb2bf16204b462b001e0324b8b319052fbd8fc4f3bf461939fd58bb",
       "translatable": false
     },
     "skills/archify-pr/LICENSE": {
@@ -40,18 +40,18 @@
       "upstreamPath": "archify-pr/LICENSE"
     },
     "skills/archify-pr/SKILL.md": {
-      "sha256": "b92809d462e06a3daa0ddb23aef431032ddd5597d150276b542a20ff0cd58335",
+      "sha256": "881682be0cacff519348f9ff415ee590fe54e81c42feaf62fa9505644cbdf658",
       "translatable": true,
       "upstreamPath": "archify-pr/SKILL.md",
       "disableModelInvocation": false
     },
     "skills/archify-pr/bin/archify-pr.mjs": {
-      "sha256": "b2d5f6549373fa59a3ca4da98ef10d9a37c8761dd0f330dd4c20a6a573d88546",
+      "sha256": "14f1caad2969498c7f4e82acb5942ca54ebd4f9bc141164bee8aab1d6280bc81",
       "translatable": false,
       "upstreamPath": "archify-pr/bin/archify-pr.mjs"
     },
     "skills/archify-pr/references/pr-workflow.md": {
-      "sha256": "1f32612fb9cc6fea0cfc23eb2193703c78e4de3f1b7c7849b0d6f3c4ce14f55d",
+      "sha256": "c418ef6ea4bf048dc00e6903cad966fe6bf65788c8c77e144fdf5bd728215715",
       "translatable": true,
       "upstreamPath": "archify-pr/references/pr-workflow.md"
     },
@@ -71,13 +71,13 @@
       "upstreamPath": "archify/NOTICE"
     },
     "skills/archify/SKILL.md": {
-      "sha256": "561dcb092a274c83dc6c9b09d4332436215676f467981154265223b36d22b254",
+      "sha256": "2a39e166045227f0ba2fe1a4bfd0bb8ea5736efae9fb193c6199ae67a5394126",
       "translatable": true,
       "upstreamPath": "archify/SKILL.md",
       "disableModelInvocation": false
     },
     "skills/archify/THIRD_PARTY_NOTICES.md": {
-      "sha256": "2be344cb9f6bb0d406eab5b8a10776208261cd604871026be85ee86e8bd6980d",
+      "sha256": "ed7b9f300cb2bf16204b462b001e0324b8b319052fbd8fc4f3bf461939fd58bb",
       "translatable": false,
       "upstreamPath": "archify/THIRD_PARTY_NOTICES.md"
     },
@@ -87,17 +87,17 @@
       "upstreamPath": "archify/assets/JetBrainsMono-OFL.txt"
     },
     "skills/archify/assets/template.html": {
-      "sha256": "a3afd59258bb3845c66f446fb8a8af6fa57ac741a88137b34bba2fbd2d10e8e9",
+      "sha256": "5d06be3da8c80836cbfbc66f286cc788b5656346aaac860f2ec16547c3ebc1f1",
       "translatable": false,
       "upstreamPath": "archify/assets/template.html"
     },
     "skills/archify/bin/archify.mjs": {
-      "sha256": "df3b4c9dab69805ed80b0b5c92ca45e01084a5e494df2b2a9c40a79cd75adbd0",
+      "sha256": "5c2f82cec5a435fa53fcb5e8ac6ca9b6764e42c3bb6e3ca9416cf593afcb5165",
       "translatable": false,
       "upstreamPath": "archify/bin/archify.mjs"
     },
     "skills/archify/bin/cli/artifact-commands.mjs": {
-      "sha256": "b77e4b26d76daf89bcd4f90f443b96af2ddfabc0e478c5cc6e9b827ce7719f7f",
+      "sha256": "e9f6e7c9edabeed9054903305ceaea15df7e870798445012e842b84e9b77814f",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/artifact-commands.mjs"
     },
@@ -106,13 +106,23 @@
       "translatable": false,
       "upstreamPath": "archify/bin/cli/browser-evidence.mjs"
     },
+    "skills/archify/bin/cli/changes-command.mjs": {
+      "sha256": "ecc59e5ea60702e5b547d9f1b137c32bfc0aa994aa46b59453b04e1d424d5616",
+      "translatable": false,
+      "upstreamPath": "archify/bin/cli/changes-command.mjs"
+    },
     "skills/archify/bin/cli/compare-command.mjs": {
-      "sha256": "cd87f9c5a9b193a329d1c7f84ac3de1febb6254cca7f33333e39fd388ae29c6d",
+      "sha256": "a9af9b60e70539584583dcc4d9d982d2e7dd51adc8347ed434c01c763d9607b4",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/compare-command.mjs"
     },
+    "skills/archify/bin/cli/delivery-capabilities.mjs": {
+      "sha256": "309bb3bdcae97f188c79153c9c571502d0967990825d3027fd525ea81ce4c3e8",
+      "translatable": false,
+      "upstreamPath": "archify/bin/cli/delivery-capabilities.mjs"
+    },
     "skills/archify/bin/cli/delivery-command.mjs": {
-      "sha256": "a7a0305b03b530fe3cf155ad3b2e18293db8371b62c7fd40501286288ecdfdfa",
+      "sha256": "3860937885f8bdedc3bfa14774c4b79006738dda9e0b3bbc45a2f544f430547e",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/delivery-command.mjs"
     },
@@ -147,17 +157,27 @@
       "upstreamPath": "archify/bin/cli/delivery-transaction.mjs"
     },
     "skills/archify/bin/cli/dispatch.mjs": {
-      "sha256": "7341d88436ca93578a9ac8fce2f341fd7b8218b1d4774bce2f7e70c92e554acf",
+      "sha256": "7a99f761be4ddbe362a5fda5ca087327de42ccfd4fa9f59dca842a9983a38743",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/dispatch.mjs"
     },
     "skills/archify/bin/cli/draft-guide.mjs": {
-      "sha256": "b5e4da90d2335f71a443fe58c994bb7da3b655d04987901779b0131cf883a930",
+      "sha256": "2c4e9f5791a2087d96ab265ef1d7f2d239a410633238abd389b2fac5a60b4813",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/draft-guide.mjs"
     },
+    "skills/archify/bin/cli/explainer-input.mjs": {
+      "sha256": "b78217db4a3a83184c5cb77c724797ba57e88b9d278e06c27e63ad4bbe5a7538",
+      "translatable": false,
+      "upstreamPath": "archify/bin/cli/explainer-input.mjs"
+    },
+    "skills/archify/bin/cli/export-command.mjs": {
+      "sha256": "c9e52f80c9bb5bb4c78d452444ac0afe60d7bcc324028f501b4f3b6deaac88fd",
+      "translatable": false,
+      "upstreamPath": "archify/bin/cli/export-command.mjs"
+    },
     "skills/archify/bin/cli/finalize-command.mjs": {
-      "sha256": "7cd0744431efb2252eaac287a59ecb2bf1bb567f19dd1f057ab50af53b0fa13d",
+      "sha256": "9c7e3f97bcea3f6bdf491c41dd3b88ef910c8a583e0e55bcdcc9696c365a5fea",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/finalize-command.mjs"
     },
@@ -167,12 +187,12 @@
       "upstreamPath": "archify/bin/cli/investigation-command.mjs"
     },
     "skills/archify/bin/cli/maintenance-commands.mjs": {
-      "sha256": "01f402aa88287cfecdd884e824759523cc4e9491b7687aad670931224844dca6",
+      "sha256": "00a9ce829cba751d3f382e58f5af42dd1635d9c5ecfc211af76bef107d1b4a28",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/maintenance-commands.mjs"
     },
     "skills/archify/bin/cli/runtime.mjs": {
-      "sha256": "8185c0757b0612b3a1b781a5b131846e7804377560bfa418e3bee46aa66046b8",
+      "sha256": "7908a170b77e9647531f2989bb7fd7fd0b80ccb5ed952686882b9f2241f227ac",
       "translatable": false,
       "upstreamPath": "archify/bin/cli/runtime.mjs"
     },
@@ -192,12 +212,12 @@
       "upstreamPath": "archify/bin/delivery-update.mjs"
     },
     "skills/archify/bin/export-svg.mjs": {
-      "sha256": "002c8f6cf361646cc2e1d781ee00e6d5e50e2f27f668a0d0227ade717975da71",
+      "sha256": "a0e2ce7f766171334cb00ee69ff6ea52bdf83d0db6f1593b34ff5b58a28f6062",
       "translatable": false,
       "upstreamPath": "archify/bin/export-svg.mjs"
     },
     "skills/archify/bin/finalize.mjs": {
-      "sha256": "8c420ff572a3727eb8595795ed0af104f92b9d5a3ff5a6f27f44ab541bc5fc12",
+      "sha256": "9b34c26841d1b64fa6dca411398e37d88300d79837338384431b6dc4cfa305eb",
       "translatable": false,
       "upstreamPath": "archify/bin/finalize.mjs"
     },
@@ -237,7 +257,7 @@
       "upstreamPath": "archify/bin/investigation/breadth.mjs"
     },
     "skills/archify/bin/investigation/compact.mjs": {
-      "sha256": "96acdbb6943614d22fde77d60d6bc44d752cd2d1bf7b5751e8b40e3db79cfa69",
+      "sha256": "a24baf7ab24d407ad3d7d625834051438cfe15fb4eb1d0e9a78582eb3f23d8af",
       "translatable": false,
       "upstreamPath": "archify/bin/investigation/compact.mjs"
     },
@@ -252,7 +272,7 @@
       "upstreamPath": "archify/bin/investigation/draft.mjs"
     },
     "skills/archify/bin/investigation/evidence-book.mjs": {
-      "sha256": "f198227b29ec91f38920eed5a7d64b6d069b8e83e6a0d13277387097d961dc3c",
+      "sha256": "b92f38dda036ae614be68f792e1e3c9c72a0360d28fb2da3d8638ac08030bd50",
       "translatable": false,
       "upstreamPath": "archify/bin/investigation/evidence-book.mjs"
     },
@@ -342,7 +362,7 @@
       "upstreamPath": "archify/bin/open-artifact.mjs"
     },
     "skills/archify/bin/preview.mjs": {
-      "sha256": "1a4dbffc2a3611ed360b8fe0d33f510e20c3c62933aaf345379abe5bd5645f51",
+      "sha256": "17670019741cea879c624887bee3fa455431b4b790d02b2fbbaf9edaf64a120d",
       "translatable": false,
       "upstreamPath": "archify/bin/preview.mjs"
     },
@@ -352,12 +372,12 @@
       "upstreamPath": "archify/bin/recover-output.mjs"
     },
     "skills/archify/bin/update-notice.mjs": {
-      "sha256": "23bcdd6f68d69c76814edd69026df5ec142ed9fab12967ad35c70bc886179e66",
+      "sha256": "7dace1ca29ed19ca7db3590e1aa1f059e26f352d658ff955c1e577bf9954acce",
       "translatable": false,
       "upstreamPath": "archify/bin/update-notice.mjs"
     },
     "skills/archify/bin/visual-check-browser.mjs": {
-      "sha256": "d06747575ee92633e18c2d5064df485a6c47efa8e31c0438671d69337f5fc585",
+      "sha256": "068c89130350636d70573dc5046ecd242b7489a1c1503a0761571b5ef895485d",
       "translatable": false,
       "upstreamPath": "archify/bin/visual-check-browser.mjs"
     },
@@ -422,7 +442,7 @@
       "upstreamPath": "archify/brand-marks/catalog.json"
     },
     "skills/archify/delta/architecture-delta.mjs": {
-      "sha256": "40c4ed0dc31ee84eeeb8d53e93e954dfe1d9f1e393c3b17176f91a023d12ce6e",
+      "sha256": "2d091270bbcddfe3353330cdf8b156147e560e18f6f3ff7de03e4fb317d1d712",
       "translatable": false,
       "upstreamPath": "archify/delta/architecture-delta.mjs"
     },
@@ -432,7 +452,7 @@
       "upstreamPath": "archify/examples/agent-run.lifecycle.json"
     },
     "skills/archify/examples/agent-tool-call.workflow.json": {
-      "sha256": "d67965d50872c97e4ff3476271e645bf19fab6b3ab44e111bdb44b063e3aa36f",
+      "sha256": "404f5f538c23e5b9a50c8d62f101eebda953e7a16cae6b88e26206e8e525960e",
       "translatable": false,
       "upstreamPath": "archify/examples/agent-tool-call.workflow.json"
     },
@@ -457,7 +477,7 @@
       "upstreamPath": "archify/examples/brand-aware-delivery.architecture.json"
     },
     "skills/archify/examples/cache-miss-request.sequence.json": {
-      "sha256": "f8486daa803fff6c295cecca4604c561fbbf9acb2e83326022b5a87639e8afe6",
+      "sha256": "48c65288c27a987a2b3e22ef82f100098eedc7b16a011b4c329780c23e5ce277",
       "translatable": false,
       "upstreamPath": "archify/examples/cache-miss-request.sequence.json"
     },
@@ -506,8 +526,13 @@
       "translatable": false,
       "upstreamPath": "archify/examples/deployment-auto.architecture.json"
     },
+    "skills/archify/examples/deployment-grid.architecture.json": {
+      "sha256": "962bfbe0c2db102f939a686107bb2ed6ce22d9031dd296f6123255e04d849720",
+      "translatable": false,
+      "upstreamPath": "archify/examples/deployment-grid.architecture.json"
+    },
     "skills/archify/examples/deployment-release.lifecycle.json": {
-      "sha256": "e3dc105d03c1c9881160006cdace23cb5d8533803e337caf0ec287c64e775275",
+      "sha256": "cc817eb5ebbaae52d12256f7eed9f47caf4deb8be0724254fc7ae492c48540c1",
       "translatable": false,
       "upstreamPath": "archify/examples/deployment-release.lifecycle.json"
     },
@@ -557,32 +582,27 @@
       "upstreamPath": "archify/examples/incident-response.workflow.json"
     },
     "skills/archify/examples/locales/de.json": {
-      "sha256": "89e0697417dfd5fb3a69410dfb082ca97fe105f57eb923e138e2d6583a4da8f4",
+      "sha256": "4ef1b187be049fe7995a668d5c76ac37fb4ec3037237634eaa445b0526efd791",
       "translatable": false,
       "upstreamPath": "archify/examples/locales/de.json"
     },
     "skills/archify/examples/locales/fr.json": {
-      "sha256": "f7ba637522f889e9b657a63e9cf38771440ec050ada798a82a5e56261b1b7517",
+      "sha256": "80a726dc06e271cb9f1af6334ad737c615375bd16a6a4e1b9cb3c7d181106552",
       "translatable": false,
       "upstreamPath": "archify/examples/locales/fr.json"
     },
-    "skills/archify/examples/locales/fr.partial.json": {
-      "sha256": "8958a8354ffccce2ce63ac21b3f8a0f131086f532832445a3fe7feff02200397",
-      "translatable": false,
-      "upstreamPath": "archify/examples/locales/fr.partial.json"
-    },
     "skills/archify/examples/locales/it.json": {
-      "sha256": "f5bde0243937dcb332b8f8aac94110cd8f1803b166b86db2b69ffd093d175e80",
+      "sha256": "c1ec7f0e13acb8bd534bc1376e09aeaeffa597e2daa9dddbc71d3baecdaaa9be",
       "translatable": false,
       "upstreamPath": "archify/examples/locales/it.json"
     },
     "skills/archify/examples/locales/pt.json": {
-      "sha256": "106008b0a05dd2626aea0467621d76c2591c7602d37d0917397e46b732fb9f2a",
+      "sha256": "39a3225ff2e54ffe7e1e5def7c2adbc481ec9721954d581a97843b6064fd4a82",
       "translatable": false,
       "upstreamPath": "archify/examples/locales/pt.json"
     },
     "skills/archify/examples/orders.erd.json": {
-      "sha256": "1777a374647084466f4d7ce3a968004be6ab70ac9cf82459b96bed7c556cdfdd",
+      "sha256": "1eb16fc39b94b399d6bcd791863e10e0b2261cc08f2d0df7ee1002f31cc709c8",
       "translatable": false,
       "upstreamPath": "archify/examples/orders.erd.json"
     },
@@ -607,7 +627,7 @@
       "upstreamPath": "archify/examples/payments.class.json"
     },
     "skills/archify/examples/product-analytics.dataflow.json": {
-      "sha256": "87fc96f3e821e1700e886a3b2cf14ca2e2afd190419f93f4d3bffce8d71647ea",
+      "sha256": "fed2525ead56cde91b0be21914307ce25f567d6c949d9757221875089543ca15",
       "translatable": false,
       "upstreamPath": "archify/examples/product-analytics.dataflow.json"
     },
@@ -626,10 +646,20 @@
       "translatable": false,
       "upstreamPath": "archify/examples/subscription-billing.erd.json"
     },
+    "skills/archify/examples/tool-approval.workflow.json": {
+      "sha256": "d56383b695bd65a99eb16fbe22fc553c177cce7ba7e320188ea0bfaa2b95d788",
+      "translatable": false,
+      "upstreamPath": "archify/examples/tool-approval.workflow.json"
+    },
     "skills/archify/examples/web-app-auto.architecture.json": {
       "sha256": "ac9d93076d75a668ff634d28c7e2863f7cca2d6b313b3e6503bbfc36968add7f",
       "translatable": false,
       "upstreamPath": "archify/examples/web-app-auto.architecture.json"
+    },
+    "skills/archify/examples/web-app-grid.architecture.json": {
+      "sha256": "8d4169a28d169e3f54cfbaa6a57e7042545702cd710e94fdd3a36373c3db7817",
+      "translatable": false,
+      "upstreamPath": "archify/examples/web-app-grid.architecture.json"
     },
     "skills/archify/examples/web-app.architecture.json": {
       "sha256": "490b72be25ad2377ae1285b74eb411b0e7e83bc9d037210443d10e5c615d6b52",
@@ -637,7 +667,7 @@
       "upstreamPath": "archify/examples/web-app.architecture.json"
     },
     "skills/archify/explainer/browser-check.mjs": {
-      "sha256": "d4ad1b37793e534dc1f0393ba93edd2d5b67931c3f089a616ebbc318d42bdca7",
+      "sha256": "1f47d46d81ae3c88320d312dad2e8a2e0c1809a320948e031331bc843e90793c",
       "translatable": false,
       "upstreamPath": "archify/explainer/browser-check.mjs"
     },
@@ -647,14 +677,39 @@
       "upstreamPath": "archify/explainer/chart-series.mjs"
     },
     "skills/archify/explainer/charts.mjs": {
-      "sha256": "41a3f87cd0df8389cef8be6d45a1fef65c0706feeea5235e205c929a35424d2e",
+      "sha256": "9bd044c090739d594d991c33ae7cc9511d92dfebdef9a7dd4d50819155bcc89c",
       "translatable": false,
       "upstreamPath": "archify/explainer/charts.mjs"
     },
     "skills/archify/explainer/check.mjs": {
-      "sha256": "d7927f38e36124f848115eb3d4ba709725a97e3ffd8ae4b610d30c30407453b1",
+      "sha256": "c93c7c9b1b01763da792d273d5051191e0a35d5d3aee8c7a6f15320df068b42b",
       "translatable": false,
       "upstreamPath": "archify/explainer/check.mjs"
+    },
+    "skills/archify/explainer/chunks/chunk-export.js": {
+      "sha256": "6f2990ab6d27de9b4bd8aac6c0e02d269849a7850fad28572ef6f549afdf960d",
+      "translatable": false,
+      "upstreamPath": "archify/explainer/chunks/chunk-export.js"
+    },
+    "skills/archify/explainer/chunks/chunk-follow-ups.js": {
+      "sha256": "be82b12908ad4077c92469ba3f15a3a4df3b65361c8f6d80533b82a2c3d0a87b",
+      "translatable": false,
+      "upstreamPath": "archify/explainer/chunks/chunk-follow-ups.js"
+    },
+    "skills/archify/explainer/chunks/chunk-sources.js": {
+      "sha256": "f6160129c1ec037fc03f24853e5650d237cdc7166573d011a0821f89dacb728f",
+      "translatable": false,
+      "upstreamPath": "archify/explainer/chunks/chunk-sources.js"
+    },
+    "skills/archify/explainer/chunks/chunk-viewer.js": {
+      "sha256": "051335d07d3c0ecedd09bef8c92f4f5f49b11a7754429e761b487a954c512fd7",
+      "translatable": false,
+      "upstreamPath": "archify/explainer/chunks/chunk-viewer.js"
+    },
+    "skills/archify/explainer/chunks/chunk-walks.js": {
+      "sha256": "315e1364b0445f3a9b2a16c8c6069b6646aae7daf8d574d8af713258a76f5a70",
+      "translatable": false,
+      "upstreamPath": "archify/explainer/chunks/chunk-walks.js"
     },
     "skills/archify/explainer/diagram-worker.mjs": {
       "sha256": "2a91c148cae3672a0d3852d99ed108c44aed8e0e2e947404332d65efae6b2e60",
@@ -662,7 +717,7 @@
       "upstreamPath": "archify/explainer/diagram-worker.mjs"
     },
     "skills/archify/explainer/diagrams.mjs": {
-      "sha256": "9d0ab15e290e59c6daa53a0ba8cfebf7946ffd28f61e87a501ecb7f1405d4a5a",
+      "sha256": "87e25fe7e58e19a095d17731ea707d9544fd6976d4e92b20c77606598da7f523",
       "translatable": false,
       "upstreamPath": "archify/explainer/diagrams.mjs"
     },
@@ -677,7 +732,7 @@
       "upstreamPath": "archify/explainer/image.css"
     },
     "skills/archify/explainer/inline.mjs": {
-      "sha256": "e024b719a365077b547cb3d50ac9909db7e080ca5bde62387e5d62ead3f819f3",
+      "sha256": "a0b08607410322ecdf0b1c70542554da83d3ff4d432b24a6af8c12bc19b51d72",
       "translatable": false,
       "upstreamPath": "archify/explainer/inline.mjs"
     },
@@ -687,12 +742,12 @@
       "upstreamPath": "archify/explainer/layout.mjs"
     },
     "skills/archify/explainer/page-bundle.mjs": {
-      "sha256": "3bf6a9a033f3512565dbf428fd4cf4ab9eedd6d90cacd64e6fa5bcf99b694cbd",
+      "sha256": "8f2d4d93fa5d51fbb4e648ecc3cd731f55c121d058c8ae1406dacc36612adb41",
       "translatable": false,
       "upstreamPath": "archify/explainer/page-bundle.mjs"
     },
     "skills/archify/explainer/parse.mjs": {
-      "sha256": "9ae798ddc79bd87b89db33c71c26bfed7cc2e328c9200052de3606938b8c1e22",
+      "sha256": "73f018f032623ce6d709476a725a5f3e194519bfbaf4cc63e79af393cb2bc557",
       "translatable": false,
       "upstreamPath": "archify/explainer/parse.mjs"
     },
@@ -707,17 +762,17 @@
       "upstreamPath": "archify/explainer/prepare.mjs"
     },
     "skills/archify/explainer/reader.css": {
-      "sha256": "170a0f30d9e619cdf55ca4d7c668fbc4ee0810f3343e8b779aa251c764ce40f1",
+      "sha256": "540c2ea0a1ea2c7c6c4e92209fadcfa3fd9c0bbf6a9f667b8ba417a2f4ea8a22",
       "translatable": false,
       "upstreamPath": "archify/explainer/reader.css"
     },
     "skills/archify/explainer/reader.js": {
-      "sha256": "e66104c47252da57aa12f7e2a5c76c7a16c7acaabec6c900195e5b5a2cf886fa",
+      "sha256": "a626592c85ebf2bbfd94104e22978a01c6c02e4e73a7aaec63e41bc92424a04b",
       "translatable": false,
       "upstreamPath": "archify/explainer/reader.js"
     },
     "skills/archify/explainer/render.mjs": {
-      "sha256": "3221ff19ba3655cf1031f0d0b2fdc0ac8103e138cbd0cb8e29321d4514021adb",
+      "sha256": "7998c148caf6ce4e2471d5d5b91d9c3c47b7dfcf4e36d9fb2f887ee1fa0751ab",
       "translatable": false,
       "upstreamPath": "archify/explainer/render.mjs"
     },
@@ -727,12 +782,12 @@
       "upstreamPath": "archify/explainer/revision.mjs"
     },
     "skills/archify/explainer/sources.mjs": {
-      "sha256": "ab18d5a5fa8a6ec27dc98c18080022f5172317f38036664992c5d946042d459f",
+      "sha256": "57703a8dcabf041ad44dabada05b4a5b7536bff2a2f8e4d4e0294b9536ab23d2",
       "translatable": false,
       "upstreamPath": "archify/explainer/sources.mjs"
     },
     "skills/archify/explainer/validate.mjs": {
-      "sha256": "499e14c52da3dcb72a9bcfc5e8872239a8fb343b853110518aeff5a059be9332",
+      "sha256": "6ea70b32e3c108f3c4a9a183cfb7fce078181305a455e0e41d15f430ccecb136",
       "translatable": false,
       "upstreamPath": "archify/explainer/validate.mjs"
     },
@@ -857,32 +912,32 @@
       "upstreamPath": "archify/explainer/writing.mjs"
     },
     "skills/archify/locales/README.md": {
-      "sha256": "cb82e3e0520b075599601e3af33a872ca28f3e14ba20e8c2986c9629a4b69d3a",
+      "sha256": "7d4e67fb997eb30c57701449e4facd19c57a7fc65a7fce8de93c642154810604",
       "translatable": false,
       "upstreamPath": "archify/locales/README.md"
     },
     "skills/archify/locales/ar.json": {
-      "sha256": "e681b4c5ccd545540b72c94540a16c406baae9c67ebf01d5a5e03448d216940a",
+      "sha256": "0968ff490c531ec344fa98902f8a0b211d62f869c91a60c0d7615c5b3ea92bb3",
       "translatable": false,
       "upstreamPath": "archify/locales/ar.json"
     },
     "skills/archify/locales/en.json": {
-      "sha256": "581f4ce150335cd652a121c53ef3aa465e2940c8183fde157d07cd4a33496427",
+      "sha256": "41385a6b9f88549f27bdd29cfff23dfe9a3a8032d24e90dd93c09e0a8aa7c57d",
       "translatable": false,
       "upstreamPath": "archify/locales/en.json"
     },
     "skills/archify/locales/es.json": {
-      "sha256": "c0fcc254bad4936e334e44fe14e8297a14d7c8d5a47b36fb4337d30b5f1cabab",
+      "sha256": "454c717e9a7368a545f950d19f5822c9b50301d8d2266a1f5e9fe9bd362e488f",
       "translatable": false,
       "upstreamPath": "archify/locales/es.json"
     },
     "skills/archify/locales/ja.json": {
-      "sha256": "aa2da4f08eeda0783c06cb49b358db71c5ef2ee6f808c8c5bd9e73edc641b444",
+      "sha256": "4b7bf1089f451b9ee5ced82944e3b14fbd54c77a1e466305932e4aceb10ab911",
       "translatable": false,
       "upstreamPath": "archify/locales/ja.json"
     },
     "skills/archify/locales/ko.json": {
-      "sha256": "eb70b6b102096371814c117bd26e1979765726ed55448002dd26cc327570dc28",
+      "sha256": "5bd427580cb41f72d0e20d01b77da9df4adf23771a623f8a9bb32b2921752af8",
       "translatable": false,
       "upstreamPath": "archify/locales/ko.json"
     },
@@ -892,29 +947,34 @@
       "upstreamPath": "archify/locales/manifest.json"
     },
     "skills/archify/locales/pt-BR.json": {
-      "sha256": "eae42e9a4f672f66a70667c81a84515712ce9f8325cc5a7d9557d98e51b15256",
+      "sha256": "1b101cd9a8502f1649f033597f5c6ce5efc940cf3f7e36f68c85ff146ee07cd5",
       "translatable": false,
       "upstreamPath": "archify/locales/pt-BR.json"
     },
     "skills/archify/locales/ru.json": {
-      "sha256": "c902c8f325473301fc849e7108a52e4c52c5fced3bdde5e8e512814f968c6b70",
+      "sha256": "22138a3f854aa8acf40f4ca21a60c146bf997a3a5f03a7d2450e6b547097f195",
       "translatable": false,
       "upstreamPath": "archify/locales/ru.json"
     },
     "skills/archify/locales/th.json": {
-      "sha256": "926b07fca20074f24632a1828efbd68fd5970d8354e4a1e696c2f0fce3485d05",
+      "sha256": "06d0ac0e3b7f5170c64eccbdcabbe3ad537b2ee47af07ffc10faea47b8871e0f",
       "translatable": false,
       "upstreamPath": "archify/locales/th.json"
     },
     "skills/archify/locales/zh-CN.json": {
-      "sha256": "b14b517380a900985ed86e22831ee470a7398ab5bcf09bc5f10c43aef1e4fe2b",
+      "sha256": "6cd9cf6bb8a0685cab69e29a7908a0e3267bbf6e99bea6fddd17aba5aeb226dd",
       "translatable": false,
       "upstreamPath": "archify/locales/zh-CN.json"
     },
     "skills/archify/locales/zh-TW.json": {
-      "sha256": "2d4063610aba16eabc65ffe453ebbe700803be8c9ea802312c4e4fc4308138ab",
+      "sha256": "02cfdbc56d70fddc8f141d6df07f8c68d3fd5904ec2068c63b64657d5f86cb2c",
       "translatable": false,
       "upstreamPath": "archify/locales/zh-TW.json"
+    },
+    "skills/archify/mcp/server.mjs": {
+      "sha256": "508f3f04e0128972b5f77dd56e29fc26758bf70b3dfe03c32efc8c505ff97da2",
+      "translatable": false,
+      "upstreamPath": "archify/mcp/server.mjs"
     },
     "skills/archify/migrations/workflow-v2.mjs": {
       "sha256": "0eec02057b8490afca9b093de5ea6e636c7fad2361cd28a04cf2f3e4b6197434",
@@ -932,7 +992,7 @@
       "upstreamPath": "archify/modules/code-analysis/.gitignore"
     },
     "skills/archify/modules/code-analysis/ARCHITECTURE.md": {
-      "sha256": "0627672349e1b2d3fd32553ff4ad0cf97394df0fdeed959a0ac70b8f1b48092b",
+      "sha256": "743b6c9331fac4d04f6f1309248a99e94e8d525ac55b5573aaca5a3fbffd77fb",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/ARCHITECTURE.md"
     },
@@ -947,9 +1007,14 @@
       "upstreamPath": "archify/modules/code-analysis/NOTICE"
     },
     "skills/archify/modules/code-analysis/README.md": {
-      "sha256": "764af24bd731dde7a3a386fcacefd9582b26d3e92f9313e7d4b4d4fdbe88c2da",
+      "sha256": "f1b737de98cfa38a8e463bd52dff9e20fa8b95740f5e07083793690517bd12c1",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/README.md"
+    },
+    "skills/archify/modules/code-analysis/bin/analysis-session.mjs": {
+      "sha256": "bd7de2fa284245719cb241809adc85a961f5c938d03139182da6b4a9965d5501",
+      "translatable": false,
+      "upstreamPath": "archify/modules/code-analysis/bin/analysis-session.mjs"
     },
     "skills/archify/modules/code-analysis/bin/analyze-run.mjs": {
       "sha256": "bbe5962d8d21b94acfa9566fe58afc8181a03ba50aeb2c3a8c8165fc235ae852",
@@ -962,7 +1027,7 @@
       "upstreamPath": "archify/modules/code-analysis/bin/check.mjs"
     },
     "skills/archify/modules/code-analysis/bin/drift.mjs": {
-      "sha256": "a2806cbc26bd0375673557a32c6d3df92f27d6deb6ea725995844705231fd30a",
+      "sha256": "3bb08b8ddebeb6529af3b08e115431290f94f68a70672308b2441d9afa75bc19",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/bin/drift.mjs"
     },
@@ -972,17 +1037,17 @@
       "upstreamPath": "archify/modules/code-analysis/bin/import-review.mjs"
     },
     "skills/archify/modules/code-analysis/bin/prepare.mjs": {
-      "sha256": "4918cd90a058ed304923b92ec658687fbc4dba7b4ae9ea323820e1031fa1fb7b",
+      "sha256": "b1b1bfb8e7974de4955a9b7c27327a5ce687ff356dc148e2f0d9387501e18849",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/bin/prepare.mjs"
     },
     "skills/archify/modules/code-analysis/bin/serve.mjs": {
-      "sha256": "d73c0805c004338fb3bb1ee63e13252a328f7be226df87ce82c912ecf0b6f30b",
+      "sha256": "9f1ac517ea52af2b3069f8044c7c2c17034e3c39f3d9d320fb9a887dbb2576e2",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/bin/serve.mjs"
     },
     "skills/archify/modules/code-analysis/bin/task.mjs": {
-      "sha256": "ba1730259f8f3722c232e9d754dbe9c201f86fff6663278b885a0c59abd1a1f5",
+      "sha256": "cc0769a3ff5df4fa1d13e34118f49b3de0a25d4882bfa124f6aedd8d3a1320b9",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/bin/task.mjs"
     },
@@ -1022,7 +1087,7 @@
       "upstreamPath": "archify/modules/code-analysis/core/line-ranges.mjs"
     },
     "skills/archify/modules/code-analysis/core/source-decoding.mjs": {
-      "sha256": "fd0a43fee4ffe1feb984f3aaac75bff5513079f233434a4be2f19f3631baa6f2",
+      "sha256": "b3dc457cb919ad408643db45d8992c08083093f00d7df09081bc79cb4489904e",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/core/source-decoding.mjs"
     },
@@ -1042,12 +1107,12 @@
       "upstreamPath": "archify/modules/code-analysis/docs/C_CPP.md"
     },
     "skills/archify/modules/code-analysis/docs/EXTERNAL-DIAGNOSTICS.md": {
-      "sha256": "2668086dd84ef86a9b55a367100d6856e4b1e38871cb8cbacfa9835caa86c67d",
+      "sha256": "3b5f4a9e27924f6209034eae4e317408d713acd3f84975c7bfd6fe7d0ff181e6",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/EXTERNAL-DIAGNOSTICS.md"
     },
     "skills/archify/modules/code-analysis/docs/FUNCTION-ANALYSIS.md": {
-      "sha256": "fbdfb723547741f8b495dbe6e15297cdaec79ae5f7b45944122d3ed417e53381",
+      "sha256": "6cd77bd0925b2f1b731d60fa53104cef80f6e77cdcb58f89495d62082f381e53",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/FUNCTION-ANALYSIS.md"
     },
@@ -1062,12 +1127,12 @@
       "upstreamPath": "archify/modules/code-analysis/docs/JAVA.md"
     },
     "skills/archify/modules/code-analysis/docs/KOTLIN.md": {
-      "sha256": "5945a5211e61988d307230490e6f422c7ce8b726575cc7afe7c927abdecd4f70",
+      "sha256": "02748bde1dd4c8882b4923bff65c79be35f677c1c75f08d27921a35786142057",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/KOTLIN.md"
     },
     "skills/archify/modules/code-analysis/docs/LANGUAGE-REFERENCE.md": {
-      "sha256": "50d21bd35b6f1006405f4ac013625424bb192a3ebd71266652aa18a42bb07697",
+      "sha256": "98317b5b53abdb73329b746a8fa77ec92adc4994a0d9a3d4ba101033825fab27",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/LANGUAGE-REFERENCE.md"
     },
@@ -1087,7 +1152,7 @@
       "upstreamPath": "archify/modules/code-analysis/docs/RUST.md"
     },
     "skills/archify/modules/code-analysis/docs/TECH-GUIDE.md": {
-      "sha256": "4973d7ce0b5411614569c62bd06a8fefe7a49e982764f226b7b859f2f13fd417",
+      "sha256": "275f95b4cca8102a470c8760d9b73a2f533f8459b31417593111c5a26da2cedb",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/TECH-GUIDE.md"
     },
@@ -1097,22 +1162,22 @@
       "upstreamPath": "archify/modules/code-analysis/docs/TS-REAL-PROJECT-ACCEPTANCE.json"
     },
     "skills/archify/modules/code-analysis/docs/TS-REAL-PROJECT-ACCEPTANCE.md": {
-      "sha256": "bcc5cc8165c9671f867f76c8496a74241f3beb802544c5e57f88faea663aa2bf",
+      "sha256": "a6aad94b6b69e95bcd580f60fe99f3137d5edb3901764eeb35d21111b66be105",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/TS-REAL-PROJECT-ACCEPTANCE.md"
     },
     "skills/archify/modules/code-analysis/docs/TS-SDK-PROBE.md": {
-      "sha256": "e9b7198df45de0671db9d17fc7cc5c05e86f74c7957677157554f12e3386646c",
+      "sha256": "9119e8d8fdb90355497c71bd659638096bad7e7aea21e0044557fff004c2a896",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/TS-SDK-PROBE.md"
     },
     "skills/archify/modules/code-analysis/docs/TS-UPSTREAM-LEDGER.md": {
-      "sha256": "10565f056098566522379ca677b9584e633b1086639509f55bebdd985b881b41",
+      "sha256": "f11380f3677ecb3174f49377f6fa4f713b6888174fe0022124f304f5a2597a85",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/docs/TS-UPSTREAM-LEDGER.md"
     },
     "skills/archify/modules/code-analysis/docs/USAGE.md": {
-      "sha256": "093651b92be4feebb5e26ff7f1a86028586f6061ddb0607fa4c597abb55adc16",
+      "sha256": "4b585eda4748a008afccc0d0e1778e1ea700cb0d97606cfd59d069b2ab5dd46a",
       "translatable": true,
       "upstreamPath": "archify/modules/code-analysis/docs/USAGE.md"
     },
@@ -1142,22 +1207,22 @@
       "upstreamPath": "archify/modules/code-analysis/evaluate/rules/coupling/cycle-graph.mjs"
     },
     "skills/archify/modules/code-analysis/evaluate/rules/coupling/cycle.mjs": {
-      "sha256": "13eddea1e895c3340a85396f763c7226a542e8ec06cf2acee825e3493fa48faa",
+      "sha256": "d6fcd2ad1b4c8994bd476a3579c219aaa23d02190c2809b852a3a381e7d406c2",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/evaluate/rules/coupling/cycle.mjs"
     },
     "skills/archify/modules/code-analysis/evaluate/rules/coupling/hub.mjs": {
-      "sha256": "e83e19b6c8f592d3731a9d161ebb42966e086f0b2705b738911e741569ff3e6b",
+      "sha256": "309ba73d817d44ca343b808fa1aa0281f7ec651a6b6206b471adb31f603adfdc",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/evaluate/rules/coupling/hub.mjs"
     },
     "skills/archify/modules/code-analysis/evaluate/rules/coupling/import-cycle.mjs": {
-      "sha256": "d85791f1c1aa98acdd5b3a47c07daa658ff6f3a4d4bd18301886462602531c23",
+      "sha256": "592f322d1d0bae91e86a9f19003a672f1fe2e953ff344d095388360526b93286",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/evaluate/rules/coupling/import-cycle.mjs"
     },
     "skills/archify/modules/code-analysis/evaluate/rules/coupling/internal-leak.mjs": {
-      "sha256": "f83f7a70c8b1c2cba8f34849ebdce8d6d0052bd84424007f3bef57485531d086",
+      "sha256": "c3bd35eaf977a4f9d574c5928e06d3a20327d684470e7afe64fd70367c9f14c1",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/evaluate/rules/coupling/internal-leak.mjs"
     },
@@ -1207,7 +1272,7 @@
       "upstreamPath": "archify/modules/code-analysis/extract/go/index.mjs"
     },
     "skills/archify/modules/code-analysis/extract/index.mjs": {
-      "sha256": "31a5c2b36c848e513e9f80898d677cc7839e19cfb6ccd33d51085d6101d0175e",
+      "sha256": "3cc7bb907815472ab41352dded06042e05d1a9693894cf18a6004139a81794f8",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/index.mjs"
     },
@@ -1257,7 +1322,7 @@
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/bodies.mjs"
     },
     "skills/archify/modules/code-analysis/extract/kotlin/calls.mjs": {
-      "sha256": "35cba87911bcf4eff343534c838f561696c55db425b432f4c7af449029173181",
+      "sha256": "00f46bfca995bfa0cf67d5ac51327c973d1d05bce326048e9283aa110634ae25",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/calls.mjs"
     },
@@ -1272,12 +1337,12 @@
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/functions.mjs"
     },
     "skills/archify/modules/code-analysis/extract/kotlin/imports.mjs": {
-      "sha256": "1f79eafa4b19bd6b21d74ec82b9742a2acc0f03d419cf9520b2bd0dfcf152be3",
+      "sha256": "b14767012e3cff85d2f936f1560209a9e0bf63ad7074ee87c5646560bc15c6bf",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/imports.mjs"
     },
     "skills/archify/modules/code-analysis/extract/kotlin/index.mjs": {
-      "sha256": "f0d893849612361296d7fb0ba8b676f0d82238ac547db43f378e8fed072cf5c9",
+      "sha256": "c175feb6116f95abba830b80d86b391d69be2bfecdccc1c2189e144c0d1d6984",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/index.mjs"
     },
@@ -1287,12 +1352,12 @@
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/lexer.mjs"
     },
     "skills/archify/modules/code-analysis/extract/kotlin/parse.mjs": {
-      "sha256": "ba00746708592db77cc434df6d6589faa74c714e104aee03737527a3b491fcef",
+      "sha256": "a78e05442f3a8f4954dc56c4bffde53ce04496143b742f799fb423db5b93b571",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/parse.mjs"
     },
     "skills/archify/modules/code-analysis/extract/kotlin/projects.mjs": {
-      "sha256": "0b7c996b00a13f4df96943b6cb113bec4f90e106eb1036c8e0e283ab928aba43",
+      "sha256": "f9ea89360fe486a938a34d42f069dd0e8bb3b60aefea5f41499aff1a694346ab",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/kotlin/projects.mjs"
     },
@@ -1502,7 +1567,7 @@
       "upstreamPath": "archify/modules/code-analysis/extract/shared/diagnostics.mjs"
     },
     "skills/archify/modules/code-analysis/extract/shared/files.mjs": {
-      "sha256": "feee685229f319b24662dec04cf6af034323577911650db8e901870293559198",
+      "sha256": "1b79a9542397ecc70d446ec0ec1fd59731852eb6e8e0eb515e623bcd77424e2d",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/shared/files.mjs"
     },
@@ -1520,16 +1585,6 @@
       "sha256": "c63a2d18416bb01f01c48473ed6c8c322621433af21f9debd39a54a20f9f2988",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/extract/shared/schema.mjs"
-    },
-    "skills/archify/modules/code-analysis/extract/shared/semantics.mjs": {
-      "sha256": "fc36cd7702eef520b6da6e2f82db2120e9826cb6835c936db7e35d39555dfb6b",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/extract/shared/semantics.mjs"
-    },
-    "skills/archify/modules/code-analysis/extract/shared/source-range.mjs": {
-      "sha256": "8deb65415ae39c637f95a0951f5dd81b8d3006fe30754d15b60af0c03940b651",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/extract/shared/source-range.mjs"
     },
     "skills/archify/modules/code-analysis/extract/ts/calls.mjs": {
       "sha256": "d7b4ee4f6b5e840f6bd59f4d0937f30b332a1847103c4dfe9d31f36a228fd676",
@@ -1582,7 +1637,7 @@
       "upstreamPath": "archify/modules/code-analysis/import/common.mjs"
     },
     "skills/archify/modules/code-analysis/import/eslint.mjs": {
-      "sha256": "39cb4d8bb2e5143275b6ddb8c5bdae3ca02c9f43a7d19aaf5d32f50123c0db3c",
+      "sha256": "c063d59e9f47a892e223ff959bc79ba14086f776e40bf5c08897af7b54115cce",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/import/eslint.mjs"
     },
@@ -1592,7 +1647,7 @@
       "upstreamPath": "archify/modules/code-analysis/import/fingerprints.mjs"
     },
     "skills/archify/modules/code-analysis/import/github-review.mjs": {
-      "sha256": "3c556945b81f1423d8acea5dfdda2efe44194a53f93702f616126bfa2ddf46f0",
+      "sha256": "63d30dba4f2f51953374c2e6bc07d56d393b6d4980eac28f250d90f54e68196a",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/import/github-review.mjs"
     },
@@ -1602,7 +1657,7 @@
       "upstreamPath": "archify/modules/code-analysis/import/ruff.mjs"
     },
     "skills/archify/modules/code-analysis/import/sarif.mjs": {
-      "sha256": "bd7e7cbba4831540d7a2374fc78466c9679a1b2a2cb5f478439f5c00687ca823",
+      "sha256": "31d2cb4a25b22737fd629ff8eed778436d1276fdc36d80e069f940d7e7ae9428",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/import/sarif.mjs"
     },
@@ -1642,7 +1697,7 @@
       "upstreamPath": "archify/modules/code-analysis/lib/architecture-drift.mjs"
     },
     "skills/archify/modules/code-analysis/lib/change-question.mjs": {
-      "sha256": "bbf2dea3a2eaa93667c410270de315ab49216c374f61b4478c45e7ac49b4bb43",
+      "sha256": "cd00f8b14006ff08b26ae6e7b007b80cf09c0860d22d8a1e98ae5731f55e01b4",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/change-question.mjs"
     },
@@ -1666,23 +1721,18 @@
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/drift-verification.mjs"
     },
-    "skills/archify/modules/code-analysis/lib/duplicates.mjs": {
-      "sha256": "9cc0c34647e4cc50f7fe0a5bf90193be6ee98888811034926f92b1b38d63ef64",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/lib/duplicates.mjs"
-    },
     "skills/archify/modules/code-analysis/lib/evidence.mjs": {
-      "sha256": "5d6a4a5f4bbb0b5e38b0e94eb2dbfbd3a2bd956323cf861ecf96397acfb61391",
+      "sha256": "dc35dc8a868192373baa64f342988fe31582f411683a03fcb31833573fdaa6ae",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/evidence.mjs"
     },
     "skills/archify/modules/code-analysis/lib/explain.mjs": {
-      "sha256": "6b953db50b338bb9530957f44a3028f8275b501f73e2234f43ac3c783b486f2d",
+      "sha256": "39914d2177f5f39588845b66e849018777567e9a02cd2081926c166e91ca4b94",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/explain.mjs"
     },
     "skills/archify/modules/code-analysis/lib/external.mjs": {
-      "sha256": "4a486531c48e9ff7b4545d5c9b83f8aa36da9446011afe1c4f8d4406715d8c95",
+      "sha256": "bc7200af80c8d68d200e85f7cf6789ab6905ff22a9bd01e2814b4f81aa3fb714",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/external.mjs"
     },
@@ -1712,7 +1762,7 @@
       "upstreamPath": "archify/modules/code-analysis/lib/pull-request.mjs"
     },
     "skills/archify/modules/code-analysis/lib/question-calls.mjs": {
-      "sha256": "bbe2ee558c480f7a70b65aa4623cad718396712e35e1ee48d132d26fbc94b025",
+      "sha256": "d32a7d4e7b099d1d5f7082ad1028fca1aa7d99a0ba6c558861c2ae2fe0e0c12d",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/question-calls.mjs"
     },
@@ -1732,7 +1782,7 @@
       "upstreamPath": "archify/modules/code-analysis/lib/snapshot.mjs"
     },
     "skills/archify/modules/code-analysis/lib/task-command.mjs": {
-      "sha256": "582f7f62ea32ad50a3e2d52ba824da4f740540855a8bb3c907d444f3faf9a3f4",
+      "sha256": "815171da9c8a0a3fe7cc2cc9a6ed0d7db2c15c9bb73537fc7db6362c2e92aa4d",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/task-command.mjs"
     },
@@ -1747,7 +1797,7 @@
       "upstreamPath": "archify/modules/code-analysis/lib/task.mjs"
     },
     "skills/archify/modules/code-analysis/lib/verification-context.mjs": {
-      "sha256": "c2bb3017e36c7dc9dff83704f7059fde7083f0326b8f6ed1f948b063fc044d44",
+      "sha256": "f110cc5757a62af528f7b4cbee42efcb2e07894bcc22d454c539f5681b0f123f",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/lib/verification-context.mjs"
     },
@@ -1766,13 +1816,23 @@
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/architecture-handoff.mjs"
     },
+    "skills/archify/modules/code-analysis/overlay/atlas-2d.mjs": {
+      "sha256": "80fef5014659ef3ca9973c89559af2fbb027debcdd43c4c1259bee7d82868035",
+      "translatable": false,
+      "upstreamPath": "archify/modules/code-analysis/overlay/atlas-2d.mjs"
+    },
+    "skills/archify/modules/code-analysis/overlay/atlas-view.mjs": {
+      "sha256": "1a8dd5d2d3e67a274c76a6bafce2530939ce885f984161ba24af122cb660624f",
+      "translatable": false,
+      "upstreamPath": "archify/modules/code-analysis/overlay/atlas-view.mjs"
+    },
     "skills/archify/modules/code-analysis/overlay/atlas.mjs": {
-      "sha256": "de9c0a4c4de07e03cbd56a17d769d06f9851c032dd01702ee74e94377dd0af8a",
+      "sha256": "218a5b9acbd13388cf38eaf72190296ed5b6be78bf420bfe0bda5498a79bc455",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/atlas.mjs"
     },
     "skills/archify/modules/code-analysis/overlay/client-assets.mjs": {
-      "sha256": "6d9204efd2cf378154f0b96984bc3f576c39e278bf6c8befa9acb6167de352af",
+      "sha256": "d45e137aa1423850069e2f3dd6b4b68e11e309a8274bea9aaa6bb65ba56be3c8",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/client-assets.mjs"
     },
@@ -1782,17 +1842,17 @@
       "upstreamPath": "archify/modules/code-analysis/overlay/client/atlas.css"
     },
     "skills/archify/modules/code-analysis/overlay/client/atlas.js": {
-      "sha256": "96d510307eb9301e09b00a25b11fadcc56ce579106ea2196843975a2b3baa93f",
+      "sha256": "a48fac2fd8ff3229ba106d3a097536365a41581890c2c8920802230f0205ba9c",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/client/atlas.js"
     },
     "skills/archify/modules/code-analysis/overlay/client/atlas3d.css": {
-      "sha256": "83d5ceef6a3452f268738f01ceaa132aed64c501bf5bd4dcf9f2daf35d496c81",
+      "sha256": "577618de7203fb57b826d3fe822ae80ef0872921333af2794f557fb41f0561ba",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/client/atlas3d.css"
     },
     "skills/archify/modules/code-analysis/overlay/client/atlas3d.js": {
-      "sha256": "3abca42bde93e917c4751ad8d98418d52ad577b79ede0c353ac125855f44bc23",
+      "sha256": "60a83742dd09a2795a9b585b7f2538161eaf1531c73a604b2e373d4baa23e53c",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/client/atlas3d.js"
     },
@@ -1802,7 +1862,7 @@
       "upstreamPath": "archify/modules/code-analysis/overlay/client/drift.css"
     },
     "skills/archify/modules/code-analysis/overlay/client/drift.js": {
-      "sha256": "83f8530ff6ce281f5a44a5cbb47f3ec3121c35fa8daaff8d43a5199095f7cf8c",
+      "sha256": "1cb3e39564395b8f2b72854d9f100307ac2d8c5a5cc46b520ebbd9e15b310a61",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/client/drift.js"
     },
@@ -1812,12 +1872,12 @@
       "upstreamPath": "archify/modules/code-analysis/overlay/client/entry.css"
     },
     "skills/archify/modules/code-analysis/overlay/client/overlay.css": {
-      "sha256": "ec16d45ab462700c51273493f001143c7e264e9bcce7372a4f4fd4b5dba0ccc2",
+      "sha256": "c9284509d3ed35b48eb27045889874c0c1f3326ee8120c014afa1c5f3f970034",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/client/overlay.css"
     },
     "skills/archify/modules/code-analysis/overlay/client/overlay.js": {
-      "sha256": "60b72b30e4f4d6e9a467217d17e5a1eceb040a4e7f0d1c094b92882e3e161a9f",
+      "sha256": "196ac76196c4622a2052b0b023907df3eb5e48bd07321b0d093b9a2046c346ca",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/client/overlay.js"
     },
@@ -1827,17 +1887,22 @@
       "upstreamPath": "archify/modules/code-analysis/overlay/client/verification.js"
     },
     "skills/archify/modules/code-analysis/overlay/drift.mjs": {
-      "sha256": "8a68bf1e1b808535429e292e53e25c581b3386c9645acdffaaa74f866258781d",
+      "sha256": "7fe9bd009e38a7a1fa207bcaa50f538157557a5663d0dcfacecf14e496ebaead",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/drift.mjs"
     },
+    "skills/archify/modules/code-analysis/overlay/i18n-zh-tw.mjs": {
+      "sha256": "39468aca0afdc89860016d45541ce4d9ed8c22b4186c23431eef6ed1b33be098",
+      "translatable": false,
+      "upstreamPath": "archify/modules/code-analysis/overlay/i18n-zh-tw.mjs"
+    },
     "skills/archify/modules/code-analysis/overlay/i18n.mjs": {
-      "sha256": "7e2d8b814062f0310d17dae1799b363cc1ebdccb8c57a49e77c5cea42336fc2e",
+      "sha256": "6cad214e24134b49950946a10ed067964144dc98956c0bc4367c1b6b9f1b7dfb",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/i18n.mjs"
     },
     "skills/archify/modules/code-analysis/overlay/inject.mjs": {
-      "sha256": "8ca3b33fa6a4825a7c65320172a6f43e73431df71160f5549486c4253c0581bd",
+      "sha256": "c3197c7fa10893178bcda34506e304eb2025e93e154a4aef3f9d6493050f6a7a",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/overlay/inject.mjs"
     },
@@ -1897,7 +1962,7 @@
       "upstreamPath": "archify/modules/code-analysis/schemas/baseline.schema.json"
     },
     "skills/archify/modules/code-analysis/schemas/findings.schema.json": {
-      "sha256": "870f1a706d4da1dfa3c0866cda177195b6a5c9679cf73cf1177a0989db393a5e",
+      "sha256": "7de701b603a48868cd7e2cc4980528971c155bcf3cf9d1969f641727ba6f83f2",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/schemas/findings.schema.json"
     },
@@ -1912,12 +1977,12 @@
       "upstreamPath": "archify/modules/code-analysis/schemas/module-graph.schema.json"
     },
     "skills/archify/modules/code-analysis/schemas/raw-facts.schema.json": {
-      "sha256": "634016ad81bec497ffb54e3697456863a833326731d9f1d109e7f377d2ad9f83",
+      "sha256": "4abb47acca5b8444cbffb7dd4f120236b1b5ce86ff33b48733eb39bf54ece840",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/schemas/raw-facts.schema.json"
     },
     "skills/archify/modules/code-analysis/schemas/semantics.mjs": {
-      "sha256": "9e1dad5dcf88cfada85b01e32b00b83a8ed97225cf6bbb4068cf22fd8415fda3",
+      "sha256": "a3d1d22afe238e38fc362510aab9b59a3abf7232c50a855c41a832d6ed54112c",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/schemas/semantics.mjs"
     },
@@ -1962,7 +2027,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/calls-java.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/calls-kotlin.test.mjs": {
-      "sha256": "4cb69c91eb3bd1c1a2dc96b7233080a5b25fcbf2dadc2e16e8a7baac5bfd6641",
+      "sha256": "439b445a13cd3667f40a722547890240e596fa7c20cd0ba2d7ee4b40af78a241",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/calls-kotlin.test.mjs"
     },
@@ -1972,7 +2037,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/calls.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/change-question.test.mjs": {
-      "sha256": "3e25a86805789fcc2a79001a5f1e7b49f47f2f7305a1add411215b2bbc328bed",
+      "sha256": "728b31c3f093f2c879ccff703ea3e6318c9991d091bd6e35f575b8fdb6aac872",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/change-question.test.mjs"
     },
@@ -2062,17 +2127,17 @@
       "upstreamPath": "archify/modules/code-analysis/test/explain.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/external-contract-regressions.test.mjs": {
-      "sha256": "3c34dcd4a029e8807a5f28428fb31daf752a64755dcb50ead7d37dec82dcc54e",
+      "sha256": "1da309d1d52fc5c9c5f176bb0afb50535dfc432b22f2a02eece3e0984f8b5a10",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/external-contract-regressions.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/external-import.test.mjs": {
-      "sha256": "1f9d11b418d788acffac6119d6f644f5cd48a3fa5dfdf71b9d73e2c1ec69811b",
+      "sha256": "c5adf56c820bc30fc84d3060d80839401adf90dd6d174851403385ef238861df",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/external-import.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/external-map.test.mjs": {
-      "sha256": "6d7b76c31d9b50642164efe1880da2a3283f65617d7293710d23aa8c0893640f",
+      "sha256": "43ae9523a6544a8f36a093e9a836a6d694fb366ace2478b931e9dfa1cb200193",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/external-map.test.mjs"
     },
@@ -2081,13 +2146,18 @@
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/external-review.test.mjs"
     },
+    "skills/archify/modules/code-analysis/test/external-rule-outcomes.test.mjs": {
+      "sha256": "b441c8589fea07cdca00d6e322a9308091cfab7e994d1085abb67dd8e3c2a263",
+      "translatable": false,
+      "upstreamPath": "archify/modules/code-analysis/test/external-rule-outcomes.test.mjs"
+    },
     "skills/archify/modules/code-analysis/test/external-serve-review.test.mjs": {
       "sha256": "0df7b2e8146b22ba5a8c7b617f976058fb188d057dc52eb9df010300771de892",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/external-serve-review.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/external-task.test.mjs": {
-      "sha256": "57c877a2b0a5c9c2897767a0cf0b76be810b080a18f3f92b1c2b10c49ca796ad",
+      "sha256": "b83efb24558351797e0c21b2cffc338d0ed369aa820989024425767582c35fb5",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/external-task.test.mjs"
     },
@@ -2117,7 +2187,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/extract-kotlin-review2.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/extract-kotlin.test.mjs": {
-      "sha256": "31f6facc275ab6e8062098cb3a8cc8e44c636e1446aebf5250dd99e483ba7d03",
+      "sha256": "00260bf09d9dd9d978a7cd8fa1c1259e2a8054beb266e8a6b193c553d25b6dd0",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/extract-kotlin.test.mjs"
     },
@@ -2132,7 +2202,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/extract-regressions.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/extract-self.test.mjs": {
-      "sha256": "a14a616ce1e0983334c9df1eff3abbca048281638e7543500f35ed92185acfd4",
+      "sha256": "2191367d143ec12bc98cbc9605b0ba241bfec2c1880eb0308e1751e1d0d739f6",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/extract-self.test.mjs"
     },
@@ -2142,7 +2212,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/extractor-revisions.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/fixtures/extractor-revisions.json": {
-      "sha256": "23dbb33899a6e82f03d3b6b5267c5692dcdda4ceb5cef0a78a3b2718ad18c8d2",
+      "sha256": "0e65f3fc266441a13eef77ce59ca2c585d2ccfa0c21e945140a98d9ca28b14e3",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/fixtures/extractor-revisions.json"
     },
@@ -2190,31 +2260,6 @@
       "sha256": "a635d8d03c440ec1546533a04b0986eaeefa44ecfd0bc790deb9d6d0e505b878",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/fixtures/java-basic/src/test/java/com/example/owner/OwnerTest.java"
-    },
-    "skills/archify/modules/code-analysis/test/fixtures/jsx-project/jsconfig.json": {
-      "sha256": "773b11fad49d9821634bf1ae135c2e7306a0bd736d4e3284cccdd016619f34cc",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/test/fixtures/jsx-project/jsconfig.json"
-    },
-    "skills/archify/modules/code-analysis/test/fixtures/jsx-project/package.json": {
-      "sha256": "45b961f8bac72a49aeaf7bf52daee0167b8a66ccb1a2b81bb7ac3030f7524c06",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/test/fixtures/jsx-project/package.json"
-    },
-    "skills/archify/modules/code-analysis/test/fixtures/jsx-project/src/Button.jsx": {
-      "sha256": "253ebaa45dec6cc3200413e1a219c3c1715d098721333b1f134dd53015da948d",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/test/fixtures/jsx-project/src/Button.jsx"
-    },
-    "skills/archify/modules/code-analysis/test/fixtures/jsx-project/src/direct.js": {
-      "sha256": "093bc49448a483f1214abe0e7089793f656dd2356a009b3d86b176691cb853bc",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/test/fixtures/jsx-project/src/direct.js"
-    },
-    "skills/archify/modules/code-analysis/test/fixtures/jsx-project/src/main.jsx": {
-      "sha256": "71b6fa15fb95ae09728c9380077703531152726b9d138e4892a35a58ed30e502",
-      "translatable": false,
-      "upstreamPath": "archify/modules/code-analysis/test/fixtures/jsx-project/src/main.jsx"
     },
     "skills/archify/modules/code-analysis/test/fixtures/kotlin-basic/build.gradle.kts": {
       "sha256": "b13dbef767b101dcf44b56c1a49e02ea315615cf28caf95b739797c8a29b87f6",
@@ -2522,12 +2567,12 @@
       "upstreamPath": "archify/modules/code-analysis/test/imported-calls.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/interactive.test.mjs": {
-      "sha256": "2d4b24b10ea54f93847fbde7be5f77079892dd1a39f48f35427d3cb2e90ab91e",
+      "sha256": "e53bbdabfbed5caa729faef8fbcccddffb855dfd09ea430a4037d2651602a059",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/interactive.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/internal-leak.test.mjs": {
-      "sha256": "b6fb8815286bf80bedd9d0252dd323fe93dae578d602502446c1906743156bfd",
+      "sha256": "58754721f34fe8c54935753d11273070e1cb62942ffec34a6eec93c182f1c739",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/internal-leak.test.mjs"
     },
@@ -2577,7 +2622,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/pull-request-impact.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/pull-request.test.mjs": {
-      "sha256": "5691bf34691e3163ffe892ba90554dd899b31e206258162be0a5ec50801b3f5e",
+      "sha256": "67cfbf5bb2bb7bc53b8d2e358141d254efd1e4161712bdf2aaf7e49a5847e7e6",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/pull-request.test.mjs"
     },
@@ -2597,7 +2642,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/python-source.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/question-calls.test.mjs": {
-      "sha256": "92e23c47b7566e3031d146a826a66381ddcb3ed344a18da75af9e35da0593b15",
+      "sha256": "c94c02249d394e4b0087f2b76ec09d6b710b68f5ad49079f3909ddddb2c9cf11",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/question-calls.test.mjs"
     },
@@ -2607,12 +2652,12 @@
       "upstreamPath": "archify/modules/code-analysis/test/question-incoming.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/review-regressions.test.mjs": {
-      "sha256": "c35d678a96f335ed1519e46c659431e9b9f304f33235963541730f044b468fc1",
+      "sha256": "64f94bd70385f95399599b28f41d8bba0264cff7488207ed4a2f1c058aa050df",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/review-regressions.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/review.test.mjs": {
-      "sha256": "cdf4c58c531789f20a0a7bbf4eeaef4925c4aa597f63cb949cec8572f0ab3d62",
+      "sha256": "05093ee866203467a6fa2dd4ce451c8681b2ac5e7f7d2401edff6c74e9e66e39",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/review.test.mjs"
     },
@@ -2657,12 +2702,12 @@
       "upstreamPath": "archify/modules/code-analysis/test/source-range.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/standalone.test.mjs": {
-      "sha256": "84cf26fd402271bf243834feed37afabe903748d3f17f0a51039be014a7cb933",
+      "sha256": "a44edd873369426ef2907049439f6ba54a88bdbd71ab6d53452c3290f1b9861e",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/standalone.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/task-command-shell.test.mjs": {
-      "sha256": "3c46a33171a032a15ea7aaeb6a3d18e72db57aed637f2582291a9f18f2e74809",
+      "sha256": "bd439ed693c27f09da096a6a7a31a7a473091b21c69d6ba5449df7d2893ea510",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/task-command-shell.test.mjs"
     },
@@ -2772,7 +2817,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/ts-version-probe.mjs"
     },
     "skills/archify/modules/code-analysis/test/verification-history.test.mjs": {
-      "sha256": "e07aa1d7851a3c1cc45220e445bbffb0b4e1d92eeb7413bc1343c45cc7bd31e8",
+      "sha256": "7a393d16c41fc222aced6043be7142f78df82394ffb47f2eb96b28450b2716e8",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/verification-history.test.mjs"
     },
@@ -2782,7 +2827,7 @@
       "upstreamPath": "archify/modules/code-analysis/test/verification.test.mjs"
     },
     "skills/archify/modules/code-analysis/test/workbench.test.mjs": {
-      "sha256": "c67ee13e59534f30e5bd603841f0df97df25d0e56108b52234806a757f3a198f",
+      "sha256": "0ea4cc6f5c65dd09583750ac2e1a2adc1acd33709e3b95743cd967213afbc8d9",
       "translatable": false,
       "upstreamPath": "archify/modules/code-analysis/test/workbench.test.mjs"
     },
@@ -2802,17 +2847,17 @@
       "upstreamPath": "archify/modules/code-analysis/vendor/typescript.cjs"
     },
     "skills/archify/package-lock.json": {
-      "sha256": "d01fc3e0822718e026a245d40f13352f456bb050158885d3e454e56ff416ea87",
+      "sha256": "32fb80f913213a7892acf8366681096359a6f4737fab5e867059371d39ff7b95",
       "translatable": false,
       "upstreamPath": "archify/package-lock.json"
     },
     "skills/archify/package.json": {
-      "sha256": "6987ef84c0c2f4c62898621ecaff05e9176cf2c8894ccc24dfb3c00e1e0294d0",
+      "sha256": "b36092062cd6eeafee51a57860e22c9e058639ff58ea16b646ef99b7567bbdca",
       "translatable": false,
       "upstreamPath": "archify/package.json"
     },
     "skills/archify/pr/attach-common.mjs": {
-      "sha256": "702238350a6a3e267bb5f20188bfdbb53607691ae60c8a9d302426b8bd5dcee0",
+      "sha256": "7cc8c29703e983398d3a832e432eedc4a06ad1f3e7e71183572c91913107dd03",
       "translatable": false,
       "upstreamPath": "archify/pr/attach-common.mjs"
     },
@@ -2822,17 +2867,22 @@
       "upstreamPath": "archify/pr/attach-gitlab.mjs"
     },
     "skills/archify/pr/attach.mjs": {
-      "sha256": "80fc1b8ec1e0c5fd15fd9b9b8f4d8bcbdf46ab8f554fdd5fbd00395daff67333",
+      "sha256": "390944d077ffdc46fad22be4335f1c13990e08e1939ede11cba5c99229c23a87",
       "translatable": false,
       "upstreamPath": "archify/pr/attach.mjs"
     },
     "skills/archify/pr/build.mjs": {
-      "sha256": "affeb0c6c48ba588cbce17296af69e9d9039e815c0b84e04b07120b9ac02d3fb",
+      "sha256": "164aef67249ac31ded413c2edaf8a42944f7a7e221750ca1e3b4c6fb7b85f5a0",
       "translatable": false,
       "upstreamPath": "archify/pr/build.mjs"
     },
+    "skills/archify/pr/checks-touched.mjs": {
+      "sha256": "f4ed61ce92300c15285d4479699a213afdea29de44dafad2b0151cb5394bda0f",
+      "translatable": false,
+      "upstreamPath": "archify/pr/checks-touched.mjs"
+    },
     "skills/archify/pr/cli.mjs": {
-      "sha256": "9bddd475abc0b3fe7a645b522b96457e08d6aaa323e5d0037a77ca133bd021c1",
+      "sha256": "222c7ac9af1926d59b9502d00de9d9a9dfca72042ae9ec075423d6736c294a8d",
       "translatable": false,
       "upstreamPath": "archify/pr/cli.mjs"
     },
@@ -2842,12 +2892,12 @@
       "upstreamPath": "archify/pr/errors.mjs"
     },
     "skills/archify/pr/manifest.mjs": {
-      "sha256": "7cedc08875b9764216fa842ff17a670817d2e89645e6c9601507a58f256752bb",
+      "sha256": "084a2a2d17ab61c4e1b2e756c7483fd4884e25f0caff2118c0e9226c9f503789",
       "translatable": false,
       "upstreamPath": "archify/pr/manifest.mjs"
     },
     "skills/archify/pr/markdown.mjs": {
-      "sha256": "35c441ac845eeae8411b00865bf824bbfcb5af8a06c78317e9ff21fbf75c3da1",
+      "sha256": "0deecae1f2748bc5b20a07ed046bacdb10d2222fef6cc96792483c03fbbba5a1",
       "translatable": false,
       "upstreamPath": "archify/pr/markdown.mjs"
     },
@@ -2857,57 +2907,62 @@
       "upstreamPath": "archify/pr/metadata.mjs"
     },
     "skills/archify/pr/preflight.mjs": {
-      "sha256": "bbe34f782c78826531115708d8aceb239cfab64a8c4dcfaeb9e26877cc45a7e0",
+      "sha256": "346a5f2a082a803bc0b8ee0b805937bbb1edbfa80ae47b3ae8dd3fba4d9d7fd5",
       "translatable": false,
       "upstreamPath": "archify/pr/preflight.mjs"
     },
+    "skills/archify/pr/story-model.mjs": {
+      "sha256": "8f9761eb32ec8ba205f07f4dc9b1f85b9af645f5c3a45a3a78b7e1627c2790f5",
+      "translatable": false,
+      "upstreamPath": "archify/pr/story-model.mjs"
+    },
     "skills/archify/pr/story-svg.mjs": {
-      "sha256": "fd10c1ce8962ac277d92ef6888e09f8aa333c40709860408a39c83a2cdba19c6",
+      "sha256": "31cf7ef02c488f0a0a7c54a3ffa7c5efbb3576413dbb90cf719fcce479605abc",
       "translatable": false,
       "upstreamPath": "archify/pr/story-svg.mjs"
     },
     "skills/archify/recipes/scenarios.mjs": {
-      "sha256": "c7387b65a573107d272bde48e28093fc6cf785a65a9547db84b917d6d7e94c22",
+      "sha256": "293d4cd853a28e9319d37aefec7a8c09dfff076f53b93f2aff34ec7d4fe6fcde",
       "translatable": false,
       "upstreamPath": "archify/recipes/scenarios.mjs"
     },
     "skills/archify/references/architecture-layout-repair.md": {
-      "sha256": "b006d2c37c32c1020984f8c3356aede71ac3eaffaaff5891017a7aec94ec948b",
+      "sha256": "09e1f0aa20314ad319d39db910efe9fdbcf24c9156411973724e35673a342f1c",
       "translatable": true,
       "upstreamPath": "archify/references/architecture-layout-repair.md"
     },
     "skills/archify/references/authoring-contract.md": {
-      "sha256": "c9ec71cabf35b385056176fde9e93a22f09ef3b071feffd0ac0698fc136997cb",
+      "sha256": "6df8258485a332234290c295234570174d12c491513de1572209eece18050624",
       "translatable": true,
       "upstreamPath": "archify/references/authoring-contract.md"
     },
     "skills/archify/references/authoring-defaults.md": {
-      "sha256": "06430d3ceeb450c75484266c9f885e96e8fa0c7f8f0a9e30b4b3fdf3fbb8eab6",
+      "sha256": "8c37bb29e2d292b0b09b90d49ea1774ff8f1a5ec1500ec6f420fd80dc8e02233",
       "translatable": true,
       "upstreamPath": "archify/references/authoring-defaults.md"
     },
     "skills/archify/references/brand-marks.md": {
-      "sha256": "c8028168428fbf77e8cd02d0cf3b2b7357c2f2b95dbe7d3169e93e8518697955",
+      "sha256": "08665fd6a2b377e415091cf0f38c18e2c660ac903788a5a2c6b8d36294370d56",
       "translatable": true,
       "upstreamPath": "archify/references/brand-marks.md"
     },
     "skills/archify/references/delivery-contract.md": {
-      "sha256": "ce5511fb4f136cbf1f582ef0e1dae3e9ecee86c12b02d18ec85a5f4ec7820794",
+      "sha256": "42372810fad5c041a454651d2bab230ae64dfee599e3d71154ccc33df7ab15d4",
       "translatable": true,
       "upstreamPath": "archify/references/delivery-contract.md"
     },
     "skills/archify/references/explainer-authoring.md": {
-      "sha256": "a200558c0bd94ce99fdc36a991555373e87d3ba9e6ab560d9ba7963caa3315f9",
+      "sha256": "d9eaa050818acfb66ffefdb0b7d66352645a96496b2bdc3fdc16392d7a69196b",
       "translatable": true,
       "upstreamPath": "archify/references/explainer-authoring.md"
     },
     "skills/archify/references/pr-review.md": {
-      "sha256": "ee842ef2deac2b45dc8b0975f4fbc38248b0f0af50f2eccac83fdd437a8b00a4",
+      "sha256": "81a7065475af41ffa9a13fa84de91d8cb5ba98f5785219e9629c3be45fb70b0c",
       "translatable": true,
       "upstreamPath": "archify/references/pr-review.md"
     },
     "skills/archify/references/repository-authoring.md": {
-      "sha256": "aa0423e0e175a4efd9795826a5ee128c54725c23fe8554167d464d4c286a47b7",
+      "sha256": "8157111938f255b1b542dcdcfd4d93d46af0d03ab50307807e024d37d7f06e43",
       "translatable": true,
       "upstreamPath": "archify/references/repository-authoring.md"
     },
@@ -2917,7 +2972,7 @@
       "upstreamPath": "archify/references/repository-manual.md"
     },
     "skills/archify/references/story-authoring.md": {
-      "sha256": "5c64104efb79c146d5668b9cc3c8333fc1b7fc965549b521eb983d6397483eed",
+      "sha256": "4f27930ddf39a11d67851a71fc1c98745f348ef878d93e6e5b69ae7ecc508804",
       "translatable": true,
       "upstreamPath": "archify/references/story-authoring.md"
     },
@@ -2927,12 +2982,12 @@
       "upstreamPath": "archify/references/update-awareness.md"
     },
     "skills/archify/references/viewer-runtime.md": {
-      "sha256": "229e729444321e1ee2ecee54833b3ede90c1ad66315123fbbfdb08ab47742bba",
+      "sha256": "37ebdf067d1ee9a6ee61f9fca6823b677217060e73a1dd8173586eda7c490560",
       "translatable": true,
       "upstreamPath": "archify/references/viewer-runtime.md"
     },
     "skills/archify/renderers/architecture/architecture-boundaries.mjs": {
-      "sha256": "52238ebd33a5206c3f57a802f8b2e3bda20372adbce25d8dcac7739d1b53e3ee",
+      "sha256": "aee9d84a48c2d24eed66760a1143a1726fee201deaf33166079ada8742b7098b",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/architecture-boundaries.mjs"
     },
@@ -2942,22 +2997,22 @@
       "upstreamPath": "archify/renderers/architecture/architecture-channels.mjs"
     },
     "skills/archify/renderers/architecture/architecture-compiler.mjs": {
-      "sha256": "9298dd2f2e9ab9d1cdb2e68f60e15ad97aaad16cbba010b7ee542c1f2e7ae726",
+      "sha256": "f51b2079862e9bac8a88867bef009e8d2a8a15b9b823a1a371d8918c6934021e",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/architecture-compiler.mjs"
     },
     "skills/archify/renderers/architecture/architecture-composition.mjs": {
-      "sha256": "6005fb8b2bb571b6350e55b359ed2b6b83b91278ff0bfcd7dbe9a67298e9b265",
+      "sha256": "e5bb8e40f52e1d3c4f38ebc6a4a56fa062fad3d7b101ce36497a9c342e88aea5",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/architecture-composition.mjs"
     },
     "skills/archify/renderers/architecture/architecture-output.mjs": {
-      "sha256": "a88b0fc3b1e0888f6af94ed726f99471e6cabbb650f9a25420be9a36c1032db3",
+      "sha256": "b7cc4effc3c22e334900ef8de653a3e87859d237eadfb222448431c2395cbb20",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/architecture-output.mjs"
     },
     "skills/archify/renderers/architecture/architecture-placement.mjs": {
-      "sha256": "37956951115fd66089d685e492d1cd0ae174c955fbea12e1d827e5b3280b5b35",
+      "sha256": "4eaa5310e94e99d6373685f9c16b3ff891186e151b7f9f2d28b5559992cbe503",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/architecture-placement.mjs"
     },
@@ -2972,12 +3027,12 @@
       "upstreamPath": "archify/renderers/architecture/architecture-repairs.mjs"
     },
     "skills/archify/renderers/architecture/architecture-route-refinement.mjs": {
-      "sha256": "24714762c7aef6f6d78eb0f7471b4a091df5d69a8536cad731e55df8213db670",
+      "sha256": "a8bb32c5aa33e526e2ccfe6e55d417e836c3df8981cf3827bc86ec7c6193371a",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/architecture-route-refinement.mjs"
     },
     "skills/archify/renderers/architecture/architecture-validation.mjs": {
-      "sha256": "6fbea4b2188f16c7eb6a1fd3d3a45499a067777b2829be5584bde4a189ce060f",
+      "sha256": "2a6e9aaddf657d45334c5adb68ecadf791c5ebf243f6f2d0836669bfe30ab6ed",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/architecture-validation.mjs"
     },
@@ -2997,7 +3052,7 @@
       "upstreamPath": "archify/renderers/architecture/banded-frames.mjs"
     },
     "skills/archify/renderers/architecture/component-ranks.mjs": {
-      "sha256": "092cfbb326b9c7db9f00d64ded520385ca64a5c2f66c86cb3f6f88fd925d925a",
+      "sha256": "6f26721d01b54e09ea48808581e105022eeabd49b3719467a5903ca3d89b500f",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/component-ranks.mjs"
     },
@@ -3027,7 +3082,7 @@
       "upstreamPath": "archify/renderers/architecture/frame-attachment-placement.mjs"
     },
     "skills/archify/renderers/architecture/frame-lane-placement.mjs": {
-      "sha256": "714c0e6080d0c3992369634556a481d4976d1a9bbb9a2cb1e349694a383e073d",
+      "sha256": "844a9ade7834706a2750e1da0bca0ab8c65147752c31f18ccea0f8c1f42ebe73",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/frame-lane-placement.mjs"
     },
@@ -3046,8 +3101,13 @@
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/grid-crossings.mjs"
     },
+    "skills/archify/renderers/architecture/grid-metrics.mjs": {
+      "sha256": "e6e14f316e2e4f0f161ed82b450694573da9ee237b60230b34e40d3b5bc48713",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/architecture/grid-metrics.mjs"
+    },
     "skills/archify/renderers/architecture/grid.mjs": {
-      "sha256": "7e1d2d2f3d72a904447178096b0624e8c08eb6d717ae9772f5372a22ab9413eb",
+      "sha256": "a0b5273003530142c519136a8e273eba947913ba1f7e91641a50a571eaed1757",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/grid.mjs"
     },
@@ -3066,23 +3126,18 @@
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/label-spacing-placement.mjs"
     },
-    "skills/archify/renderers/architecture/labels.mjs": {
-      "sha256": "3a0066a987d8ad20121d0f7261d8bcfd3659443a335ea5e47938e7779ae12d31",
-      "translatable": false,
-      "upstreamPath": "archify/renderers/architecture/labels.mjs"
-    },
     "skills/archify/renderers/architecture/layered-placement.mjs": {
-      "sha256": "c45cc521d8d5cb0a4d210f0f9327f91a8b26459301a8cce41a955951a5c81ddd",
+      "sha256": "a497bc1dbaa7630091bb30c4b539a63dadfe249370f1254ba482fb126e30d050",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/layered-placement.mjs"
     },
     "skills/archify/renderers/architecture/layered-routing.mjs": {
-      "sha256": "3a2485bba128f02fc0c4aa007a3dd87e144a6422d535a1ffcbb6ea53e160c9f3",
+      "sha256": "d6fbd887f180e553a164188dbc06322bb1838a3f502e808f3e2c864ff53ffcce",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/layered-routing.mjs"
     },
     "skills/archify/renderers/architecture/layered-text.mjs": {
-      "sha256": "121302c8b07ee4a057db5c067ec765e5929116d10cc330138ae46a924e220fdf",
+      "sha256": "be7e30400ac219f64cb18ec7dbd62615518defa27ba73c455881d37f86a17f64",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/layered-text.mjs"
     },
@@ -3097,32 +3152,32 @@
       "upstreamPath": "archify/renderers/architecture/peer-columns.mjs"
     },
     "skills/archify/renderers/architecture/render-architecture.mjs": {
-      "sha256": "751aea88ac519d9c653e2df0a4cd91f835be670667c1bb0105a90c781dd46c2d",
+      "sha256": "203d429cd0bf3137c6ceb187406129afe2bd7444378a9ebc7186db35ec257453",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/render-architecture.mjs"
     },
     "skills/archify/renderers/architecture/route-exchange.mjs": {
-      "sha256": "fddde21e33d70be914a53f243287e89f99d73ea0c3b8368523aa9c04a0015fb1",
+      "sha256": "4065c9e5477d0a7c4e8a87a80564f76929f8ce2d54fcc87e918456817ad4cd8c",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/route-exchange.mjs"
     },
     "skills/archify/renderers/architecture/routing-finished.mjs": {
-      "sha256": "a0fdcebf33394a7c2ec90c5084345e16a2d6cba73bc9d7fb49f926404f8f8f87",
+      "sha256": "fea0dc26b0a6ee2f26d4b444dec97a3a046312515af5cfcf2077cef61de9ba4e",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/routing-finished.mjs"
     },
     "skills/archify/renderers/architecture/routing-geometry.mjs": {
-      "sha256": "b71b2e4f169801fb521930ea6f40412401e265a62757d1ee1409b405748fa799",
+      "sha256": "d563dc31f5fda65dfa9ced1a89cb90472e35539d36aa4059e664f7f99270cf9b",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/routing-geometry.mjs"
     },
     "skills/archify/renderers/architecture/routing-readability.mjs": {
-      "sha256": "21768fa1dae4b7c76ab63ecc109a65de40fff61a13acc0db738831de55b5148a",
+      "sha256": "1ec1c3bcbc136815e24d8b01c2f487299c8843f8486d26a7495ce31224d02155",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/routing-readability.mjs"
     },
     "skills/archify/renderers/architecture/routing.mjs": {
-      "sha256": "b9680e8c8e4126332fbe25f6d8d08ff3ad09e3948a37185f3f70cce7b04d5e87",
+      "sha256": "d6bdf7cc2898e5c843e0f774143df3596e330b993f69cfdd6de5abf8e4907fcc",
       "translatable": false,
       "upstreamPath": "archify/renderers/architecture/routing.mjs"
     },
@@ -3137,7 +3192,7 @@
       "upstreamPath": "archify/renderers/architecture/structured-subtree-candidates.mjs"
     },
     "skills/archify/renderers/class/README.md": {
-      "sha256": "95acde6cca9eea7a4626e33e321b6b44d46e0b43298312b1065cf5d124ae00a6",
+      "sha256": "a06b4110e15ef336b2e1204d17e32ff2d8a4d0037419dfa108089d4e5d2db18d",
       "translatable": false,
       "upstreamPath": "archify/renderers/class/README.md"
     },
@@ -3147,12 +3202,17 @@
       "upstreamPath": "archify/renderers/class/branch-corridors.mjs"
     },
     "skills/archify/renderers/class/render-class.mjs": {
-      "sha256": "c4bb98d7ce65d187aba5c87346e2c5ca8052c167459454272857a2d7444e9413",
+      "sha256": "fa528274178e8f57c1d1ba093f14ccd21f71382f5cacda0507eb34e5d26c8135",
       "translatable": false,
       "upstreamPath": "archify/renderers/class/render-class.mjs"
     },
+    "skills/archify/renderers/core/index.mjs": {
+      "sha256": "f1024cf6575f0edb631174b2c45379c8636cb5e3f4774258cfee28b878ae0614",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/core/index.mjs"
+    },
     "skills/archify/renderers/dataflow/README.md": {
-      "sha256": "bdd48fe2cbc917b20ce316e0ce929c8b6c04be73363784b064a13c83c0600c1c",
+      "sha256": "eb705196bb4844009d642a88dda4919b6fa8fb58bb938e751e06c3df1b00d169",
       "translatable": false,
       "upstreamPath": "archify/renderers/dataflow/README.md"
     },
@@ -3172,7 +3232,7 @@
       "upstreamPath": "archify/renderers/dataflow/dataflow-labels.mjs"
     },
     "skills/archify/renderers/dataflow/dataflow-layout.mjs": {
-      "sha256": "8c152b34f7974d78b2452d5b99eeb047d00e2b776b6d3b5bff6ff5a635d78682",
+      "sha256": "80c63e71e7473b41f53f2f5f04d18639d0ebf90dac4a91b926c76f914f742443",
       "translatable": false,
       "upstreamPath": "archify/renderers/dataflow/dataflow-layout.mjs"
     },
@@ -3202,7 +3262,7 @@
       "upstreamPath": "archify/renderers/dataflow/dataflow-tracks.mjs"
     },
     "skills/archify/renderers/dataflow/dataflow-validation.mjs": {
-      "sha256": "6f536f3b2d856dd2baab158110d1279cd5b19781e850c1a80ed491cd18c6b1f8",
+      "sha256": "fc2207028d3b428e803ab3f507bf245ba3b1e3f81576984dd05d7936bb8fc35e",
       "translatable": false,
       "upstreamPath": "archify/renderers/dataflow/dataflow-validation.mjs"
     },
@@ -3257,7 +3317,7 @@
       "upstreamPath": "archify/renderers/dataflow/through-lanes.mjs"
     },
     "skills/archify/renderers/erd/README.md": {
-      "sha256": "2d9c3ce510df9634b5ee98623eb8f4b59abf67f5125c2e33415137dab55179f0",
+      "sha256": "446d429e0faa228ce7a52f77b6078d4d7561a8f7faf50bd1521e323604c5643b",
       "translatable": false,
       "upstreamPath": "archify/renderers/erd/README.md"
     },
@@ -3272,12 +3332,12 @@
       "upstreamPath": "archify/renderers/erd/domain-placement.mjs"
     },
     "skills/archify/renderers/erd/erd-layout.mjs": {
-      "sha256": "8a8e6435dc22d47556de18180559db820d27c72c37f3dc13904f0bf8266122ac",
+      "sha256": "f015e93fbd5f1279ee8269d816fa191791d46847e1819b9af273b1d58e575118",
       "translatable": false,
       "upstreamPath": "archify/renderers/erd/erd-layout.mjs"
     },
     "skills/archify/renderers/erd/erd-routing.mjs": {
-      "sha256": "a2ec8f49cdd6ae8b5f5cf27a0b1ad3d8b8847b9a8b843eb349a0cf0023d390dd",
+      "sha256": "99875c8b3cb365961c26e3404f26656d1ef430253fb529a573c66077f345951b",
       "translatable": false,
       "upstreamPath": "archify/renderers/erd/erd-routing.mjs"
     },
@@ -3287,7 +3347,7 @@
       "upstreamPath": "archify/renderers/erd/erd-svg.mjs"
     },
     "skills/archify/renderers/erd/erd-validation.mjs": {
-      "sha256": "1388b26e3730e80b947c16f962f441136cb7f8200ec87d7bb16e66cd1821ee71",
+      "sha256": "239c514579fae35cde1da146e64bb9142330c3e99494e7bc27c20c258db0e43e",
       "translatable": false,
       "upstreamPath": "archify/renderers/erd/erd-validation.mjs"
     },
@@ -3297,7 +3357,7 @@
       "upstreamPath": "archify/renderers/erd/fan-grid.mjs"
     },
     "skills/archify/renderers/erd/grid-placement.mjs": {
-      "sha256": "be51f5122a4e3fff65f81f310a62f23f3da3af181fd675fe2796adc0329623c4",
+      "sha256": "e248971efa7e7f64697b3f0808e8b32e0b2e0278e4a5146b33d514e09fbb351a",
       "translatable": false,
       "upstreamPath": "archify/renderers/erd/grid-placement.mjs"
     },
@@ -3317,7 +3377,7 @@
       "upstreamPath": "archify/renderers/explainer/render-explainer.mjs"
     },
     "skills/archify/renderers/lifecycle/README.md": {
-      "sha256": "a031e232fa836ac020ff8f268540ec829f32fdb36baba06fb91582180897a363",
+      "sha256": "7b9e5ed4d838903309e21d12df91452ac6798ee288d6cfe423bb18871090febc",
       "translatable": false,
       "upstreamPath": "archify/renderers/lifecycle/README.md"
     },
@@ -3337,7 +3397,7 @@
       "upstreamPath": "archify/renderers/lifecycle/lifecycle-underpasses.mjs"
     },
     "skills/archify/renderers/lifecycle/render-lifecycle.mjs": {
-      "sha256": "101519174b3c82c2925d6a8a8aed4a62ac5147a8fc4427acc8054414c4631140",
+      "sha256": "3421d1553434a5762211ac2ba5a3ee187b98010901aa99d58e4af0945f78ebb5",
       "translatable": false,
       "upstreamPath": "archify/renderers/lifecycle/render-lifecycle.mjs"
     },
@@ -3352,7 +3412,7 @@
       "upstreamPath": "archify/renderers/lifecycle/terminal-grid.mjs"
     },
     "skills/archify/renderers/sequence/README.md": {
-      "sha256": "3dcb757589cc6c2a574635a09aea11ea43e4e89e0404113213d222d210f7019e",
+      "sha256": "9f5d6d19d20e0d06ecb3730442ee5ebabbdd2795e4629d7ce6cbf932426cbfcc",
       "translatable": false,
       "upstreamPath": "archify/renderers/sequence/README.md"
     },
@@ -3362,7 +3422,7 @@
       "upstreamPath": "archify/renderers/sequence/reflow.mjs"
     },
     "skills/archify/renderers/sequence/render-sequence.mjs": {
-      "sha256": "82f03991f0a3e7f2bbcba0a4469acc6d9c1fbf185b65d964f59c4e85fec56125",
+      "sha256": "95415717cdfd8d8d3ca33f42eecb94c3723e436b98f417652f30cee6f1f85312",
       "translatable": false,
       "upstreamPath": "archify/renderers/sequence/render-sequence.mjs"
     },
@@ -3372,12 +3432,12 @@
       "upstreamPath": "archify/renderers/shared/arrowhead.mjs"
     },
     "skills/archify/renderers/shared/artifact-stages.mjs": {
-      "sha256": "e612babc44d4dada6ad4093be7cc162ddfec7919aa66c1eefa7d299185d3ae18",
+      "sha256": "6dae3326e30274a2d23c0eda6d63e0c09fed0727eee41a67035ce21baf37030e",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/artifact-stages.mjs"
     },
     "skills/archify/renderers/shared/atomic-output.md": {
-      "sha256": "6c02a7e5d1a91062306e9b143d2c4a215b3e93e6a20e2834ab5b25b01e117932",
+      "sha256": "1080202b5a0f8d5d530485bba005b49be35f918fb102ef97aee7bf1c2e6558e5",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/atomic-output.md"
     },
@@ -3387,12 +3447,17 @@
       "upstreamPath": "archify/renderers/shared/atomic-output.mjs"
     },
     "skills/archify/renderers/shared/automatic-labels.mjs": {
-      "sha256": "ffd3f044f73adcd767ca6602ff70fca403289c7f89e4f1bf3cedb53073062ff7",
+      "sha256": "fd1e70f25c6a7b09a7b0ce4efa342a908b49a31e8ec35cd5133c753df4f30588",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/automatic-labels.mjs"
     },
+    "skills/archify/renderers/shared/brand-marks-lookup.mjs": {
+      "sha256": "d9d4b48cd0c4078437bb0c051fdde566c5f977188d6419d1fbc6d146956eaac7",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/brand-marks-lookup.mjs"
+    },
     "skills/archify/renderers/shared/brand-marks.mjs": {
-      "sha256": "8161ebcdf9f89a624449dd622a010ec500ea7250f87a3656c550d03455213966",
+      "sha256": "e1a3c2f48104295bdcc1a3ae0e61bdadf486491b67b5588fa6de151d64b098fa",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/brand-marks.mjs"
     },
@@ -3401,8 +3466,13 @@
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/change-marks.mjs"
     },
+    "skills/archify/renderers/shared/check-html.mjs": {
+      "sha256": "cdd4a1f4fd70ee9a98dad0f3277a6d638eceb9a427aab1e214c346cd0f81022a",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/check-html.mjs"
+    },
     "skills/archify/renderers/shared/cli.mjs": {
-      "sha256": "23f539d1e3d3e9a36433f124a46820445ea8aadc3e9729b23c3b1408eed52828",
+      "sha256": "5932fb39f56ef31529a0cd38659a37f5bf0487a9709ac9976c2d6bc9739fde6e",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/cli.mjs"
     },
@@ -3421,8 +3491,13 @@
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/desktop-readability.mjs"
     },
+    "skills/archify/renderers/shared/diagnostics-core.mjs": {
+      "sha256": "14f7774c799b6fbbb2b0b9cafcc6a80e9fb3b51ef9e2c0534b0dfb747d4f5987",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/diagnostics-core.mjs"
+    },
     "skills/archify/renderers/shared/diagnostics.mjs": {
-      "sha256": "874463466604f365092294e1cb13ad766ec38fa1ba77c709c3936c3ec3aad486",
+      "sha256": "c952bbc78d5b684ba100d69bb1511bd7b1fd5ed0246639d5302c4547bb662c81",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/diagnostics.mjs"
     },
@@ -3430,6 +3505,11 @@
       "sha256": "8357414bb93f1a772735b04dd95757485519967957d8b3b90a41e783e888dd80",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/diagram-semantics.mjs"
+    },
+    "skills/archify/renderers/shared/diagram-types.mjs": {
+      "sha256": "a6e3c415adfd54063002028775dd89327551036050d23c4c8ed0e7201d72183f",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/diagram-types.mjs"
     },
     "skills/archify/renderers/shared/element-details.mjs": {
       "sha256": "ab10da4b6295de3abd3799b002fa6a309c14b33c1bae28de1df7521947c27f34",
@@ -3442,9 +3522,14 @@
       "upstreamPath": "archify/renderers/shared/engineering-profiles.mjs"
     },
     "skills/archify/renderers/shared/excalidraw-export.mjs": {
-      "sha256": "450e8e484d384e8a962aad4b779c0cb4f637ebae9b82408160bcc13f745fc59a",
+      "sha256": "778f75337c31e451305d4577561d44c2d9a8063a703cceb315d49b4980b1e585",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/excalidraw-export.mjs"
+    },
+    "skills/archify/renderers/shared/generated-architecture.mjs": {
+      "sha256": "724a08748ff088303424a0c46f28d8aaf62318c8e6a281fa03f19ecb27f6e3e8",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/generated-architecture.mjs"
     },
     "skills/archify/renderers/shared/generated-brand-marks.mjs": {
       "sha256": "0f157d229c12df6f53763a3b88684baa5803a52484c49c4d34ec40b8743beea2",
@@ -3452,12 +3537,12 @@
       "upstreamPath": "archify/renderers/shared/generated-brand-marks.mjs"
     },
     "skills/archify/renderers/shared/generated-validators.mjs": {
-      "sha256": "e7bc6b28fb3df7c10092c6f2a9d0718a1ba90516fe9a9a925acee6dbcc70b161",
+      "sha256": "1479129b387111cdddb7025b7a4ddf31d0c6e028e448609427364dec4faf37ff",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/generated-validators.mjs"
     },
     "skills/archify/renderers/shared/geometry.mjs": {
-      "sha256": "c3c7ad64f520c252383684b974a1a4c9ebaf736cdf749283c6c4ae8be57b6218",
+      "sha256": "8a593491122e82d32ce49e3122c34b762bf24240ea090384fdad24c0194010f5",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/geometry.mjs"
     },
@@ -3467,27 +3552,32 @@
       "upstreamPath": "archify/renderers/shared/glyph-fit.mjs"
     },
     "skills/archify/renderers/shared/i18n.mjs": {
-      "sha256": "61103bb6c110cf704d72de43bee78e10c6a1f3380a2661c307e3eca587d67fd9",
+      "sha256": "d195227aa09bc6d883b2d3ac16643aba91c79a3be9afa1531d0119ff95baa103",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/i18n.mjs"
     },
     "skills/archify/renderers/shared/layout-report.mjs": {
-      "sha256": "972d96e7da662547cf3d3c637c12d92f24f166146a143a2cd327c66912f2f8ab",
+      "sha256": "eb157d6ab6fd982d386d12a91bcb131ca1c290353585c8fc58a93dd1cda7f680",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/layout-report.mjs"
     },
     "skills/archify/renderers/shared/legend.mjs": {
-      "sha256": "52808c8381d3e77613ff433cdca96ef929ad9e28a9124855f72fb5d84742435d",
+      "sha256": "82defa08a602dcc79ee21e0d7a3c30c329f04c7dabec58a4380f567ad3eac7dc",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/legend.mjs"
     },
+    "skills/archify/renderers/shared/native-output-check.mjs": {
+      "sha256": "50b5a14b894aaea6ec72454190d2cb3a5f99ee46ddcca8d5fcdc5bbd1d2698f3",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/native-output-check.mjs"
+    },
     "skills/archify/renderers/shared/node-card-style.mjs": {
-      "sha256": "024360542e7bf6bfb1ef8f9171ebb3d8c94a0106beb45bf244ec3cdbaff9516a",
+      "sha256": "53ba710676a6a9ddd77670bbb85836c418c4803a0e89b3cb8be59d2a9a2b4a7b",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/node-card-style.mjs"
     },
     "skills/archify/renderers/shared/node-card.mjs": {
-      "sha256": "8fc92ef7ad8e4128e669263a92ee08c464543901c775b1bc3b4616408724b84a",
+      "sha256": "5dd1a36f32199b7d5ee27baea2cdbec8d49e6d69d7068f5d53af8ff7843ecb02",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/node-card.mjs"
     },
@@ -3521,8 +3611,13 @@
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/reference-repair.mjs"
     },
+    "skills/archify/renderers/shared/renderer-context-core.mjs": {
+      "sha256": "666a69c9cbdf7774c8a2700e8dd7de84c5ef659dd8b4437b0b6ba36a0b3b760d",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/renderer-context-core.mjs"
+    },
     "skills/archify/renderers/shared/renderer-context.mjs": {
-      "sha256": "42857dc60d35d04c92cff78c608d4ab4f740ed19da3c7d376eeb4a2c194c579d",
+      "sha256": "5ed4f17b410e53faf5fea5b3b7e04f5526458aeff6e5206955ffb3689695ec27",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/renderer-context.mjs"
     },
@@ -3532,7 +3627,7 @@
       "upstreamPath": "archify/renderers/shared/repair-text.mjs"
     },
     "skills/archify/renderers/shared/repository-evidence.mjs": {
-      "sha256": "90a5aad2d450db70c3503799d3e73b47b912044f54817d8a58ab1bbc96ec0ada",
+      "sha256": "f02b1aea408ff610681b6ca6607119aa43a7788fc15041711e49a4797cff8113",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/repository-evidence.mjs"
     },
@@ -3542,7 +3637,7 @@
       "upstreamPath": "archify/renderers/shared/repository-location.mjs"
     },
     "skills/archify/renderers/shared/route-crossings.mjs": {
-      "sha256": "0fd8a49365228dbbf2584e90c8326a237bd21acefc78d31c8e27996cd0d8246f",
+      "sha256": "1e3566f62a4f2f4fd607fb668481356be82a54c7d1c43397966baec4cd9d655e",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/route-crossings.mjs"
     },
@@ -3552,7 +3647,7 @@
       "upstreamPath": "archify/renderers/shared/route-proposal-clearance.mjs"
     },
     "skills/archify/renderers/shared/route-quality.mjs": {
-      "sha256": "2a4d7ca2742f139b1504e0bb7d04f847080d19991939f7d438ca022c19f23997",
+      "sha256": "5a173c2e890863ccde365634fffea5d173bcb0659c5427002d17f934b788e919",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/route-quality.mjs"
     },
@@ -3577,7 +3672,7 @@
       "upstreamPath": "archify/renderers/shared/software-notices.mjs"
     },
     "skills/archify/renderers/shared/spatial-grid.mjs": {
-      "sha256": "7f15bcac212bc85de29fe7d089ede52ffb0af2afb66635c7e337a8cd688fe52d",
+      "sha256": "1c1182d0e39aa1481a303d7bf63ee4cda2b3c86167fea300f19be3a99868f386",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/spatial-grid.mjs"
     },
@@ -3587,14 +3682,19 @@
       "upstreamPath": "archify/renderers/shared/stacked-routes.mjs"
     },
     "skills/archify/renderers/shared/svg-bake.mjs": {
-      "sha256": "e9606c9450374bb354ca4fa1e873f82fb3a4b21ecac58d790a94f27e05dab425",
+      "sha256": "132724fad0b0438363773f37be623a352537b535c9f54481a3bb008c297630ec",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/svg-bake.mjs"
     },
     "skills/archify/renderers/shared/svg-export.mjs": {
-      "sha256": "b6dd320df7a4106df28ba8e31e5d724c1353d00d14b1b3fedc0dbecb885b4375",
+      "sha256": "4a77c10b2d56c2ed54e17ff379b7e4537aca54954d747cf608e079405efb9ae6",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/svg-export.mjs"
+    },
+    "skills/archify/renderers/shared/svg-output.mjs": {
+      "sha256": "76d9d74eba8975f456ba1e60d31bffeacef14a4fce72d45450a362bbf661639e",
+      "translatable": false,
+      "upstreamPath": "archify/renderers/shared/svg-output.mjs"
     },
     "skills/archify/renderers/shared/svg-path-analysis.mjs": {
       "sha256": "2f3b38a85596782839b6cb86a81e8c7397993f2a6346c3987b391a7dfdefc330",
@@ -3612,42 +3712,42 @@
       "upstreamPath": "archify/renderers/shared/svg-tags.mjs"
     },
     "skills/archify/renderers/shared/text-fit.mjs": {
-      "sha256": "25c721fe9e72f83e25a478b36204dcaf12af408e7729ad87ca79687d9e567198",
+      "sha256": "9116ab7acacb686b60a0ac2450a4761279e2bf1e29efdd2f6f505a5bee771678",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/text-fit.mjs"
     },
     "skills/archify/renderers/shared/utils.mjs": {
-      "sha256": "7ae037de88b117581d7335451c580483d8e712c145eca890488cb96bd6c8cd50",
+      "sha256": "8d793b3f2d873d989a704ee49987d948fc2bf5081d835b79bad022326248d4ab",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/utils.mjs"
     },
     "skills/archify/renderers/shared/validator.mjs": {
-      "sha256": "b62ed44d604d293d75fadbfffb27a7089b39d8aed51ead1b41d1bdf464a5ed12",
+      "sha256": "6891ab9781f0edcdea1075fd9eb96270e497b7da9aa72b4ecb47beaa010b5efe",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/validator.mjs"
     },
     "skills/archify/renderers/shared/wrapped-lines.mjs": {
-      "sha256": "0b09876fe8acb3713e97c999a7c77e166ed52931680ff7c41f8f06c369b57e54",
+      "sha256": "d13e4ae62703ab5edc8db60f26048613159c54a3f4b8a65cdeb403209004877c",
       "translatable": false,
       "upstreamPath": "archify/renderers/shared/wrapped-lines.mjs"
     },
     "skills/archify/renderers/timeline/README.md": {
-      "sha256": "377cb185f8ddfca2a0349d122e736a6fc832d5c8e0555039f0e0bcc4f5038c86",
+      "sha256": "eec71c473cf99c4d4c6bde53317eedd08c704062488e287918f4a2f861a98c54",
       "translatable": false,
       "upstreamPath": "archify/renderers/timeline/README.md"
     },
     "skills/archify/renderers/timeline/render-timeline.mjs": {
-      "sha256": "374e69816ba9940d50c3541c18e678e87cfc8442a6426f68038537c6c0ffb20b",
+      "sha256": "26dc5ef320fb5484a78e23fb80fffe6c3f93bc173f7c56c9997e019ace6113a3",
       "translatable": false,
       "upstreamPath": "archify/renderers/timeline/render-timeline.mjs"
     },
     "skills/archify/renderers/tree/README.md": {
-      "sha256": "cd1d2cdea6f6c8f8bd73e74ecad593eba4491a3707d3705e907fee09898df63e",
+      "sha256": "9c86db027d5b4299e8aac6553fd0bc7d5a0bbd8a506c6a96adcfca8d54907f1a",
       "translatable": false,
       "upstreamPath": "archify/renderers/tree/README.md"
     },
     "skills/archify/renderers/tree/render-tree.mjs": {
-      "sha256": "7b84bc14278840525536cb8aeb6787bfd1276423abae01b55ede3a236ffa1131",
+      "sha256": "ddacbc6dd15ab2a6e869b23c7bf691b4b9b1fc79ff876ad2388e2c4861700b28",
       "translatable": false,
       "upstreamPath": "archify/renderers/tree/render-tree.mjs"
     },
@@ -3662,22 +3762,22 @@
       "upstreamPath": "archify/renderers/waterfall/render-waterfall.mjs"
     },
     "skills/archify/renderers/workflow/README.md": {
-      "sha256": "1707cda049fd08aca2a079061463fdec4506cfa0aaa359b4f367b55f40fd2204",
+      "sha256": "86b46de66d4cf2f44c9c15b2ad4c996f8020d4f327803de06a270a18d2448b9c",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/README.md"
     },
     "skills/archify/renderers/workflow/lane-channels.mjs": {
-      "sha256": "dc1fed34e5adaabe9f8a0f5f089c844f4888a0b33f8f30657eed55698e1bd72a",
+      "sha256": "c36f44e55c1a3636568329330b9a4b4d1e0e420868b1170cb4dc5a15018757e2",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/lane-channels.mjs"
     },
     "skills/archify/renderers/workflow/render-workflow.mjs": {
-      "sha256": "f323f331256fd35e2de7f69c86dcd3347e4022b9703d90cdaf4a82394410c5af",
+      "sha256": "a4a4916310536d2d71dfbe1b1bd55c5d93612181eb4f186a9567323fe020175a",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/render-workflow.mjs"
     },
     "skills/archify/renderers/workflow/semantic-placement.mjs": {
-      "sha256": "80f643f546ceb10d8df0e36602fe5e71e0f522a8eb7bb49a4e1f494c07c90874",
+      "sha256": "cc8df83ea4f3a76a0057a254d9360584244c5e5519c9cfbe31ad2cb27bda32d6",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/semantic-placement.mjs"
     },
@@ -3687,12 +3787,12 @@
       "upstreamPath": "archify/renderers/workflow/workflow-choice.mjs"
     },
     "skills/archify/renderers/workflow/workflow-compiler.mjs": {
-      "sha256": "19bd3f7dff76538f1d650d43efc229f28713d0fadc75738b1a7a948bc0d23be4",
+      "sha256": "b6e6ed589bc1360c372e24716cde5d17170d179268b4148ef57b8cd32be11df2",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-compiler.mjs"
     },
     "skills/archify/renderers/workflow/workflow-layout.mjs": {
-      "sha256": "666d671c0162dac8540b07ac1fecefc98ff5d442b612372309435aa6513c7db0",
+      "sha256": "cb0b8451e7c25b98c0091619a21e1780a0f46bcabb8c6091f4c239e3982fe18d",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-layout.mjs"
     },
@@ -3707,7 +3807,7 @@
       "upstreamPath": "archify/renderers/workflow/workflow-order.mjs"
     },
     "skills/archify/renderers/workflow/workflow-pins.mjs": {
-      "sha256": "c4f1deafa6cdb2e625b960021e1060d0ce8f0d7c71cd60fa2b161461905dada1",
+      "sha256": "6d55704de4d6def2baf9f72309074216da361f8aae285ad11e799c709d1a1770",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-pins.mjs"
     },
@@ -3717,7 +3817,7 @@
       "upstreamPath": "archify/renderers/workflow/workflow-placement-repair.mjs"
     },
     "skills/archify/renderers/workflow/workflow-rescue.mjs": {
-      "sha256": "b25037597af01e579d591718b5bae55eb6b163dabfabf8f6e0d48c7b79299da9",
+      "sha256": "a6d23c37099b065cafa5084c93539362e17dd9997a37327dc4a151f3d38ccfb7",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-rescue.mjs"
     },
@@ -3727,42 +3827,42 @@
       "upstreamPath": "archify/renderers/workflow/workflow-return-fan.mjs"
     },
     "skills/archify/renderers/workflow/workflow-route-candidates.mjs": {
-      "sha256": "3e08daea6372c3e1970db4c6b46318f43a62c16cdce7402c6e60c34a8bb381a6",
+      "sha256": "d9eb568fc211ae1b9674bff35757ce9df086b384ccc9ef631c01f439fbc6e62c",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-route-candidates.mjs"
     },
     "skills/archify/renderers/workflow/workflow-routing.mjs": {
-      "sha256": "4c49ec27e9d9dc12bc58743552bd2d93a446d2ce3df163a3f6e45dbb6451317d",
+      "sha256": "8d31e0c2e90cba9079fec05dce1dec05cfbf29c1a4264373d337cc0da466ed70",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-routing.mjs"
     },
     "skills/archify/renderers/workflow/workflow-svg.mjs": {
-      "sha256": "0c4807c12e5d38a1848d09e72da97ee4cdbf3d9b72f0b9750d9d8e65061eed68",
+      "sha256": "2ef150a510ac4e7d98b1d24676eba43df098d74f19fbff1a7c95e1959ece6a8b",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-svg.mjs"
     },
     "skills/archify/renderers/workflow/workflow-validation.mjs": {
-      "sha256": "a147e38568d8f143c30092792660029454e71ed64ed5698417105588ba400bb6",
+      "sha256": "7d59d695c0598fb738077c3f022c051aaee2f2509b81a026f183e75d40b7f282",
       "translatable": false,
       "upstreamPath": "archify/renderers/workflow/workflow-validation.mjs"
     },
     "skills/archify/schemas/README.md": {
-      "sha256": "a0386395cfcae52b46afc78ac2be636776ee661f0de1aa86b51695091ac750a2",
+      "sha256": "1870f1e64d717c5581a82a625f0ccfeb0c4cb4cfacd97d2047d0e6ce0d21f426",
       "translatable": false,
       "upstreamPath": "archify/schemas/README.md"
     },
     "skills/archify/schemas/architecture.schema.json": {
-      "sha256": "26c0095d88e16a1a3106c9898a1fc500022feec782fe46c0988f5d2a343e207d",
+      "sha256": "b47260d30decaee573b45bf4f430323b1fb1265c1703735c44842d606b7bb249",
       "translatable": false,
       "upstreamPath": "archify/schemas/architecture.schema.json"
     },
     "skills/archify/schemas/class.schema.json": {
-      "sha256": "692cb262b1e4b1447c633e11ad714a6b6e4d2d50c97b35dcbd10e99a151a20e1",
+      "sha256": "081974c0328c54eb3771ac2645b7ae13e7e30948dfba5c0c30fb85818ab1dfc1",
       "translatable": false,
       "upstreamPath": "archify/schemas/class.schema.json"
     },
     "skills/archify/schemas/common.schema.json": {
-      "sha256": "a6bdf450c01d5f07d348bef869c6cd6949a3e5a8a6e286f389634f9f4a339b9b",
+      "sha256": "b4a4e2885e7b2fa478af3bb858cd2dd2e9ebf191d2df1f7ccb83454feceba0be",
       "translatable": false,
       "upstreamPath": "archify/schemas/common.schema.json"
     },
@@ -3772,12 +3872,12 @@
       "upstreamPath": "archify/schemas/dataflow.schema.json"
     },
     "skills/archify/schemas/erd.schema.json": {
-      "sha256": "2894feb92a6d849afb4f584e22b015d59017e83dfaea7ca5df4738775bd565c5",
+      "sha256": "44abf6f8dc19552e41d15bae36613d01619b1b3120ff3ca20b4713b411a5e784",
       "translatable": false,
       "upstreamPath": "archify/schemas/erd.schema.json"
     },
     "skills/archify/schemas/explainer.schema.json": {
-      "sha256": "c7060b3e222dda5a68ccaf258c38f2fac595ea40bf1ba4a78f8f918f2473a0af",
+      "sha256": "a94d746bee2d6750428569029c39f21e4335c48b71d1ad78e3a7cc6b26eb6e99",
       "translatable": false,
       "upstreamPath": "archify/schemas/explainer.schema.json"
     },
@@ -3797,32 +3897,32 @@
       "upstreamPath": "archify/schemas/sequence.schema.json"
     },
     "skills/archify/schemas/story-choreography.schema.json": {
-      "sha256": "5b77a6e950fb6ab19f47831d36435df1021688b2c2e22e908ffd71fac87e3bbb",
+      "sha256": "5252788da7181051df7e62632935234e02cf0a95a716036fec1861f01d0cc442",
       "translatable": false,
       "upstreamPath": "archify/schemas/story-choreography.schema.json"
     },
     "skills/archify/schemas/timeline.schema.json": {
-      "sha256": "54dd9cb189868c1969a7eacffce74ea433e95a68f523ab4851e231122ab71bc9",
+      "sha256": "8eab4eaf5ddee08b7b42612b9c3d86670651d440bddffea2e5a1ccf95e96db77",
       "translatable": false,
       "upstreamPath": "archify/schemas/timeline.schema.json"
     },
     "skills/archify/schemas/tree.schema.json": {
-      "sha256": "9af337bff2d12c6a3d04194e1030977562a98319eb463b25d04220dd04e2fd9e",
+      "sha256": "bb4072a2f9e66794e26b0f0492217dbaa3323a35401ded79f125d51c47dc1abc",
       "translatable": false,
       "upstreamPath": "archify/schemas/tree.schema.json"
     },
     "skills/archify/schemas/waterfall.schema.json": {
-      "sha256": "f8f3a7a175ab6b7bcf6dc5eb3a2e447306801f17b2f852c9412a37cb8b58a475",
+      "sha256": "0a5886fb856b2815d4674f2483b87603b66cff6f3bfac9768041d30f92aa39f7",
       "translatable": false,
       "upstreamPath": "archify/schemas/waterfall.schema.json"
     },
     "skills/archify/schemas/workflow.schema.json": {
-      "sha256": "7b198b93572d445a55963576cec8ca5c62cc53c441a8720636c8637f88bbe949",
+      "sha256": "1b314c0a6fb0725998d8898e90bea80011267b07e93e1b8f74cf8f75ac584262",
       "translatable": false,
       "upstreamPath": "archify/schemas/workflow.schema.json"
     },
     "skills/archify/scripts/check-render-output.mjs": {
-      "sha256": "3435c53afd9785240dec4e74c0bbf941d8255164f876ea3ad7236cc197326783",
+      "sha256": "9325b516f838bfdf1ab0ea630814f2e40b740a080b55a416b2f85e9f77ba8067",
       "translatable": false,
       "upstreamPath": "archify/scripts/check-render-output.mjs"
     },
@@ -3836,18 +3936,23 @@
       "translatable": false,
       "upstreamPath": "archify/scripts/delivery-update-child.mjs"
     },
+    "skills/archify/scripts/example-targets.mjs": {
+      "sha256": "725d98bf47f6da808b444961ccc1f732c27fd5ffbdf8c714543e6faec7e79c6f",
+      "translatable": false,
+      "upstreamPath": "archify/scripts/example-targets.mjs"
+    },
     "skills/archify/scripts/generate-brand-marks.mjs": {
       "sha256": "0434c31903b831382a91e85a329bcbcb39b32f29c656273a273f896b3b0a42e7",
       "translatable": false,
       "upstreamPath": "archify/scripts/generate-brand-marks.mjs"
     },
     "skills/archify/scripts/generate-validators.mjs": {
-      "sha256": "d7100787d8647a2b507857d4b670a39ef9e2aa901bb6323e23c00c4f2b2e2b26",
+      "sha256": "424700a543194ac63aa418db8c0cb3d17aefab5b7688bd9a1ba02d379093351a",
       "translatable": false,
       "upstreamPath": "archify/scripts/generate-validators.mjs"
     },
     "skills/archify/scripts/render-examples.mjs": {
-      "sha256": "9b5db7264c44bfd848bd9fd73dc5efd4830e91a92caceae71723cd36b5a0351d",
+      "sha256": "11114fafe6f82e4c37f26c5f2f59529ff94f49be4c17a36f8a52d019e79a21a3",
       "translatable": false,
       "upstreamPath": "archify/scripts/render-examples.mjs"
     },
@@ -3856,8 +3961,43 @@
       "translatable": false,
       "upstreamPath": "archify/scripts/update-contract.mjs"
     },
+    "skills/archify/shared/diagram-markup.mjs": {
+      "sha256": "f97372254175948172a818c88586069e30e57f3ccbed1941dd5b6e4a8e338d99",
+      "translatable": false,
+      "upstreamPath": "archify/shared/diagram-markup.mjs"
+    },
+    "skills/archify/shared/github-artifacts.mjs": {
+      "sha256": "e880f87dff26318d250308bbca86165c36ac716bfac83d34becd70e6b59dc17c",
+      "translatable": false,
+      "upstreamPath": "archify/shared/github-artifacts.mjs"
+    },
+    "skills/archify/shared/markdown.mjs": {
+      "sha256": "c75a12d07e66e90fef548fecf7de10a7641fa582a4ce7272020d7157683ddc53",
+      "translatable": false,
+      "upstreamPath": "archify/shared/markdown.mjs"
+    },
+    "skills/archify/shared/vendor/README.md": {
+      "sha256": "ec952c2a1ada5e1785171bba921b559de6682d846fa7f001cc02b70900492cbf",
+      "translatable": false,
+      "upstreamPath": "archify/shared/vendor/README.md"
+    },
+    "skills/archify/shared/vendor/entities-LICENSE.txt": {
+      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
+      "translatable": false,
+      "upstreamPath": "archify/shared/vendor/entities-LICENSE.txt"
+    },
+    "skills/archify/shared/vendor/html-parser.mjs": {
+      "sha256": "5f0c7878f0813d5100776844e662ebc5d9ab704210848f8d7ee2f7c8d638145f",
+      "translatable": false,
+      "upstreamPath": "archify/shared/vendor/html-parser.mjs"
+    },
+    "skills/archify/shared/vendor/parse5-LICENSE.txt": {
+      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
+      "translatable": false,
+      "upstreamPath": "archify/shared/vendor/parse5-LICENSE.txt"
+    },
     "skills/archify/skill-release.json": {
-      "sha256": "1f8a271e0042429b47d708b9a8346ec91e1a3b6ce6b8670f1ba0deb1c8612b92",
+      "sha256": "ed91abc17df8e27bd523857855bd39f909b09044fcb8262f0c50e90b265452a0",
       "translatable": false,
       "upstreamPath": "archify/skill-release.json"
     },
@@ -3867,12 +4007,12 @@
       "upstreamPath": "archify/story/brand.svg"
     },
     "skills/archify/story/choreography-plan.mjs": {
-      "sha256": "e0d232f95312cc11a61783cd98634319a4525e80f68bbf72e0a8768188eb9c5c",
+      "sha256": "7c6c7f3f413fcbc59eebad3c53b6b1b3e0f359e94cf4a5008f6ac2c0e354dcc2",
       "translatable": false,
       "upstreamPath": "archify/story/choreography-plan.mjs"
     },
     "skills/archify/story/cli.mjs": {
-      "sha256": "b8af1e6adffb52fb2399959d2cb74e15cfb1c4d6195a737eeb56a1fae557709f",
+      "sha256": "783277d822d98329095705b119233f1deb3e3cb8bcc2a3bea8c6fc9dd751a736",
       "translatable": false,
       "upstreamPath": "archify/story/cli.mjs"
     },
@@ -3882,22 +4022,22 @@
       "upstreamPath": "archify/story/code-highlight.mjs"
     },
     "skills/archify/story/component-stage.mjs": {
-      "sha256": "ce340239680e63b521515f1963bd6feddf5e03cc7e9ea0752c987704a1bf1902",
+      "sha256": "20c4cddc8bd3ee180ff89d37be1802a1e2f3e11b9f4cebb3aff8e095575b2175",
       "translatable": false,
       "upstreamPath": "archify/story/component-stage.mjs"
     },
     "skills/archify/story/messages.json": {
-      "sha256": "9e302a0d6cb778a17ec729afd016b3a5854125ef7971493de526b86d23842142",
+      "sha256": "3ba3ab86df8335481e9cb1fd3cb36e5ae3e0d6306c311d7293ac27b5eb5d564a",
       "translatable": false,
       "upstreamPath": "archify/story/messages.json"
     },
     "skills/archify/story/native-motion.js": {
-      "sha256": "0c3220d15e42cfae031c64cfa3b6cbb6bbdc6ab76a417cb09731c7298bcb0e06",
+      "sha256": "a1fad9458732ddcd9611a06cf6e7f1e0b0c94da0b2aa7086093c9aacb41f1526",
       "translatable": false,
       "upstreamPath": "archify/story/native-motion.js"
     },
     "skills/archify/story/output.mjs": {
-      "sha256": "9e929276db1d38f5420be565621ab565da2001188e31f4d8db11c1624593ee07",
+      "sha256": "b9731c6f1a7eb5ec5aa790038d90ae0438d1782eec4bccc7518398f89dab0d86",
       "translatable": false,
       "upstreamPath": "archify/story/output.mjs"
     },
@@ -3907,17 +4047,17 @@
       "upstreamPath": "archify/story/scope-field.js"
     },
     "skills/archify/story/story-attachment.css": {
-      "sha256": "95be965b0473d9ace833aa54e860300a1ffcf7a8b8568d7c8b2c82270e5970bb",
+      "sha256": "5d13939121cc6dbb2d421ea509aaba0d5c7e41f077dfff25cb1a2910a2073239",
       "translatable": false,
       "upstreamPath": "archify/story/story-attachment.css"
     },
     "skills/archify/story/story-attachment.js": {
-      "sha256": "a79a6e456e6a3da10d4f0a8dc3ab934d7d0b0d86338d1c1e373592dc2dad074b",
+      "sha256": "7adb2485dc50043860cb823d54f0764f0a73882537cf86acd923d1db84c44874",
       "translatable": false,
       "upstreamPath": "archify/story/story-attachment.js"
     },
     "skills/archify/story/story-attachment.mjs": {
-      "sha256": "e36c3cdd128980a44f38d9d4b9839da12aaf1f0777af3e1259fbd09cb26d0883",
+      "sha256": "c11d108483b81f1b23959170340b5758fb13e6ce979aaeafd3c446ea2dbecb6c",
       "translatable": false,
       "upstreamPath": "archify/story/story-attachment.mjs"
     },
@@ -3942,32 +4082,37 @@
       "upstreamPath": "archify/story/story-plan.mjs"
     },
     "skills/archify/story/story-pptx.mjs": {
-      "sha256": "f05055dfba5a9a63999d2ee1354800b1955a8b5463016828588cbf0b2b9e9dfc",
+      "sha256": "d496cb77312cd7d70d860ccadd71c6e0734366151b20acda3c38950bacce6e6a",
       "translatable": false,
       "upstreamPath": "archify/story/story-pptx.mjs"
     },
+    "skills/archify/story/story-primitives.mjs": {
+      "sha256": "061bb5836e7a2f8bd8b9525b1196374afc64d3c78f51f4d7dd878378480efb3d",
+      "translatable": false,
+      "upstreamPath": "archify/story/story-primitives.mjs"
+    },
     "skills/archify/story/story-stage-html.mjs": {
-      "sha256": "7b869726cb64e0de3e26379b076d118778bd3a2857d27a8c53091960b70a3eae",
+      "sha256": "bc4e91ee0fe3c2b444a4bfaf92888ae097e2860bcbbbe67bd6816024d23e155e",
       "translatable": false,
       "upstreamPath": "archify/story/story-stage-html.mjs"
     },
     "skills/archify/story/story-stage-runtime.js": {
-      "sha256": "5cb1d0b39363e31909dd0e968f19a79c8579257c9f099fd39450ceea0d50f4e4",
+      "sha256": "1ec403e64342a43c6f74388cb46485db266a45063fee63aab19afc50ce6485e3",
       "translatable": false,
       "upstreamPath": "archify/story/story-stage-runtime.js"
     },
     "skills/archify/story/story-svg.mjs": {
-      "sha256": "6dff37ed6597dfe9d499697f5e1c2c3b988164859384c2d7e0cfdf16204ece56",
+      "sha256": "9e085955e842b3e7e1b87668181075e203f12def07322e21ee60418cc5d52b9e",
       "translatable": false,
       "upstreamPath": "archify/story/story-svg.mjs"
     },
     "skills/archify/story/story.css": {
-      "sha256": "0889c28ae9392232e72ec29865a89955baeae0f6768eb2d53e5de1e9c30727bd",
+      "sha256": "809ba2bb5aa13cb09115f9be6f2141c82b8facb03b464b095f9038afe8dcc574",
       "translatable": false,
       "upstreamPath": "archify/story/story.css"
     },
     "skills/archify/story/story.js": {
-      "sha256": "98d04a1694b6242516f2d2f388bad241cfb1d5baf6210fa7910419696aa836d9",
+      "sha256": "7a17d16b186d0c215a3acdb596ac51260b5a9e4f3dfee22ad4fef40fa42a83e0",
       "translatable": false,
       "upstreamPath": "archify/story/story.js"
     },
@@ -3977,29 +4122,9 @@
       "upstreamPath": "archify/story/svg-bake.mjs"
     },
     "skills/archify/story/tool.mjs": {
-      "sha256": "0bad601986aeb7ca3707dc45b9e4a81e8b3eaea5dc8e7bb132ecc72a118e4b80",
+      "sha256": "f76ecf2fcd393778e592b21825aa7fa347796ed9053a0ad72b1c36acdaba6307",
       "translatable": false,
       "upstreamPath": "archify/story/tool.mjs"
-    },
-    "skills/archify/story/vendor/README.md": {
-      "sha256": "6b48234e2b26c3b0d9680204aa6c56cb8f29ae0bbb299acdf1773fbd73a9aefe",
-      "translatable": false,
-      "upstreamPath": "archify/story/vendor/README.md"
-    },
-    "skills/archify/story/vendor/entities-LICENSE.txt": {
-      "sha256": "cb992345949ccd6e8394b2cd6c465f7b897c864f845937dbf64e8997f389e164",
-      "translatable": false,
-      "upstreamPath": "archify/story/vendor/entities-LICENSE.txt"
-    },
-    "skills/archify/story/vendor/html-parser.mjs": {
-      "sha256": "5f0c7878f0813d5100776844e662ebc5d9ab704210848f8d7ee2f7c8d638145f",
-      "translatable": false,
-      "upstreamPath": "archify/story/vendor/html-parser.mjs"
-    },
-    "skills/archify/story/vendor/parse5-LICENSE.txt": {
-      "sha256": "8c535800331e1e4439835555b3f9edc7fe9dee2fab0d8bbbd5a982e8b8343d4d",
-      "translatable": false,
-      "upstreamPath": "archify/story/vendor/parse5-LICENSE.txt"
     }
   }
 }

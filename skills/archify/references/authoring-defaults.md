@@ -1,6 +1,9 @@
+<a id="authoring-defaults"></a>
 # 编写默认规则
 
-新建草稿时，请阅读下方检查清单、[共享规则](#composition-and-meaning)至[呈现与模式](#presentation-and-modes)，以及对应图表类型的章节。冻结输入仅在获得授权修改时才需参考本文。
+起草时，`node bin/archify.mjs guide --draft <type>` 会汇总核心检查、Schema、对应图型的指南和示例。加上 `--json` 可读取完整的[首稿检查](#first-draft-checks)、从[共享规则](#composition-and-meaning)到[呈现与模式](#presentation-and-modes)的各节、对应图型章节、Schema 和引用定义。仅在获准修改冻结输入时才需要查阅这些内容。
+
+[Architecture](#architecture) · [Workflow](#workflow) · [Sequence](#sequence) · [Dataflow](#dataflow) · [Lifecycle](#lifecycle) · [ERD](#erd) · [Class](#class) · [Tree](#tree) · [Timeline](#timeline) · [Waterfall](#waterfall)
 
 ## First draft checks
 
@@ -13,28 +16,32 @@
 
 紧凑图支持原生 `cards`、`activations` 和显式消息时间。提取清单补丁（inventory patch）省略呈现层字段。当自动提取遗漏目标范围，或需要富文本卡片、精确时序、高密度 ERD、有代表性的 Tree 分支及 Class 契约时，请使用完整原生 JSON 并执行 `finalize`。
 
-编写完整的 JSON，使用全新 ID 和读者所用语言的标签。显式设置 `meta.locale`；中文请选择 `zh-CN` 或 `zh-TW`，裸写 `zh` 没有对应翻译。在 `meta.output` 中使用可移植的相对 `.html` 路径，并按要求设置 `meta.quality_profile`（默认 `showcase`）。保留用户提供的几何坐标；否则即使示例中有，也请省略可选的位置、尺寸、端口、路由、标签偏移与画布尺寸。自动布局的 Workflow v2 使用 `layout.mode: "auto"`，可省略 `col`。原生 JSON 中的 Sequence 需提供 `y`；紧凑图可按顺序推断消息时间。除非用户要求或对表达含义确有必要，否则省略动画、视觉预设与图例覆盖项。
+用读者的语言写出完整的JSON，并包含新的 ID 和标签。显式设置`meta.locale`。对于中文，请选择`zh-CN`或`zh-TW`。裸`zh`没有翻译。在`meta.output`和请求的`meta.quality_profile`（默认`showcase`）中使用可移植的相对`.html`路径。保留提供的几何形状。否则，放置架构的语义宏网格（`layout.mode: "grid"`、`row`/`col`）和工作流程 v2（`lane` + `col`，省略 `layout`），并省略像素位置、大小、间距、端口、路由、标签偏移和画布尺寸，即使存在于示例中也是如此。原生 JSON 中的供应序列 `y`。紧凑图可以根据顺序推断消息时间。除非有要求或需要意义，否则请忽略动画、视觉预设和图例覆盖。
 
 在关闭可选功能的情况下追踪默认行为。按各分支实际读取的输入拆分动作。在画布上展示必需的连接、请求与响应方向以及守卫条件。测试至少一个例外情况，卡片中亦然：是单个输入触发还是所有输入都会触发？限制是按单次调用计算吗？对照绕过标志和其他调用方核验“仅”“始终”等断言。对于流式传输，区分立即发送、缓冲以及最终落库的内容。沿错误处理一路追踪到调用方收到的结果。省略未经验证的附加内容。
 
 对于完整原生仓库图，请填写 `meta.repository`，包含无凭据的 origin URL 和 40 位提交哈希。每个主要元素附加 1–3 条经核验的 `sources`，使用仓库相对 `path` 和 `line` 引用该动作的归属位置。行号须从固定版本的文件中复制，例如 `git show <revision>:<path> | nl -ba`。仅在确认过区间末行时才添加 `end_line`，工具请求的结束行可能超出文件长度。关系上的引用使用相同格式的 `citations`。不要在卡片上放 `sources`。运行 `finalize` 时传入 `--repo-root`。
 
-`guide --draft <type>` 已包含该类型的 Schema 与精选公共定义。若使用了其他被引用的定义，请查阅 `schemas/common.schema.json`。相对参考链接以 `references/authoring-defaults.md` 为基准解析。写完完整候选草稿后直接运行 `finalize`。对于[批量交付](delivery-contract.md#batch-delivery)，可并行调研并编写 JSON，随后按物理 HTML 输出目录串行执行 `finalize` 与 `deliver`。
+使用 `guide --draft <type>` 中的示例、类型架构和所有引用的定义。解析相对于 `references/authoring-defaults.md` 的 Markdown 链接。写完完整的候选后直接运行`finalize`。对于[batches](delivery-contract.md#batch-delivery)，并行研究并写入JSON，然后对每个物理HTML输出目录序列化`finalize`和`deliver`。
 
 `guide --draft` 与 `inspect` 中的文本预算是按文本单位估算的参考值。保持标签简短，中文字符按 2 个单位计算。保留动作或守卫本身，把完整条件放进同一元素的 `detail`，并一并引用来源。
 
 ## Architecture
 
-新建 Architecture 时，顶层使用 `"layout": {"mode": "auto"}`。用 `variant: "emphasis"` 标记主请求/写入路径。每个物理数据库只使用一个 `database` 节点（在 `sublabel` 或 `detail` 中列出表组，不要把同一个存储拆成多张卡片）。组件与关系字段参考对应的 Showcase 示例。如实填写组件、关系以及真实的边界归属关系。
+对于新架构，为每个组件提供一个不同的从零开始的`row`/`col`对，并在原生 JSON中设置`"layout": {"mode": "grid"}`。如果 A 轮询 B，则 A → B 为“轮询”，B → A 为“状态”。省略 `layout` 时，当每个分量都有整数 `row`/`col` 而没有 `pos` 或 `meta.viewBox` 时，紧凑`build` 选择`"grid"`。使用 **landscape** 纵横比（`cols >= rows`：对于 9–15 组件使用 **4 列 × 3–4 行**，以便1440×900 以 ~100% 比例填充 ~95% 宽度；仅对 ≤3 行的紧凑 ≤9 组件图使用 3 列；切勿将 4 行堆叠到 3 列中或蔓延到5+ 列）。标记主路径`variant: "emphasis"`，并为每个物理数据库使用一个`database`节点（列出`sublabel`或`detail`中的表组）。
 
-- 未手动定位的组件请省略 `pos`、`row`、`col` 和 `size`，让渲染器适配普通文本并自动排布。除非用户指定，否则省略 `meta.viewBox` 以启用自适应高度，并省略边界 `pad` 以使用自动留白；若用户提供了 `meta.viewBox` 或 `pad`，请原样保留。
-- 用户指定的位置保留在 `pos` 中；指定行列分配时使用 `mode: "grid"`。如需手动定位或修复实测冲突，请参阅[Layout and routing](#layout-and-routing)。
-- 当没有必需的方位约束阻碍平行直线时，让相邻请求/响应方向保持自动。保留用户指定的方位固定（side pin）。
-- 在完整系统概览中，端到端追踪已验证路径（仓库角色清晰多样时通常有 10–14 个组件）。纳入伴随入口，例如 CLI 或缩略图扩展。画出关键的来源发现、返回与回读连线。
-- 仅在存在真实隔离（如 App Sandbox）时才用边界包裹单个组件。为每条分支标注能够区分它的动作或条件。
-- RPC/MCP 服务端使用 `backend` 或 `external`。将 `messagebus` 和 `queue` 图标保留给消息传递。保持独立的次级写入路径、静态资源分发、运行时或 PTY 进程以及进程边界可见。辅助模块与归属方归为一组。
-- 将 `variant: "security"` 保留给信任边界处的认证、鉴权、外部写入与隔离。对于普通内部数据库读写（如 Service → D1）和 RPC 调用，主路径使用 `variant: "emphasis"`，其余省略 `variant`。画出返回与中继箭头（如云网关 → 隧道），并展示执行隔离的子进程。
+- 按域对组件进行空间分组：客户端/entry位于顶部或左侧，核心后端作为中心对齐的子网格，持久性/storage一起位于专用的右侧列/region中，而工作人员/subprocesses位于底部。
+- 为每个组件角色选择不同的语义 `icon` 值（`frontend`/`globe`、`lock`/`key`/`security`、`server`/`gateway`/`sync`/`terminal`/`backend`） `doc`/`database`/`cache`、`bot`/`person`/`queue`/`cloud`），因此相同`type`的相邻卡片永远不会重复相同的默认图标。用诚实的语义区分进程/runtime角色`type`（`frontend`用于UI，`security`在auth/guard/token-verification服务上上升，`backend`用于核心服务，`database`用于商店/files，`cloud`用于真正的云服务， `messagebus`用于队列/brokers，`external`用于外部参与者）。当兄弟本地CLI/worker进程共享语义`type`（例如`backend`或`external`）并受益于不同的视觉组颜色时，设置可选`tone`（`"amber"`→`cloud`，`"orange"`→`messagebus`， `"slate"`→`external`）并设置匹配的`meta.legend.entries.<palette>.label`（例如`meta.legend.entries.cloud.label: "CLI workers"`），而不是将它们错误地标记为`type: "cloud"`。
+- 在 auth/authorization/conflict-rejection 边缘（401/403/409，令牌/role/sequence防护拒绝）上使用`variant: "security"`，在异步/file-watch/event-push边缘上使用`variant: "dashed"`，以便控制、异步、主(`emphasis`)，并且二次流在视觉上是不同的。
+- 当存在真正不同的运行时、存储或进程域时，使用2–3干净、不重叠的矩形`boundaries`（`kind: "region"`或`"security-group"`）。将外部参与者留在外面，除非他们共享真正的隔离或部署所有权，并且仅包装单个组件以实现真正的隔离，例如应用程序沙箱。用区分它的操作或条件标记每个分支。
+- 省略像素和间距控制（`pos`、`size`、`origin`、`gapX`、`gapY`、`cellW`、`cellH`、`via`、`labelAt`、`meta.viewBox`、边界`pad`），除非用户提供；引擎计算精确的尺寸、间距和布线。保留所提供的任何书面几何形状。对于手动位置或测量冲突，请参阅[Layout and routing](#layout-and-routing)。
+- 当没有所需的侧面约束阻止平行直线时，自动保留相邻请求/reply方向。保留提供的侧销。
+- 在完整的系统概述中，端到端跟踪经过验证的路径（当仓库具有许多不同的角色时，通常是10–14组件）。包括伴随入口点，例如 CLI 或缩略图扩展。绘制关键源发现、返回和回读边缘。
+- 为区分动作或守卫保留关系标签；将长路径或额外的限定符移至`detail`，这样狭窄的间隙就不会在单词中间分割标识符。
+- 对于 RPC/MCP 服务器使用 `backend` 或 `external`。保留 `messagebus` 和 `queue` 图标用于消息传递。保持不同的辅助写入路径、静态资产交付、运行时或 PTY 进程以及进程边界可见。帮手们和他们的主人一起分组。
+- 保留`variant: "security"`用于身份验证、授权、外部写入和信任边界的隔离。对于普通的内部数据库读写（例如Service→D1）和RPC调用，在主路径上使用`variant: "emphasis"`并在其他地方省略`variant`。绘制返回和中继箭头（例如云网关→隧道）并显示强制隔离的子流程。
 
+<a id="deployment-ownership"></a>
 ### 部署归属配置
 
 普通系统概览请省略 `meta.engineering_profile`。仅在用户明确要求生产部署拓扑、归属交接或基于已知事实的严格失败（fail-closed）部署评审时，才启用[工程档位](authoring-contract.md#engineering-profile-default)。
@@ -42,6 +49,7 @@
 - 设置 `meta.engineering_profile: "deployment-ownership"` 后，为每个非外部组件在 `tag` 中标注归属方，并将其 ID 列入且仅列入一个 `region` 的 `wraps`。
 - 至少定义一个私有 `security-group`，每个组须完全位于单个 `region` 内，将每个 `database` 纳入某个组的 `wraps`，并在每一条跨越任一边界的连线 `label` 中写明机制。
 
+<a id="readme-diagrams"></a>
 ### README 图表
 
 面向 README 的 Architecture 图应按文档栏宽控制布局尺寸。比较两个均通过校验的布局时，按同一栏宽打开两张 SVG 并沿目标路径阅读。更宽的候选方案虽然可能减少一个折点，却会让箭头标签缩得更小；请保留更便于阅读的方案。把相连组件放得足够近，方便一并阅读标签。两个组件之间过长的协议说明可能迫使整张图整体缩小；请把动作或载荷保留在箭头上，将补充说明移至相邻图注，或把分支放在归属方下方。按文档常规宽度上限检查导出图；如果读者必须放大才能追踪主交接路径，请调整排布。
@@ -54,7 +62,7 @@
 
 保留所有要求的职责、关系方向、协议以及会改变行为的条件。在受影响的节点或关系上标出审批、鉴权与状态转换关卡；哪怕卡片写得很详细，也无法单独限定一条画成无条件的箭头。每条断言都须附带源码证据。
 
-边界用于表达真实的隔离、归属、运行时或持久化事实。当同一视图同时涵盖某组件的本地与远程配置时，请省略机器外框，改在各相关节点（包括可配置节点）上标明运行位置。机器外框仅适用于单一具名部署，或分别绘制的多个部署方案。无论哪种情况，边界框与标签都必须就每个组件的运行位置保持一致。
+边界表达了真正的隔离、所有权或运行时遏制。将真正不同的运行时、存储或进程域分组为 2–3 干净的非重叠矩形，而不是将每个客户端、外部参与者或独立存储包装在自己的盒子中。当一个视图涵盖组件的本地和远程配置时，请省略机器轮廓。将位置放在每个相关节点上，包括可配置节点。机器轮廓适合单个命名部署或单独绘制的部署替代方案。无论哪种情况，盒子和标签都必须就每个组件的运行位置达成一致。
 
 卡片用于解答额外的读者疑问，必需的拓扑结构须保留在图中。节点、连线、来源、卡片或边界没有配额限制。视图数量由请求范围决定。若自绘概览在校验失败后需要重组，请使用[构图修复](authoring-contract.md#composition-repair)。用户提供或已确认的拓扑保持固定。
 
@@ -68,9 +76,9 @@
 
 示例仅用于参考字段形态。除非用户指定，否则使用全新 ID、措辞与布局。遵循本文默认规则，不要照搬可选的 Showcase 字段（`meta.subtitle`、`meta.viewBox`、`meta.column_fit`、`via`、`labelAt`）或示例事实。
 
-对于 Architecture，先查看 [architecture.schema.json](../schemas/architecture.schema.json) 中的顶层规则、`components` 与 `connections`。如需绘制边界，请查看 `boundaries[].kind` 与 `wraps`。按相关 `$ref` 链接查阅 [common.schema.json](../schemas/common.schema.json)；两份 Schema 中的无关章节可以跳过。
+对于架构，从包含的架构的顶级规则`components`和`connections`开始。如果绘制边界，请检查`boundaries[].kind`和`wraps`。
 
-在每种模式下，即使某字段出现在示例中，也要对照其 [Schema 定义](authoring-contract.md#schema-lookup)检查新增字段、枚举值和受约束文本。较长的证据可以放进卡片，同时保留核心事实。
+在每种模式下，根据指南的架构检查新字段、枚举和约束文本，即使它们出现在示例中也是如此。解析提供的定义中的`$ref`。对于缺少的参考或诊断，请参阅[Schema lookup](authoring-contract.md#schema-lookup)。在保留事实的同时，在卡片上保留更长的证据。
 
 直接编写候选草稿。跳过预先查看 help、doctor、入门模板校验、临时图表和输出路径列表等步骤。
 
@@ -90,7 +98,7 @@
 
 `finalize` 会执行浏览器门禁。请保持整张图在桌面端清晰舒适可读，且零水平溢出。必要时采用有意义的纵向分层和自适应高度页面滚动。6px 投影文字检查是失败下限；在 1440px 宽度下，请争取让普通上下文文字达到约 7.5px 或更大。视口证据未通过时，请参阅[自动化浏览器证据](delivery-contract.md#automated-browser-evidence)。
 
-仅需阅读当前图表类型的默认规则。[Architecture](#architecture) 见上方；其他模式请跳转至 [ERD](#erd)、[Workflow](#workflow)、[Sequence](#sequence)、[Dataflow](#dataflow)、[Lifecycle](#lifecycle)、[Class](#class)、[Tree](#tree)、[Timeline](#timeline) 或 [Waterfall](#waterfall)。当特定模式的布局或视口问题需要更多细节时，请参阅[模式放置](authoring-contract.md#mode-placement)。
+仅使用图表类型的默认值。当特定于模式的放置或视口问题需要更多详细信息时，请阅读[Mode placement](authoring-contract.md#mode-placement)。
 
 ## ERD
 
@@ -105,23 +113,18 @@
 
 ## Workflow
 
-新建 Workflow 使用 Schema v2 和 `layout.mode: "auto"`。当证据显示存在清晰主路径时提供 `mainPath`。将每条独立例外从触发它的步骤分叉出去。为每条转换边填写简短的动作或条件 `label`。
+对于工作流 v2，为每个节点指定 `lane` 和 `col` (0..5)，省略 `layout` 并设置 `mainPath`。将每个异常从其触发步骤分支出来。成功发送并不证明已送达。使用 4–6 列并用其动作或防护标记每个边缘。在活动角色中保留正常的验证/auth 检查（对于 IdP 为`backend` 或`external`），严格保留 `type: "security"` 用于`EX` 中的拒绝和失败。
 
-交由编译器排布步骤。省略 `col` 和 `meta.viewBox`，以便测量真实占用面积。不要为了凑视口比例而硬加空白画布。保留用户提供的固定几何与 v1 源码。
+在活动角色的正常路径上保持验证、身份验证、授权、速率限制和策略检查（`backend`内部，`external`对于 IdP）；切勿将普通支票标记为 `type: "security"`。在新草案中，将批准门保留在`backend`的正常通道中，并在`EX`分支到拒绝。保持每个主车道1行从左到右，在`col: 0`处开始并行入口流，垂直对齐跨车道切换（相同`col`或`col + 1`），并首选3–4密集车道（4–5最大）。选择不同语义 `icon` 值 (`clock`, `filter`, `lock`, `sync`, `terminal`, `server`, `bot`, `tool`, `database`, `doc`, `frontend`、`eye`、`bell`、`failure`)，因此`backend`步骤很少重复`</>`；默认情况下省略`tone`，以便步骤颜色与语义图例保持一致（切勿对正常`backend`步骤`violet`/`amber`着色）。省略像素/routing引脚（`via`、`channelX`、`channelY`、`labelAt`、`meta.viewBox`、`width`、`height`），除非修复测量的诊断。保留提供的几何图形和 v1 源。
 
-按职责或有意义的阶段划分泳道。尽量将局部出口留在对应阶段内。避免一个步骤占一条泳道。保持拒绝、取消、回滚与恢复路径相互区分。
+按职责或阶段选择泳道，从入口到执行排序（将最终结果保持在右侧或相应阶段，切勿在入口上方的顶部泳道；避免每一步一条泳道）。保持拒绝、取消、回滚和恢复路径不同。 **语义诚实规则。**切勿将正常步骤（例如进度报告或正常完成）移至`EX`异常通道或重命名通道以避开几何交叉。
 
-- 用 `variant: "emphasis"` 标记相邻 `mainPath` 步骤之间的每条边。每条失败边设置 `role: "error"` 和 `variant: "security"`。
-- 将拒绝和失败泳道放在最后（`EX`），位于所有主路径泳道下方，设置 `variant: "exception"`。拒绝、4xx/5xx 及其他失败使用 `type: "security"`。
-- 将每个兜底、重试或恢复步骤连回它所恢复或汇入的步骤。只有明确标注的终态结果才允许没有出边。
-- 让 `type` 与真实角色匹配：内部解析器与解码器用 `backend`，SQLite 索引用 `database`，系统外部参与者用 `external`。
-- 若默认图例名称不适用于这些步骤，请设置 `meta.legend.entries.<kind>.label`（例如把规划器与路由器命名为“Agent 逻辑”）。边标签写明动作或条件，不要重复目标卡片标题。
+- 标记连续的 `mainPath` 边 `variant: "emphasis"` 以及每个失败边 `role: "error"` 和 `variant: "security"`。
+- 将`EX`放在最后（`variant: "exception"`），将每个故障与其触发步骤对齐。储备金上升`type: "security"`专门针对实际拒绝、4xx/5xx响应和`EX`中的终端故障。
+- 将每个后备/retry/recovery步骤连接到它恢复或馈送的步骤；只有标记的终端结果可能没有传出边缘。
+- 使用`backend`作为解析器/decoders，使用`database`作为存储/indexes，使用`external`作为外部参与者；如果默认误导，则覆盖`meta.legend.entries.<kind>.label`。边缘标签陈述操作或条件，而不重复目标标题。
 
-若要绘制基于列的[自上而下链路](../renderers/workflow/README.md#vertical-workflows)，请将主步骤按顺序连在同一泳道和同一列中，把终态结果放在其他泳道（每条泳道每列一个）。省略所有 `yOffset`（包括终态结果），并保持自动路由，以便编译器留出步骤与箭头间距。
-
-若连线发生冲突，请先检查 `evidence.verifiedRepair`，再考虑添加路由控制。仅在受影响位置允许调整时，才一并应用建议修改。
-
-在未固定的草稿中省略节点 `width`。节点初始宽 92px，并按标签、副标题和标签徽章自适应扩展至最多 200px。显式画布以及绝对路由或标签固定会保留原有的几何契约。泳道与分组几何请参阅[布局契约](../renderers/workflow/README.md#layout-contracts)。
+对于基于列的[top-to-bottom chain](../renderers/workflow/README.md#vertical-workflows)，将主要步骤连接在同一通道和列中，将终端结果放置在其他通道中（每列一个），并省略每个`yOffset`，包括结果，使路线自动。如果边缘冲突，请在添加路线控制之前检查`evidence.verifiedRepair`（仅当受影响的位置可以更改时才一起应用；否则调整冲突步骤并保持干净的网格`col`对齐和入口第一车道顺序）。请参阅[layout contracts](../renderers/workflow/README.md#layout-contracts)了解车道/group几何形状。
 
 ## Sequence
 
@@ -185,7 +188,7 @@
 
 仅在确实需要突出关键区分时才使用单事件轨道。当不同时间戳较少时，检查时间轴是否过于压缩，并对比更窄的 `layout.width`。保留时间戳精度与时区偏移。
 
-在每个事件的 ISO 8601 `at` 字段中显式写明偏移量或 `Z`。确保时区注释与 `meta.timezone`（默认 UTC）的显示时区一致。可见事件文案写在 `title` 中。使用泳道时，把每个事件分配给对应泳道。真实记录的时间标记 `meta.evidence: "observed"`，示意时间线标记 `"illustrative"`。对于仓库历史，将日期追到固定提交历史并引用记录该事件的文件。请参阅 [Timeline](authoring-contract.md#timeline)。
+在每个事件的 ISO 8601 `at` 中使用显式偏移量或 `Z`，或者对于没有一天中时间的里程碑，将每个 `at` 写入日历日期（`YYYY-MM-DD`，没有 `meta.timezone`）。时区注释与`meta.timezone`中显示的时区保持一致（默认为UTC）。在`title`中写入可见的事件文本。使用车道时，将每个事件分配给一个。标记记录时间`meta.evidence: "observed"`和解释时间线`"illustrative"`。对于仓库历史记录，跟踪固定历史记录的日期并引用记录事件的文件。参见[Timeline](authoring-contract.md#timeline)。
 
 ## Waterfall
 
@@ -195,6 +198,7 @@
 
 ## Layout and routing
 
+<a id="manual-architecture-placement-and-measured-repairs"></a>
 ### 手动 Architecture 定位与实测修复
 
 仅在手动定位组件或修复实测布局缺陷时阅读本节。用户给定的固定几何仍具权威性。请依据实际关系选择位置。
