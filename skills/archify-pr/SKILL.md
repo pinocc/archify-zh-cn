@@ -11,6 +11,12 @@ metadata:
 
 > **前置依赖：** 本技能依赖核心 `archify` 技能（`archify/bin/archify.mjs`）。上游安装方式为运行 `npx -y skills@latest add https://archify.si --skill archify --skill archify-pr --agent <agent> --global --copy --yes` 将两者一并安装至目标 Agent（项目级安装可去掉 `--global`；原生 Windows 上安装 Devin 请勿带 `--global`）。简体中文版用户也可通过本仓库 `pinocc/archify-zh-cn` 整目录订阅 `skills` 一并安装 `archify` 与 `archify-pr`。
 
+**Magpie 同名安装**　如果本技能目录名为 `archify-pr-pinocc`，且用户没有指定 `ARCHIFY_BIN`，先从本技能所在目录定位同级的 `archify-pinocc/bin/archify.mjs`。确认文件存在后，对每次调用（包括 `--review-guide`）用 `ARCHIFY_BIN` 传入该文件的绝对路径。这个变量告诉封装器应使用哪一份核心技能。保持原工作目录，用实际安装目录替换下例中的 `<skills-root>`。
+
+```bash
+ARCHIFY_BIN="<skills-root>/archify-pinocc/bin/archify.mjs" node "<skills-root>/archify-pr-pinocc/bin/archify-pr.mjs" --review-guide
+```
+
 将分支变更或 Pull Request 转化为能够展示改动内容、传播路径与相邻上下文的图表。以代码作为唯一权威依据；只汇报证据，绝不给出风险定性结论。
 
 所有命令均通过本技能的封装脚本 `bin/archify-pr.mjs` 执行：

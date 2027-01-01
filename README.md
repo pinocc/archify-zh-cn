@@ -40,6 +40,12 @@
 2. 在 Magpie「资源库中 → 添加」输入 `pinocc/archify-zh-cn`，整目录订阅 `skills`（会一并安装 `archify` 与 `archify-pr`）。
 3. 隐藏目录 `.skills/`（含内部维护技能 `translate-archify`）不会被当作业务技能分发。
 
+**Magpie 同名安装**　如果本技能目录名为 `archify-pr-pinocc`，且用户没有指定 `ARCHIFY_BIN`，先从本技能所在目录定位同级的 `archify-pinocc/bin/archify.mjs`。确认文件存在后，对每次调用（包括 `--review-guide`）用 `ARCHIFY_BIN` 传入该文件的绝对路径。这个变量告诉封装器应使用哪一份核心技能。保持原工作目录，用实际安装目录替换下例中的 `<skills-root>`。
+
+```bash
+ARCHIFY_BIN="<skills-root>/archify-pinocc/bin/archify.mjs" node "<skills-root>/archify-pr-pinocc/bin/archify-pr.mjs" --review-guide
+```
+
 ### 方式二：本地克隆
 
 ```bash
