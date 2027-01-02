@@ -22,7 +22,7 @@
 
 - **10 种原生图型**：架构图、工作流、时序图、数据流、生命周期/状态机、ERD、类图、树图、时间轴、瀑布图，基于 Typed JSON IR 生成并通过校验与浏览器自检后原子交付。
 - **MCP 服务**：提供 `skills/archify/mcp/server.mjs` 入口，支持宿主通过工具协议调用制图功能。
-- **离线 `Shift+E` Direct Edit**：7 种图型支持拖拽微调（`sequence`、`timeline`、`waterfall` 保持 `labels` 模式），支持恢复 `localStorage` 草稿、保存编辑结果与导出 `.patch.json`。
+- 按 `Shift+E` 进入**离线直接编辑（Direct Edit）**，可调整文字和样式。7 种图型支持拖拽、磁吸对齐与多选，`sequence`、`timeline`、`waterfall` 锁定节点位置。要保存独立 HTML，请先按 `Ctrl+S`（macOS 用 `⌘+S`），再点「完成」。只点「完成」时，修改仅保留在当前页面。[保存方式与草稿恢复](./skills/archify/references/viewer-runtime.md#presets-and-direct-edit)
 - **8 套预设与 10 套 Viewer 语言**：4 套工程风（`classic`、`signal-flow`、`blueprint`、`editorial`）与 4 套手绘风（`sketch`、`pastel`、`playbook`、`notebook`）；内置 `zh-CN`、`zh-TW`、`en`、`ja`、`ko` 等 10 套交互查看器（Viewer）界面语言。
 - **多格式导出**：支持 SVG、PNG、WebP、JPEG、`.excalidraw`、路径/可达分享卡片、1080p 引导式演示视频（WebM/MP4），以及 CLI `archify story pptx` 导出可编辑 `.pptx`。
 - **一页式图文详解页（Explainer）**：结论先行，按问题拆分为面板，图与步骤联动并标注编号来源与固定 commit 源码引用；默认 `offer` 模式，支持 `[archify explainer: on-demand]`、`[archify explainer: proactive]` 与 `[archify explainer: always-on]` 规则开关。

@@ -35,13 +35,16 @@ Architecture、Workflow、Sequence、Dataflow 与 Lifecycle 节点可以携带�
 
 未配置该属性时保留独立链接行为。无效、含凭据或不受支持的 URL 模板会使复制失败，且不会访问剪贴板。该扩展点仅变更复制出的地址，不改变查询解析、历史记录、权限、嵌入隔离或已编写几何布局，也不会增加任何网络或存储表面。
 
+<a id="presets-and-direct-edit"></a>
 ## 预设与直接编辑
 
 按 **S** 在八种视觉预设间循环。前四种是 `classic`（默认）、`signal-flow`、`blueprint` 与 `editorial`，四种手绘或插画选项是 `sketch`、`pastel`、`playbook` 与 `notebook`。使用 `meta.visual_preset` 设置初始选项。Architecture、Workflow、Sequence、Dataflow 与 Lifecycle 还支持 49 个可见语义图标（另有 `none`），与预设和品牌标识相互独立。
 
 在独立 Viewer 中选择 **Edit** 或按 **Shift+E** 进入可选的离线 Direct Edit。可调整标签与样式，也可拖动并对齐节点。Sequence、Timeline 与 Waterfall 的位置保持锁定。编辑默认关闭，嵌入帧、对比帧和打印模式不可用。
 
-**Done** 会保留当前页面的修改，重新打开页面时从原始内容开始。浏览器支持存储时，再次进入 Edit 会恢复本地草稿。使用 **Copy patch** 或 **Download Patch** 独立保存 JSON，再在 Edit 中用 **Apply patch** 恢复到匹配图表。Reset 会清除当前修改、历史和草稿。这些调整不会改写 HTML 或类型化源码。要持久化变更，请对照源码审查补丁并重新生成图表。完整的所见即所得绘图套件不在范围内。
+保存独立 HTML 时，先点**「保存」（Save）**或按 `Ctrl+S`（macOS 用 `⌘+S`），再点**「完成」（Done）**。在 `archify preview` 中，「保存」会直接写回预览文件。单独打开 HTML 时，支持直接写入文件的浏览器会让你选择保存位置，之后可写回所选文件。其他浏览器会下载编辑后的 `.html` 文件。保存只影响 HTML，图表的类型化源文件仍需单独维护。
+
+「完成」会退出编辑并保留当前页面的修改。若只点「完成」，本次修改不会写入磁盘，重新打开文件时仍以文件中已有的保存内容为准。浏览器允许写入 `localStorage` 时，再次进入「编辑」（Edit）可恢复本地草稿。「重置」（Reset）会清除当前修改、编辑历史和草稿。
 
 ## 动效与演示
 
